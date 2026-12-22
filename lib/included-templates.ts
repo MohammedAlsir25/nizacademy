@@ -114,7 +114,7 @@ Instead of passive multiple-choice quizzes, I built the project lesson by
 lesson and it was assessed by a structured self-check against a published 100-point rubric.
 
 See the finished work and check the certificate here:
-https://nizacademy.com/verify?code=NIZ-2027-PYTH-...`,
+https://nizacademy.vercel.app/verify?code=NIZ-2027-PYTH-...`,
   },
 ];
 
@@ -312,7 +312,7 @@ export function buildEmployerSharePost(input: {
   verifyUrl?: string;
 }): string {
   const verifyTarget =
-    input.verifyUrl || `https://nizacademy.com/verify?code=${encodeURIComponent(input.verificationCode)}`;
+    input.verifyUrl || `https://nizacademy.vercel.app/verify?code=${encodeURIComponent(input.verificationCode)}`;
 
   return `I just finished my verified ${input.track} final project through NiZ Academy:
 

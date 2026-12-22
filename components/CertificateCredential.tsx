@@ -520,7 +520,7 @@ export function CertificateCard({
   const siteOrigin = useSyncExternalStore(
     subscribeNoop,
     () => window.location.origin,
-    () => 'https://nizacademy.com'
+    () => 'https://nizacademy.vercel.app'
   );
 
   const handleCopyVerifyLink = async () => {

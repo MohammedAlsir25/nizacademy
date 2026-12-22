@@ -56,7 +56,7 @@ function escapeHtml(raw: string): string {
 function resolveSafeBaseUrl(rawUrl: string): string {
   const trimmed = rawUrl.trim().replace(/\/+$/, '');
   if (isSafeHttpUrl(trimmed)) return trimmed;
-  return 'https://nizacademy.com';
+  return 'https://nizacademy.vercel.app';
 }
 
 function wrapEmailLayout(params: {
@@ -70,7 +70,7 @@ function wrapEmailLayout(params: {
   const safeEyebrow = escapeHtml(params.eyebrow);
   const safeHeadline = escapeHtml(params.headline);
   const safeCtaLabel = escapeHtml(params.ctaLabel);
-  const safeCtaUrl = isSafeHttpUrl(params.ctaUrl) ? params.ctaUrl : 'https://nizacademy.com';
+  const safeCtaUrl = isSafeHttpUrl(params.ctaUrl) ? params.ctaUrl : 'https://nizacademy.vercel.app';
   const safeFooter = escapeHtml(params.footerNote);
 
   return `<!DOCTYPE html>

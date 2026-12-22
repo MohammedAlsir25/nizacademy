@@ -9,7 +9,7 @@ export const SITE_TITLE_TEMPLATE = '%s | NiZ Academy';
 export const SITE_DESCRIPTION =
   'Dubai-based online academy for tech, data and design — 12-milestone builds, published rubrics, pass at 80/100. Lesson 1 free, no sign-up.';
 
-/** PLACEHOLDER until Phase 1 claims: domain/handle/email not yet claimed. Monitored brand inbox — the one support address shown site-wide (APEX-25). */
+/** Monitored NiZ umbrella inbox — the one support address shown site-wide. */
 export const SUPPORT_EMAIL = 'team.nizofficial@gmail.com';
 export const INSTAGRAM_URL = 'https://www.instagram.com/nizacademy';
 export const INSTAGRAM_HANDLE = '@nizacademy';
@@ -37,8 +37,17 @@ export function getSiteBaseUrl(): string {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.trim()}`
       : '') ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL.trim()}` : '') ||
-    // PLACEHOLDER domain until claimed + DNS live; env vars override at switch
-    'https://nizacademy.com';
+    'https://nizacademy.vercel.app';
 
-  return raw.replace(/\/+$/, '');
+  const normalized = raw.replace(/\/+$/, '');
+  // Legacy/placeholder hosts must not become canonical after the NiZ switch:
+  // stale APP_URL / VERCEL_PROJECT_PRODUCTION_URL values still point at the
+  // old Apex domain (which 301-redirects), and nizacademy.com is unclaimed.
+  if (
+    normalized.includes('apexacademy-app.vercel.app') ||
+    normalized.includes('nizacademy.com')
+  ) {
+    return 'https://nizacademy.vercel.app';
+  }
+  return normalized;
 }

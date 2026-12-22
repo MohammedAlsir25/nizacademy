@@ -89,7 +89,7 @@ export function PortfolioAndCertificates({
 
   const handleCopySharePost = async (cert: CertificateRecord) => {
     const origin =
-      typeof window !== 'undefined' ? window.location.origin : 'https://nizacademy.com';
+      typeof window !== 'undefined' ? window.location.origin : 'https://nizacademy.vercel.app';
     const post = buildEmployerSharePost({
       learnerName: cert.learnerName || learnerName,
       courseTitle: cert.courseTitle,
