@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: '/free-ai-certificates' },
   openGraph: {
-    title: 'Free AI Certificates & Badges: 5 Courses Worth Taking | Apex Academy',
+    title: 'Free AI Certificates & Badges: 5 Courses Worth Taking | NiZ Academy',
     description: DESCRIPTION,
     url: '/free-ai-certificates',
     type: 'website',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free AI Certificates & Badges: 5 Courses Worth Taking | Apex Academy',
+    title: 'Free AI Certificates & Badges: 5 Courses Worth Taking | NiZ Academy',
     description: DESCRIPTION,
     images: [SITE_OG_IMAGE.url],
   },
@@ -124,7 +124,7 @@ export default function FreeAiCertificatesPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFFEF9] text-[#0F172A] overflow-x-clip">
+    <div className="flex min-h-screen flex-col bg-[#FFFEF9] text-[#0B0F14] overflow-x-clip">
       <Header />
       <script
         type="application/ld+json"
@@ -133,10 +133,10 @@ export default function FreeAiCertificatesPage() {
 
       <main id="main-content" tabIndex={-1} className="flex-1">
         <section className="mx-auto max-w-[960px] px-5 pt-12 pb-8 sm:px-6 sm:pt-16">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#B45309]">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0B1A5C]">
             Free resources · Checked 17 December 2026
           </p>
-          <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-[#00153D] sm:text-5xl">
+          <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-[#0B0F14] sm:text-5xl">
             5 free AI courses with a badge or certificate — honestly labelled
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-700 sm:text-lg">
@@ -149,7 +149,7 @@ export default function FreeAiCertificatesPage() {
           </p>
           <p className="mt-4 max-w-3xl rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-relaxed text-slate-800">
             These courses belong to Google, OpenAI, Anthropic, IBM Skills
-            Network and Coddy. Apex Academy does not issue, endorse or mark
+            Network and Coddy. NiZ Academy does not issue, endorse or mark
             them, and providers can change prices, durations and credential
             rules — always confirm on the official page before you enrol.
           </p>
@@ -159,23 +159,23 @@ export default function FreeAiCertificatesPage() {
           aria-label="Which free AI course to take first"
           className="mx-auto max-w-[960px] px-5 pb-4 sm:px-6"
         >
-          <div className="rounded-3xl bg-[#00153D] px-6 py-7 text-white sm:px-8">
+          <div className="rounded-3xl bg-[#0B0F14] px-6 py-7 text-white sm:px-8">
             <h2 className="text-xl font-bold sm:text-2xl">Which one first?</h2>
             <ul className="mt-4 grid gap-3 text-sm leading-relaxed text-white/90 sm:grid-cols-2">
               <li>
-                <strong className="text-[#FFE264]">45 spare minutes?</strong>{' '}
+                <strong className="text-[#D4F53C]">45 spare minutes?</strong>{' '}
                 Google’s introduction for the concepts.
               </li>
               <li>
-                <strong className="text-[#FFE264]">Use ChatGPT at work?</strong>{' '}
+                <strong className="text-[#D4F53C]">Use ChatGPT at work?</strong>{' '}
                 OpenAI AI Foundations for practical habits.
               </li>
               <li>
-                <strong className="text-[#FFE264]">Want judgement, not tricks?</strong>{' '}
+                <strong className="text-[#D4F53C]">Want judgement, not tricks?</strong>{' '}
                 Anthropic AI Fluency, in two or three sittings.
               </li>
               <li>
-                <strong className="text-[#FFE264]">Want prompting depth?</strong>{' '}
+                <strong className="text-[#D4F53C]">Want prompting depth?</strong>{' '}
                 IBM for techniques, then Coddy for graded practice.
               </li>
             </ul>
@@ -192,35 +192,35 @@ export default function FreeAiCertificatesPage() {
               className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_10px_35px_rgba(0,21,61,0.06)] sm:p-8"
             >
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#F2A900]/15 px-3 py-1 text-xs font-bold text-[#92400E]">
+                <span className="rounded-full bg-[#D4F53C]/15 px-3 py-1 text-xs font-bold text-[#0B1A5C]">
                   {course.rank}
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   {course.provider} · External course
                 </span>
               </div>
-              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#00153D]">
+              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0B0F14]">
                 {course.title}
               </h2>
               <p className="mt-3 leading-relaxed text-slate-700">{course.bestFor}</p>
 
               <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-3">
-                <div className="rounded-2xl bg-[#F8FAFC] px-4 py-3">
-                  <dt className="font-bold text-[#00153D]">Time</dt>
+                <div className="rounded-2xl bg-[#FFFFFF] px-4 py-3">
+                  <dt className="font-bold text-[#0B0F14]">Time</dt>
                   <dd className="mt-1 text-slate-700">{course.duration}</dd>
                 </div>
-                <div className="rounded-2xl bg-[#F8FAFC] px-4 py-3">
-                  <dt className="font-bold text-[#00153D]">Cost</dt>
+                <div className="rounded-2xl bg-[#FFFFFF] px-4 py-3">
+                  <dt className="font-bold text-[#0B0F14]">Cost</dt>
                   <dd className="mt-1 text-slate-700">{course.cost}</dd>
                 </div>
-                <div className="rounded-2xl bg-[#F8FAFC] px-4 py-3">
-                  <dt className="font-bold text-[#00153D]">You earn</dt>
+                <div className="rounded-2xl bg-[#FFFFFF] px-4 py-3">
+                  <dt className="font-bold text-[#0B0F14]">You earn</dt>
                   <dd className="mt-1 text-slate-700">{course.credential}</dd>
                 </div>
               </dl>
 
-              <p className="mt-4 border-l-4 border-[#F2A900] pl-4 text-sm leading-relaxed text-slate-700">
-                <strong className="text-[#00153D]">Honest note:</strong>{' '}
+              <p className="mt-4 border-l-4 border-[#D4F53C] pl-4 text-sm leading-relaxed text-slate-700">
+                <strong className="text-[#0B0F14]">Honest note:</strong>{' '}
                 {course.honestNote}
               </p>
 
@@ -228,7 +228,7 @@ export default function FreeAiCertificatesPage() {
                 href={course.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-[#00153D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#00337A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2A900]"
+                className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-[#0B0F14] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0B1A5C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
               >
                 Visit the official {course.provider} page ↗
               </a>
@@ -238,32 +238,32 @@ export default function FreeAiCertificatesPage() {
 
         <section className="mx-auto max-w-[960px] px-5 pb-16 sm:px-6">
           <div className="rounded-3xl border border-slate-200 bg-white px-6 py-8 sm:px-8">
-            <h2 className="text-2xl font-extrabold tracking-tight text-[#00153D]">
+            <h2 className="text-2xl font-extrabold tracking-tight text-[#0B0F14]">
               A badge shows you watched. A build shows you can do it.
             </h2>
             <p className="mt-3 max-w-3xl leading-relaxed text-slate-700">
               Take the free courses above — they are genuinely useful. Then,
               when you want proof of skill, build something and get it checked
-              against a published scoring checklist. Apex Academy Lesson 1 is
+              against a published scoring checklist. NiZ Academy Lesson 1 is
               free with no sign-up, so you can judge the teaching before
               paying anything.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/courses/python-programming-mastery/lesson/1"
-                className="inline-flex min-h-[44px] items-center rounded-full bg-[#F2A900] px-6 py-3 text-sm font-extrabold text-[#00153D] transition hover:bg-[#FFBE2E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00153D]"
+                className="inline-flex min-h-[44px] items-center rounded-full bg-[#D4F53C] px-6 py-3 text-sm font-extrabold text-[#0B0F14] transition hover:bg-[#C6EE4A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B0F14]"
               >
                 Try Lesson 1 free — no sign-up
               </Link>
               <Link
                 href="/courses"
-                className="inline-flex min-h-[44px] items-center rounded-full border border-slate-300 px-6 py-3 text-sm font-bold text-[#00153D] transition hover:border-[#00153D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2A900]"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-slate-300 px-6 py-3 text-sm font-bold text-[#0B0F14] transition hover:border-[#0B0F14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
               >
-                Browse all 14 Apex courses
+                Browse all 14 NiZ Academy courses
               </Link>
             </div>
             <p className="mt-5 text-xs leading-relaxed text-slate-500">
-              Apex Academy — Build, don’t watch. Graded capstones in tech,
+              NiZ Academy — Build, don’t watch. Graded capstones in tech,
               data &amp; design. External course details checked on official
               provider pages on 17 December 2026.
             </p>

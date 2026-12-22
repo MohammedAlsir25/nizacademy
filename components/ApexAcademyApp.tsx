@@ -40,18 +40,11 @@ import {
 import { Header, type ActiveView } from './Header';
 import { Breadcrumbs } from './Breadcrumbs';
 import { coursePath, lessonOnePath, verifyPath } from '@/lib/routes';
-import { HeroShowcase } from './HeroShowcase';
-import { TrustAndRoleMatcher } from './TrustAndRoleMatcher';
 import { ResumeAndSavedBanner } from './ResumeAndSavedBanner';
-import { ScaffoldingSection } from './ScaffoldingSection';
 import { SampleCapstoneSection } from './SampleCapstoneSection';
-import { CourseCatalog } from './CourseCatalog';
-import { CertificationShowcaseSection } from './CertificationShowcaseSection';
-import { WhatsIncludedSection } from './WhatsIncludedSection';
-import { LearnerOutcomesSection } from './LearnerOutcomesSection';
 import { FaqAccordionSection } from './FaqAccordionSection';
-import { TwentyAnswersPromoSection } from './TwentyAnswersPromoSection';
 import { Footer } from './Footer';
+import { NizHomeFrontPage } from './NizHomeFrontPage';
 import BoxLoader from './ui/box-loader';
 import {
   PortfolioSkeleton,
@@ -103,7 +96,6 @@ export function ApexAcademyApp() {
   const [loadedCourses, setLoadedCourses] = useState<Record<string, Course>>({});
   const [loadingCourseId, setLoadingCourseId] = useState<string | null>(null);
   const [lessonChunkLoading, setLessonChunkLoading] = useState(false);
-  const [catalogSavedOnly, setCatalogSavedOnly] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const lastUserIdRef = useRef<string | null>(null);
@@ -648,7 +640,7 @@ export function ApexAcademyApp() {
     };
 
     return (
-      <div className="min-h-screen flex flex-col bg-[#F8FAFC] overflow-x-clip">
+      <div className="min-h-screen flex flex-col bg-[#FFFFFF] overflow-x-clip">
         <Header
           activeView={activeView}
           onNavigate={handleNavigate}
@@ -725,7 +717,7 @@ export function ApexAcademyApp() {
   const flagshipCourse = getCourseSummaryById('python-programming-mastery') ?? COURSE_CATALOG[0];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F1F5F9] text-[#0F172A] overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#EEF2F9] text-[#0B0F14] overflow-x-clip">
       <motion.div
         animate={
           hasOpenSheet && !prefersReducedMotion
@@ -733,7 +725,7 @@ export function ApexAcademyApp() {
             : { scale: 1, borderRadius: '0px' }
         }
         transition={SPRING_CRITICALLY_DAMPED}
-        className="min-h-screen flex flex-col bg-[#F8FAFC] origin-top overflow-x-clip"
+        className="min-h-screen flex flex-col bg-[#FFFFFF] origin-top overflow-x-clip"
       >
         <Header
           activeView={activeView}
@@ -747,11 +739,9 @@ export function ApexAcademyApp() {
         <main id="main-content" tabIndex={-1} className="flex-1">
           {activeView === 'home' && (
             <>
-              {/* APEX-26 order: hero (free Lesson 1) -> product proof ->
-                  how it works -> sample final project -> trust/guarantee ->
-                  pricing -> FAQ. Instructor section deferred (APEX-24). */}
-              <HeroShowcase
-                onExploreCatalog={() => handleNavigate('home', 'catalog')}
+              {/* Approved NiZ front page (Mohammed, 22 Dec 2026): preview
+                  structure/look with real courses, prices and links. */}
+              <NizHomeFrontPage
                 onLaunchDemoCourse={() => void handlePreviewLessonOne(flagshipCourse)}
               />
               <ResumeAndSavedBanner
@@ -764,51 +754,12 @@ export function ApexAcademyApp() {
                 onResumeCourse={handleEnrollAndOpen}
                 onPreviewCourse={(course) => void handlePreviewLessonOne(course)}
                 onToggleBookmark={handleToggleBookmark}
-                onJumpToSavedCatalog={() => {
-                  setCatalogSavedOnly(true);
-                  handleNavigate('home', 'catalog');
-                }}
+                onJumpToSavedCatalog={() => handleNavigate('home', 'catalog')}
               />
-              {/* Product proof: the concrete project each course finishes */}
-              <LearnerOutcomesSection
-                onPreviewCourse={(course) => void handlePreviewLessonOne(course)}
-              />
-              <TrustAndRoleMatcher
-                bookmarkedCourseIds={bookmarkedCourseIds}
-                onToggleBookmark={handleToggleBookmark}
-                onPreviewCourse={(course) => void handlePreviewLessonOne(course)}
-                onSelectCourse={(course) => void handleOpenCourseDetail(course)}
-              />
-              <CourseCatalog
-                variant="featured"
-                enrollments={state.enrollments}
-                certificates={state.certificates}
-                bookmarkedCourseIds={bookmarkedCourseIds}
-                savedOnly={catalogSavedOnly}
-                loadingCourseId={loadingCourseId}
-                onSavedOnlyChange={setCatalogSavedOnly}
-                onToggleBookmark={handleToggleBookmark}
-                isAuthenticated={isAuthenticated}
-                onSelectCourse={(course) => void handleOpenCourseDetail(course)}
-                onResumeCourse={handleEnrollAndOpen}
-                onPreviewCourse={(course) => void handlePreviewLessonOne(course)}
-              />
-              {/* APEX-29: secondary 20 Answers entry point — below the
-                  product proof and catalogue, never above the free
-                  Lesson 1 CTA. */}
-              <TwentyAnswersPromoSection variant="homepage" />
-              {/* How it works */}
-              <ScaffoldingSection />
-              {/* Sample final project + scoring sheet (APEX-19) */}
+              {/* Real sample final project + scoring sheet (APEX-19) */}
               <SampleCapstoneSection
                 onPreviewCourse={(course) => void handlePreviewLessonOne(course)}
               />
-              {/* Trust: sample credential + public verification */}
-              <CertificationShowcaseSection
-                onOpenCertificatesView={() => handleNavigate('certificates')}
-              />
-              {/* Guarantee, then pricing in plain terms */}
-              <WhatsIncludedSection />
               <FaqAccordionSection />
             </>
           )}
@@ -837,14 +788,14 @@ export function ApexAcademyApp() {
       {activeView === 'home' && !hasOpenSheet && pastHero && (
         <div
           aria-label="Quick actions"
-          className="mobile-action-bar md:hidden fixed inset-x-0 bottom-0 z-30 bg-white border-t border-slate-200 flex items-center justify-between gap-3 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] no-print"
+          className="mobile-action-bar md:hidden fixed inset-x-0 bottom-0 z-30 bg-white border-t border-slate-200 flex items-center justify-between gap-3 shadow-[0_-8px_24px_rgba(11,15,20,0.08)] no-print"
         >
           <button
             type="button"
             onClick={() => handleNavigate('home', 'catalog')}
-            className="tactile-press min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200 bg-[#F8FAFC] text-[#0F172A] text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
+            className="tactile-press min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200 bg-[#FFFFFF] text-[#0B0F14] text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <BookOpen className="w-3.5 h-3.5 text-[#0056D2]" />
+            <BookOpen className="w-3.5 h-3.5 text-[#2F5BFF]" />
             <span>Courses</span>
           </button>
 
@@ -852,9 +803,9 @@ export function ApexAcademyApp() {
             type="button"
             onClick={() => void handlePreviewLessonOne(flagshipCourse)}
             data-testid="mobile-try-lesson-free"
-            className="tactile-press flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold whitespace-nowrap shadow-sm"
+            className="tactile-press flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold whitespace-nowrap shadow-sm"
           >
-            <Play className="w-3.5 h-3.5 fill-[#F2A900] text-[#F2A900]" />
+            <Play className="w-3.5 h-3.5 fill-[#D4F53C] text-[#2F5BFF]" />
             <span>Try Lesson 1 free — no sign-up</span>
           </button>
         </div>

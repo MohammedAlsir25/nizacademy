@@ -5,8 +5,8 @@ import BoxLoader from '@/components/ui/box-loader';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
-  title: 'Checkout Confirmed | Apex Academy',
-  description: 'Verify your Ziina checkout and unlock your Apex Academy workspace access.',
+  title: 'Checkout Confirmed | NiZ Academy',
+  description: 'Verify your Ziina checkout and unlock your NiZ Academy workspace access.',
 };
 
 export default function CheckoutSuccessPage() {

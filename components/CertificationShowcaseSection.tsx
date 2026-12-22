@@ -103,21 +103,21 @@ export function CertificationShowcaseSection({
   return (
     <section
       id="certifications"
-      className="apex-section bg-gradient-to-b from-white to-[#F8FAFC] border-t border-slate-200 overflow-x-clip"
+      className="apex-section bg-gradient-to-b from-white to-[#FFFFFF] border-t border-slate-200 overflow-x-clip"
     >
       <div className="apex-container grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Column: Coursera Plus-Inspired Value Proposition & Conversion CTAs */}
         <ScrollReveal className="lg:col-span-5 space-y-6">
           <div>
-            <p className="text-xs font-semibold tracking-[0.06em] uppercase text-[#0056D2]">
-              Apex Plus &amp; Certificates
+            <p className="text-xs font-semibold tracking-[0.06em] uppercase text-[#2F5BFF]">
+              NiZ Plus &amp; Certificates
             </p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-[#0F172A] text-balance">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-[#0B0F14] text-balance">
               Turn every finished project into a certificate anyone can check.
             </h2>
-            <p className="mt-4 text-base text-[#475569] leading-relaxed">
+            <p className="mt-4 text-base text-[#46536A] leading-relaxed">
               Lesson 1 is free with no sign-up and Lessons 2–3 are free with a free
-              account. Apex Plus (7-day free trial) unlocks Lessons 4–12 in all 14
+              account. NiZ Plus (7-day free trial) unlocks Lessons 4–12 in all 14
               courses, the templates and checklists, and unlimited verified
               certificates, covered by our 30-day final-project coaching promise (conditions apply).
             </p>
@@ -131,12 +131,12 @@ export function CertificationShowcaseSection({
                   key={pillar.title}
                   className="flex items-start gap-3.5 rounded-xl bg-white border border-slate-200 p-4 shadow-xs"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-[#EFF6FF] border border-[#0056D2]/15 flex items-center justify-center shrink-0">
-                    <Icon className="w-4.5 h-4.5 text-[#0056D2]" />
+                  <div className="w-9 h-9 rounded-lg bg-[#EEF2FF] border border-[#2F5BFF]/15 flex items-center justify-center shrink-0">
+                    <Icon className="w-4.5 h-4.5 text-[#2F5BFF]" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-[#0F172A]">{pillar.title}</h3>
-                    <p className="mt-1 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                    <h3 className="text-sm font-bold text-[#0B0F14]">{pillar.title}</h3>
+                    <p className="mt-1 text-xs sm:text-sm text-[#46536A] leading-relaxed">
                       {pillar.description}
                     </p>
                   </div>
@@ -149,7 +149,7 @@ export function CertificationShowcaseSection({
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <Link
                 href="/pricing"
-                className="tactile-press inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-sm font-extrabold shadow-[0_10px_28px_rgba(0,86,210,0.24)]"
+                className="tactile-press inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-sm font-extrabold shadow-[0_10px_28px_rgba(47,91,255,0.24)]"
               >
                 <span>Start 7-Day Free Trial</span>
                 <ArrowRight className="w-4 h-4" />
@@ -157,8 +157,8 @@ export function CertificationShowcaseSection({
 
             </div>
 
-            <p className="text-xs text-[#5B6B82] tabular-nums">
-              Apex Plus: 7-day free trial (no card upfront, expires with no charge), then one payment for 31 or 366 days if you choose to pay — nothing auto-renews · 30-day final-project coaching promise (conditions apply) · see pricing
+            <p className="text-xs text-[#5A6B84] tabular-nums">
+              NiZ Plus: 7-day free trial (no card upfront, expires with no charge), then one payment for 31 or 366 days if you choose to pay — nothing auto-renews · 30-day final-project coaching promise (conditions apply) · see pricing
             </p>
           </div>
         </ScrollReveal>
@@ -169,7 +169,7 @@ export function CertificationShowcaseSection({
             <div
               role="group"
               aria-label="Preview credential format"
-              className="inline-flex flex-wrap items-center p-1 rounded-xl bg-[#F1F5F9] border border-slate-200"
+              className="inline-flex flex-wrap items-center p-1 rounded-xl bg-[#EEF2F9] border border-slate-200"
             >
               {PREVIEW_TABS.map((tab, idx) => {
                 const active = activeTabId === tab.id;
@@ -184,14 +184,14 @@ export function CertificationShowcaseSection({
                       }
                     }}
                     className={`tactile-press relative min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
-                      active ? 'text-white' : 'text-[#475569] hover:text-[#0F172A]'
+                      active ? 'text-white' : 'text-[#46536A] hover:text-[#0B0F14]'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="home-cert-preview-mode"
                         transition={SPRING_CRITICALLY_DAMPED}
-                        className="absolute inset-0 rounded-lg bg-[#0056D2]"
+                        className="absolute inset-0 rounded-lg bg-[#2F5BFF]"
                       />
                     )}
                     <span className="relative z-10 whitespace-nowrap">{tab.label}</span>
@@ -200,7 +200,7 @@ export function CertificationShowcaseSection({
               })}
             </div>
 
-            <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#0056D2]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#2F5BFF]">
               Sample Credential · Swipe Deck · {activeIndex + 1} / {PREVIEW_TABS.length}
             </span>
           </div>
@@ -289,7 +289,7 @@ export function CertificationShowcaseSection({
 
             {/* Subtle Swipe Controls & Slide Indicator */}
             <div className="mt-2.5 flex items-center justify-between gap-3 px-1">
-              <p className="text-[11px] font-medium text-[#5B6B82]">
+              <p className="text-[11px] font-medium text-[#5A6B84]">
                 Swipe or drag card to switch credentials
               </p>
 
@@ -298,7 +298,7 @@ export function CertificationShowcaseSection({
                   type="button"
                   onClick={() => goToIndex(activeIndex - 1, -1)}
                   aria-label="Previous certificate"
-                  className="tactile-press w-11 h-11 rounded-xl bg-white border border-slate-200 hover:border-[#0056D2] text-[#475569] hover:text-[#0056D2] flex items-center justify-center cursor-pointer transition-colors"
+                  className="tactile-press w-11 h-11 rounded-xl bg-white border border-slate-200 hover:border-[#2F5BFF] text-[#46536A] hover:text-[#2F5BFF] flex items-center justify-center cursor-pointer transition-colors"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -322,7 +322,7 @@ export function CertificationShowcaseSection({
                         <span
                           className={`h-1.5 rounded-full transition-all ${
                             isCurrent
-                              ? 'w-5 bg-[#0056D2]'
+                              ? 'w-5 bg-[#2F5BFF]'
                               : 'w-1.5 bg-slate-300 hover:bg-slate-400'
                           }`}
                         />
@@ -335,7 +335,7 @@ export function CertificationShowcaseSection({
                   type="button"
                   onClick={() => goToIndex(activeIndex + 1, 1)}
                   aria-label="Next certificate"
-                  className="tactile-press w-11 h-11 rounded-xl bg-white border border-slate-200 hover:border-[#0056D2] text-[#475569] hover:text-[#0056D2] flex items-center justify-center cursor-pointer transition-colors"
+                  className="tactile-press w-11 h-11 rounded-xl bg-white border border-slate-200 hover:border-[#2F5BFF] text-[#46536A] hover:text-[#2F5BFF] flex items-center justify-center cursor-pointer transition-colors"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -344,13 +344,13 @@ export function CertificationShowcaseSection({
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4 px-1">
-            <p className="text-xs text-[#5B6B82]">
+            <p className="text-xs text-[#5A6B84]">
               High-resolution PNG, 2-Page Landscape PDF &amp; LinkedIn sharing included
             </p>
             <button
               type="button"
               onClick={onOpenCertificatesView}
-              className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-2 text-xs font-bold text-[#0056D2] hover:text-[#0041A3] shrink-0 cursor-pointer"
+              className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-2 text-xs font-bold text-[#2F5BFF] hover:text-[#0B1A5C] shrink-0 cursor-pointer"
             >
               <span>Check a certificate ID</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -274,7 +274,7 @@ export function AttentionPulse({
       }
       transition={{ duration: 0.34, ease: AWSMD_EASE }}
       className={`inline-flex items-center transition-shadow duration-300 ${
-        pulsing ? 'ring-2 ring-[#F2A900]/75 rounded-lg' : ''
+        pulsing ? 'ring-2 ring-[#D4F53C]/75 rounded-lg' : ''
       } ${className}`}
     >
       {children}
@@ -314,14 +314,14 @@ export function LaborIllusionStepper({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
       transition={SPRING_SNAPPY}
-      className={`rounded-xl bg-white border border-[#0056D2]/25 p-4 space-y-2.5 shadow-xs ${className}`}
+      className={`rounded-xl bg-white border border-[#2F5BFF]/25 p-4 space-y-2.5 shadow-xs ${className}`}
     >
-      <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#0056D2]">
+      <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#2F5BFF]">
         <span className="inline-flex items-center gap-2">
           <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
           <span>{title}</span>
         </span>
-        <span className="font-mono text-[11px] tabular-nums text-[#5B6B82]">
+        <span className="font-mono text-[11px] tabular-nums text-[#5A6B84]">
           {Math.min(activeStep + 1, steps.length)}/{steps.length}
         </span>
       </div>
@@ -337,14 +337,14 @@ export function LaborIllusionStepper({
                 isDone
                   ? 'text-emerald-700 font-semibold'
                   : isCurrent
-                    ? 'text-[#0F172A] font-bold'
-                    : 'text-[#94A3B8]'
+                    ? 'text-[#0B0F14] font-bold'
+                    : 'text-[#8A99B0]'
               }`}
             >
               {isDone ? (
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               ) : isCurrent ? (
-                <span className="w-3.5 h-3.5 rounded-full border-2 border-[#0056D2] border-t-transparent animate-spin shrink-0" />
+                <span className="w-3.5 h-3.5 rounded-full border-2 border-[#2F5BFF] border-t-transparent animate-spin shrink-0" />
               ) : (
                 <span className="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0" />
               )}
@@ -365,7 +365,7 @@ export function WorkspaceSkeleton() {
     <div
       role="status"
       aria-label="Preparing lesson workspace"
-      className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]"
+      className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#0B0F14]"
     >
       <div className="border-b border-slate-200 bg-white px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -714,14 +714,14 @@ export function FluidSheet({
             ? { transformOrigin }
             : { y, scale: sheetScale, transformOrigin }
         }
-        className={`relative z-10 w-full ${maxWidthClass} bg-white text-[#0F172A] rounded-t-3xl sm:rounded-3xl shadow-[0_32px_80px_rgba(15,23,42,0.18)] ring-1 ring-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col`}
+        className={`relative z-10 w-full ${maxWidthClass} bg-white text-[#0B0F14] rounded-t-3xl sm:rounded-3xl shadow-[0_32px_80px_rgba(11,15,20,0.18)] ring-1 ring-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col`}
       >
         <div
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerEnd}
-          className="bg-[#F8FAFC] text-[#0F172A] shrink-0 select-none touch-none cursor-grab active:cursor-grabbing flex flex-col min-h-0 flex-1"
+          className="bg-[#FFFFFF] text-[#0B0F14] shrink-0 select-none touch-none cursor-grab active:cursor-grabbing flex flex-col min-h-0 flex-1"
         >
           <div className="flex justify-center pt-2.5 pb-1 shrink-0" aria-hidden="true">
             <span className="w-10 h-1 rounded-full bg-slate-300" />

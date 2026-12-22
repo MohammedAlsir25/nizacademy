@@ -9,9 +9,9 @@ export const PYTHON_COURSE: Course = {
   subtitle:
     'Start from your very first print("Hello, World!") and build piece by piece—variables, math, logic, lists, loops, dictionaries, and functions—into a complete Expense & CLI Operations Assistant.',
   instructor: {
-    name: 'Apex Academic Board',
+    name: 'NiZ Academy',
     role: 'Curriculum Review Council',
-    organization: 'Apex Academy',
+    organization: 'NiZ Academy',
   },
   thumbnailKey: 'software-ai',
   primaryMode: 'sandbox',
@@ -77,14 +77,14 @@ export const PYTHON_COURSE: Course = {
             explanation:
               'When you want Python to show text on the screen, use the built-in print() command. Any plain text (called a string) must sit inside matching quotes like "Hello" or \'Hello\'.',
             codeLanguage: 'python',
-            codeSnippet: 'print("Hello, World!")\nprint("Welcome to Apex Academy")',
+            codeSnippet: 'print("Hello, World!")\nprint("Welcome to NiZ Academy")',
           },
         ],
         liveExample: {
           title: 'Live Example: Two-Line Greeting',
           description: 'Load this working snippet to watch Python print two lines cleanly into the console.',
-          code: 'print("Starting Python...")\nprint("Hello from Apex!")',
-          expectedOutput: 'Starting Python...\nHello from Apex!',
+          code: 'print("Starting Python...")\nprint("Hello from NiZ!")',
+          expectedOutput: 'Starting Python...\nHello from NiZ!',
         },
         commonMistake: {
           title: 'Forgetting Quotes Around Text',
@@ -182,7 +182,7 @@ print("Replace me")
               'A variable is simply a named sticky note attached to a value in computer memory. You create one with a name, an equals sign (=), and a value. Later, whenever you type the name, Python pulls out whatever is stored inside.',
             analogy: 'Think of a kitchen jar labeled "sugar" — you write the label once so you always know what is inside.',
             codeLanguage: 'python',
-            codeSnippet: 'app_name = "Apex Wallet"\nowner = "Maya"\nprint(app_name)',
+            codeSnippet: 'app_name = "NiZ Wallet"\nowner = "Maya"\nprint(app_name)',
           },
           {
             heading: 'Mixing Variables into Text with f-strings',

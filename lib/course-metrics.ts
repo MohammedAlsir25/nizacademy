@@ -1,7 +1,7 @@
 import type { Course, CourseSummary, DisciplineTrack, SkillLevel } from './curriculum-types';
 
 /**
- * Apex Academy taxonomy (single source of truth for public copy):
+ * NiZ Academy taxonomy (single source of truth for public copy):
  * - A **course** is one 12-lesson build ending in a final project assessed against a published rubric.
  * - A **pathway** is a group of related courses (3 pathways: 5 + 5 + 4 courses).
  * - A **pathway diploma** is earned by completing every course in a pathway.

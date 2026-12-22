@@ -1,4 +1,4 @@
--- Migration 0001 (UP): Core Apex Academy tables, triggers, RLS, and verification RPC
+-- Migration 0001 (UP): Core NiZ Academy tables, triggers, RLS, and verification RPC
 create extension if not exists "pgcrypto";
 
 create table if not exists public.profiles (

@@ -40,7 +40,7 @@ export function formatBenchmarkPrice(
 }
 
 /**
- * Price Placebo Effect: Institutional rigor signals explaining why Apex Academy
+ * Price Placebo Effect: Institutional rigor signals explaining why NiZ Academy
  * credentials hold higher signal than passive video badges.
  */
 export const CREDENTIAL_RIGOR_PILLARS: Array<{
@@ -80,7 +80,7 @@ export const BECAUSE_RATIONALES = {
   freeTrialCta:
     'No card upfront and nothing is charged today. The trial simply expires after 7 days — there is nothing to cancel.',
   paywallLessonsGate:
-    'Lessons 4–12 are paid. Apex Plus unlocks them, plus the templates and checklists, across all 14 courses; a single-course purchase unlocks one course.',
+    'Lessons 4–12 are paid. NiZ Plus unlocks them, plus the templates and checklists, across all 14 courses; a single-course purchase unlocks one course.',
   paywallCertificateGate:
     'Certificates are part of the paid plans. The free lessons (Lesson 1 with no sign-up, Lessons 2–3 with a free account) let you check the course before paying.',
   guaranteeNote:
@@ -151,7 +151,7 @@ export function computeCourseEndowment(
     notesCount,
     progressPct,
     recipientName,
-    draftVerificationId: `APEX-2026-${shortTrack}-${shortCourse}`,
+    draftVerificationId: `NIZ-2027-${shortTrack}-${shortCourse}`,
   };
 }
 

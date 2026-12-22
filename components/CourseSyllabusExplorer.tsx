@@ -73,30 +73,30 @@ export function CourseSyllabusExplorer({
   return (
     <div className="space-y-8">
       {/* Inside Lesson 01 Free Interactive Preview Card */}
-      <div className="rounded-2xl bg-[#EFF6FF] border border-[#0056D2]/20 p-5 sm:p-6 grid lg:grid-cols-12 gap-5 items-center">
+      <div className="rounded-2xl bg-[#EEF2FF] border border-[#2F5BFF]/20 p-5 sm:p-6 grid lg:grid-cols-12 gap-5 items-center">
         <div className="lg:col-span-7 space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.05em] text-[#0056D2]">
-            <Puzzle className="w-4 h-4 text-[#F2A900] shrink-0" />
+          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.05em] text-[#2F5BFF]">
+            <Puzzle className="w-4 h-4 text-[#2F5BFF] shrink-0" />
             <span>Inside Lesson 01 · Free Interactive Preview</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A]">
+          <h3 className="text-lg sm:text-xl font-extrabold text-[#0B0F14]">
             <InlineMarkdown text={lessonOnePreview.deliverableTitle} />
           </h3>
           {lessonOnePreview.puzzlePiece && (
-            <p className="text-xs sm:text-sm font-medium text-[#334155] leading-relaxed">
+            <p className="text-xs sm:text-sm font-medium text-[#2A3444] leading-relaxed">
               <InlineMarkdown text={lessonOnePreview.puzzlePiece} />
             </p>
           )}
           {lessonOnePreview.tryItMission && (
-            <p className="text-xs text-[#475569] leading-relaxed">
-              <strong className="text-[#0F172A]">Hands-On Mission:</strong>{' '}
+            <p className="text-xs text-[#46536A] leading-relaxed">
+              <strong className="text-[#0B0F14]">Hands-On Mission:</strong>{' '}
               <InlineMarkdown text={lessonOnePreview.tryItMission} />
             </p>
           )}
           <div className="pt-1">
             <Link
               href={lessonOnePath(getCourseSummaryById(courseId)?.slug ?? courseId)}
-              className="tactile-press inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold whitespace-nowrap shadow-xs"
+              className="tactile-press inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold whitespace-nowrap shadow-xs"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
               <span>Launch Lesson 01 Free in Browser</span>
@@ -105,17 +105,17 @@ export function CourseSyllabusExplorer({
         </div>
 
         {codePreviewSnippet && (
-          <div className="lg:col-span-5 rounded-xl bg-[#FFFBEB] border-2 border-[#0056D2]/30 p-4 text-[#0F172A] space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-bold text-[#0056D2]">
+          <div className="lg:col-span-5 rounded-xl bg-[#FBFEEF] border-2 border-[#2F5BFF]/30 p-4 text-[#0B0F14] space-y-2">
+            <div className="flex items-center justify-between text-[11px] font-bold text-[#2F5BFF]">
               <span className="inline-flex items-center gap-1.5">
                 <Code2 className="w-3.5 h-3.5" />
                 <span>Lesson 1 starter code</span>
               </span>
-              <span className="font-mono uppercase text-[#92400E]">
+              <span className="font-mono uppercase text-[#0B1A5C]">
                 {lessonOnePreview.runtime ?? 'browser'}
               </span>
             </div>
-            <pre className="rounded-lg bg-[#FFFDF7] border border-[#0056D2]/20 p-2.5 font-mono text-[11px] text-[#0F172A] overflow-x-auto whitespace-pre-wrap leading-relaxed max-h-36">
+            <pre className="rounded-lg bg-[#FFFFFF] border border-[#2F5BFF]/20 p-2.5 font-mono text-[11px] text-[#0B0F14] overflow-x-auto whitespace-pre-wrap leading-relaxed max-h-36">
               {codePreviewSnippet}
             </pre>
           </div>
@@ -138,8 +138,8 @@ export function CourseSyllabusExplorer({
               onClick={() => setPhaseFilter(tab.id)}
               className={`tactile-press min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
                 isActive
-                  ? 'bg-[#0056D2] border-[#0056D2] text-white shadow-xs'
-                  : 'bg-[#F8FAFC] border-slate-200 text-[#475569] hover:text-[#0F172A] hover:border-[#0056D2]/40'
+                  ? 'bg-[#2F5BFF] border-[#2F5BFF] text-white shadow-xs'
+                  : 'bg-[#FFFFFF] border-slate-200 text-[#46536A] hover:text-[#0B0F14] hover:border-[#2F5BFF]/40'
               }`}
             >
               {tab.id === 'all' ? `All ${modules.length} Lessons` : tab.label}
@@ -153,39 +153,39 @@ export function CourseSyllabusExplorer({
         {visibleModules.map(({ mod, idx }) => (
           <div
             key={mod.id}
-            className="h-full rounded-2xl bg-[#F8FAFC] text-[#0F172A] p-5 border border-slate-200 hover:border-[#0056D2]/35 transition-colors flex items-start gap-4"
+            className="h-full rounded-2xl bg-[#FFFFFF] text-[#0B0F14] p-5 border border-slate-200 hover:border-[#2F5BFF]/35 transition-colors flex items-start gap-4"
           >
             <span
               className={`w-9 h-9 rounded-xl font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums ${
                 idx === 0
-                  ? 'bg-[#F2A900] text-[#0F172A]'
-                  : 'bg-[#EFF6FF] text-[#0056D2] border border-[#0056D2]/15'
+                  ? 'bg-[#D4F53C] text-[#0B0F14]'
+                  : 'bg-[#EEF2FF] text-[#2F5BFF] border border-[#2F5BFF]/15'
               }`}
             >
               {mod.number}
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#0056D2]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#2F5BFF]">
                   {mod.scaffoldingStage}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B82] tabular-nums">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5A6B84] tabular-nums">
                   <Clock className="w-3 h-3" />
                   {mod.durationMinutes} min
                 </span>
               </div>
-              <h3 className="mt-1 text-base font-extrabold text-[#0F172A]">
+              <h3 className="mt-1 text-base font-extrabold text-[#0B0F14]">
                 <InlineMarkdown text={mod.title} />
               </h3>
-              <p className="mt-1 text-xs text-[#475569] leading-relaxed">
+              <p className="mt-1 text-xs text-[#46536A] leading-relaxed">
                 <InlineMarkdown text={mod.lessonSummary} />
               </p>
               <p className="mt-2">
                 <span
                   className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-bold ${
                     idx < 3
-                      ? 'bg-[#EFF6FF] border border-[#0056D2]/25 text-[#0056D2]'
-                      : 'bg-white border border-slate-300 text-[#475569]'
+                      ? 'bg-[#EEF2FF] border border-[#2F5BFF]/25 text-[#2F5BFF]'
+                      : 'bg-white border border-slate-300 text-[#46536A]'
                   }`}
                 >
                   {lessonAccessLabel(idx)}
@@ -194,9 +194,9 @@ export function CourseSyllabusExplorer({
               {idx === 0 && (
                 <Link
                   href={lessonOnePath(getCourseSummaryById(courseId)?.slug ?? courseId)}
-                  className="tap-link mt-1 items-center gap-1.5 text-xs font-bold text-[#0056D2] hover:underline"
+                  className="tap-link mt-1 items-center gap-1.5 text-xs font-bold text-[#2F5BFF] hover:underline"
                 >
-                  <Play className="w-3 h-3 fill-[#F2A900] text-[#F2A900]" />
+                  <Play className="w-3 h-3 fill-[#D4F53C] text-[#2F5BFF]" />
                   <span>Open Free Interactive Preview</span>
                 </Link>
               )}

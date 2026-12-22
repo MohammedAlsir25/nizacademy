@@ -16,9 +16,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "Python",
     "subtitle": "Start from your very first print(\"Hello, World!\") and build piece by piece—variables, math, logic, lists, loops, dictionaries, and functions—into a complete Expense & CLI Operations Assistant.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "software-ai",
     "primaryMode": "sandbox",
@@ -157,9 +157,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "Prompt Engineering",
     "subtitle": "Start from how LLMs predict text and write your first clear directive, then layer roles, {{variables}}, strict JSON, few-shot examples, grounding, Chain-of-Thought, and injection defense into a Guardrailed Copilot.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "software-ai",
     "primaryMode": "sandbox",
@@ -298,9 +298,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "Machine Learning Engineer",
     "subtitle": "Start from what Machine Learning actually is and build every piece in pure Python—averages, variance, Z-score scaling, linear predictions, gradient descent, sigmoid risk, precision/recall/F1, and cosine similarity—into a Fraud Scoring Engine.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "software-ai",
     "primaryMode": "sandbox",
@@ -439,9 +439,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "Full-Stack Web & TypeScript",
     "subtitle": "Start from clean typed UI state and immutable array transforms, then build REST API validation, cursor pagination, SQL relational queries, RBAC authorization guards, sliding-window rate limiters, idempotent webhooks, and a Full-Stack SaaS API Final project.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "software-ai",
     "primaryMode": "sandbox",
@@ -580,9 +580,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "AI for Business Leaders",
     "subtitle": "Start from separating real AI leverage from hype, then master workflow opportunity audits, executive prompt templates, AI ROI payback calculators, RAG vs fine-tuning choices, hallucination & PII guardrails, pilot adoption tracking, and an Enterprise AI Charter.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "software-ai",
     "primaryMode": "deliverable",
@@ -721,9 +721,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "SQL",
     "subtitle": "Start from your very first SELECT query on a single table and assemble piece by piece—WHERE, NULL safety, sorting, math aliases, INNER/LEFT JOINs, GROUP BY, HAVING, CTEs, and window functions—into a SaaS revenue & retention query pack.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "data-cloud",
     "primaryMode": "sandbox",
@@ -862,9 +862,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "Data Analyst",
     "subtitle": "Learn how analysts turn raw events into executive decisions—starting from table grain and clear metric definitions, through SQL funnel math, CASE tiers, Python null/outlier cleaning, and A/B lift validation.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "data-cloud",
     "primaryMode": "sandbox",
@@ -1003,9 +1003,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "Cyber Security",
     "subtitle": "Starts with the basics — the CIA Triad (confidentiality, integrity, availability) and access controls — then builds to writing SQL queries over security logs, spotting phishing and risky firewall rules in code, scoring vulnerabilities, and a final incident-response project. From Lesson 3 you write SQL and small scripts, so some coding familiarity helps; Lesson 1 is free to check the level.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "data-cloud",
     "primaryMode": "sandbox",
@@ -1144,9 +1144,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "Excel & Financial Modeling",
     "subtitle": "Start from clean gross margin formulas and conditional volume pricing, then build SUMIFS rollups, SQL pivot aggregations, ARR compound growth projections, CAC/LTV payback math, runway calculators, DCF NPV models, and a simplified linked financial model.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "data-cloud",
     "primaryMode": "sandbox",
@@ -1285,9 +1285,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "Computer Support Specialist",
     "subtitle": "Start from how CPU, RAM, storage, and POST boot a computer—then build step-by-step through binary/IPv4, CIDR subnet math, OSI layers, DNS/DHCP outages, ticket triage, SLA routing, and Zero-Trust MFA recovery.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "data-cloud",
     "primaryMode": "sandbox",
@@ -1426,9 +1426,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "UI/UX Designer",
     "subtitle": "Start from what separates UX from UI and empathy-first user flows, then master visual hierarchy, WCAG contrast math, typography measures, 8pt nested spacing, interactive states, 60-30-10 tokens, and Nielsen heuristics into an Accessible SaaS Checkout.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "ux-product",
     "primaryMode": "sandbox",
@@ -1567,9 +1567,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "Agile Project Management",
     "subtitle": "Start from clear project charters and Waterfall vs Agile trade-offs, then build WBS task breakdowns, PERT & critical-path calculators, sprint velocity forecasters, RICE prioritization engines, risk reserves, and a SaaS Launch Playbook.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "ux-product",
     "primaryMode": "deliverable",
@@ -1708,9 +1708,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "Digital Marketing Specialist",
     "subtitle": "Start from full-funnel customer journeys and value propositions, then master search intent SEO, landing page CRO, CTR/CPC/CPA unit economics, ROAS & CAC payback calculators, clean UTM builders, paid bid ceilings, and lifecycle automation.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "ux-product",
     "primaryMode": "sandbox",
@@ -1849,9 +1849,9 @@ export const COURSE_CATALOG: CourseSummary[] = [
     "title": "Social Media Specialist",
     "subtitle": "Start from how discovery feeds differ from community channels and define 4 sustainable content pillars—then craft 3-second hooks, short-form retention scripts, content repurposing, weighted engagement calculators, creator ROI attribution, and crisis SLAs.",
     "instructor": {
-      "name": "Apex Academic Board",
+      "name": "NiZ Academy",
       "role": "Curriculum Review Council",
-      "organization": "Apex Academy"
+      "organization": "NiZ Academy"
     },
     "thumbnailKey": "ux-product",
     "primaryMode": "sandbox",

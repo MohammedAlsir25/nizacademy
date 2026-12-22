@@ -5,7 +5,7 @@ import { SITE_OG_IMAGE } from '@/lib/seo';
 import BoxLoader from '@/components/ui/box-loader';
 
 const SIGNIN_DESCRIPTION =
-  'Sign in to Apex Academy to continue your 14 project-based courses, save practice workspace progress, and verify earned credentials.';
+  'Sign in to NiZ Academy to continue your 14 project-based courses, save practice workspace progress, and verify earned credentials.';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: '/signin',
   },
   openGraph: {
-    title: 'Sign In | Apex Academy',
+    title: 'Sign In | NiZ Academy',
     description: SIGNIN_DESCRIPTION,
     url: '/signin',
     type: 'website',

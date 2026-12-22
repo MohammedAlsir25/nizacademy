@@ -48,10 +48,10 @@ const VARIANTS: Record<PixelCardVariant, VariantPreset> = {
     gap: 5,
     speed: 35,
     colors: {
-      dark: ['#f8fafc', '#f1f5f9', '#cbd5e1'],
+      dark: ['#FFFFFF', '#EEF2F9', '#C9D2E0'],
       light: ['#18181b', '#52525b', '#a1a1aa'],
     },
-    glow: { dark: '#cbd5e1', light: '#71717a' },
+    glow: { dark: '#C9D2E0', light: '#71717a' },
     noFocus: false,
   },
   blue: {
@@ -59,9 +59,9 @@ const VARIANTS: Record<PixelCardVariant, VariantPreset> = {
     speed: 25,
     colors: {
       dark: ['#e0f2fe', '#7dd3fc', '#0ea5e9'],
-      light: ['#0c4a6e', '#0369a1', '#0284c7'],
+      light: ['#0c4a6e', '#0369a1', '#2F5BFF'],
     },
-    glow: { dark: '#0ea5e9', light: '#0284c7' },
+    glow: { dark: '#0ea5e9', light: '#2F5BFF' },
     noFocus: false,
   },
   yellow: {

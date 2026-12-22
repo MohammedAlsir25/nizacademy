@@ -22,21 +22,21 @@ export function TwentyAnswersPromoSection({
     <section
       aria-labelledby={`twenty-answers-promo-${variant}`}
       data-testid={`twenty-answers-promo-${variant}`}
-      className="bg-[#F8FAFC]"
+      className="bg-[#FFFFFF]"
     >
       <div className="apex-container py-8 sm:py-10">
         <div className="flex flex-col gap-5 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0 max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0056D2]">
+            <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#2F5BFF]">
               <ListOrdered className="h-4 w-4" /> 20 Answers exercise
             </p>
             <h2
               id={`twenty-answers-promo-${variant}`}
-              className="mt-2 text-2xl font-extrabold tracking-tight text-[#0F172A]"
+              className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B0F14]"
             >
               Not sure where to start? Write your way there.
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+            <p className="mt-2 text-sm leading-relaxed text-[#46536A]">
               Answer one question 20 different ways: what could you learn and
               build in the next 3, 6, or 12 months to move towards your
               target role? The first few will be obvious — the last few are
@@ -47,7 +47,7 @@ export function TwentyAnswersPromoSection({
           </div>
           <Link
             href={href}
-            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full border border-[#0056D2] bg-white px-6 py-3 text-sm font-bold text-[#0056D2] transition-colors hover:bg-[#0056D2]/5"
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full border border-[#2F5BFF] bg-white px-6 py-3 text-sm font-bold text-[#2F5BFF] transition-colors hover:bg-[#2F5BFF]/5"
           >
             Start the 20 Answers exercise
             <ArrowRight className="h-4 w-4" />

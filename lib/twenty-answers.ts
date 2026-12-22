@@ -195,16 +195,16 @@ export function buildTwentyAnswersPlanMarkdown(
   });
   lines.push(
     '',
-    '## A concrete next step at Apex Academy',
+    '## A concrete next step at NiZ Academy',
     '',
     `Recommended course: **${course.title}** (${course.track} pathway).`,
     `By Lesson 12 you finish: **${course.capstoneTitle}** — ${course.capstoneSummary}`,
     '',
-    'Lesson 1 is free with no sign-up; a free account unlocks Lessons 2–3, and Lessons 4–12 are paid (Apex Plus or a single-course purchase).',
+    'Lesson 1 is free with no sign-up; a free account unlocks Lessons 2–3, and Lessons 4–12 are paid (NiZ Plus or a single-course purchase).',
     '',
     '---',
     '',
-    'Written with the 20 Answers exercise at Apex Academy. Your answers were stored only in your browser and were never published.',
+    'Written with the 20 Answers exercise at NiZ Academy. Your answers were stored only in your browser and were never published.',
     ''
   );
   return lines.join('\n');

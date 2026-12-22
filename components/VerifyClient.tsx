@@ -72,7 +72,7 @@ export function VerifyClient({ initialCode }: { initialCode: string | null }) {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#0B0F14] overflow-x-clip">
       <Header
         activeView="certificates"
         enrolledCount={Object.keys(state.enrollments).length}

@@ -6,37 +6,67 @@
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
   --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --color-midnight: #00205b;
-  --color-midnight-deep: #00153d;
-  --color-ocean: #0056d2;
-  --color-sky: #307fe2;
-  --color-sun: #f2a900;
-  --color-sand: #ffe264;
-  --color-canvas: #f8fafc;
+  --color-midnight: #0B1A5C;
+  --color-midnight-deep: #0B0F14;
+  --color-ocean: #2F5BFF;
+  --color-sky: #2F5BFF;
+  --color-sun: #D4F53C;
+  --color-sand: #D4F53C;
+  --color-canvas: #FFFFFF;
   --color-surface: #ffffff;
-  --color-ink: #0f172a;
+  --color-ink: #0B0F14;
+  /* NiZ Academy palette (locked 22 Dec 2026) */
+  --color-niz-ink: #0B0F14;
+  --color-niz-navy: #0B1A5C;
+  --color-niz-royal: #2F5BFF;
+  --color-niz-lime: #D4F53C;
+}
+
+@theme {
+  /* Remap legacy utility scales onto the NiZ palette so every page
+     (player, auth, verify, pricing) follows the same system. */
+  --color-slate-50: #F5F8FF;
+  --color-slate-100: #EEF2F9;
+  --color-slate-200: #DFE6F2;
+  --color-slate-300: #C9D2E0;
+  --color-slate-400: #8A99B0;
+  --color-slate-500: #5A6B84;
+  --color-slate-600: #46536A;
+  --color-slate-700: #2A3444;
+  --color-slate-800: #141B26;
+  --color-slate-900: #0B0F14;
+  --color-blue-50: #EEF2FF;
+  --color-blue-100: #DCE6FF;
+  --color-blue-600: #2F5BFF;
+  --color-blue-700: #0B1A5C;
+  --color-amber-50: #FBFEEF;
+  --color-amber-100: #F2FBD2;
+  --color-amber-400: #D4F53C;
+  --color-amber-500: #B8DE2E;
+  --color-amber-700: #0B1A5C;
+  --color-amber-800: #0B1A5C;
 }
 
 :root {
-  --bg-canvas: #f8fafc;
+  --bg-canvas: #FFFFFF;
   --bg-surface: #ffffff;
-  --bg-surface-muted: #f1f5f9;
-  --border-hairline: #e2e8f0;
-  --ink-primary: #0f172a;
-  --ink-secondary: #334155;
-  --ink-muted: #64748b;
-  --brand-primary: #0056d2;
-  --brand-primary-hover: #0041a3;
-  --accent-gold: #f2a900;
+  --bg-surface-muted: #EEF2F9;
+  --border-hairline: #DFE6F2;
+  --ink-primary: #0B0F14;
+  --ink-secondary: #2A3444;
+  --ink-muted: #5A6B84;
+  --brand-primary: #2F5BFF;
+  --brand-primary-hover: #0B1A5C;
+  --accent-gold: #D4F53C;
   --surface-editor: #0b1220;
-  --surface-footer: #00153d;
+  --surface-footer: #0B0F14;
 }
 
 @layer base {
   html {
     font-size: 100%;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #FFFFFF;
+    color: #0B0F14;
     /* Keep anchored/focused content clear of the sticky header (APEX-08) */
     scroll-padding-top: 5.5rem;
   }
@@ -59,8 +89,8 @@
     font-optical-sizing: auto;
     line-height: 1.5;
     letter-spacing: 0em;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #FFFFFF;
+    color: #0B0F14;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -104,7 +134,7 @@
      Components that set their own focus-visible ring keep theirs (utility
      layer wins over base); this covers everything else. */
   :focus-visible {
-    outline: 2px solid #0056d2;
+    outline: 2px solid #2F5BFF;
     outline-offset: 2px;
   }
 
@@ -116,7 +146,7 @@
     z-index: 100;
     padding: 0.75rem 1.25rem;
     border-radius: 9999px;
-    background: #0056d2;
+    background: #2F5BFF;
     color: #ffffff;
     font-size: 0.875rem;
     font-weight: 700;
@@ -136,13 +166,13 @@
 
   .skip-link:focus-visible {
     top: 1rem;
-    outline-color: #f2a900;
+    outline-color: #D4F53C;
   }
 }
 
 /* Shared homepage design system: one section rhythm, container and
-   heading scale so sections read as one product (blue #0056D2 / gold
-   #F2A900 pathway identity). */
+   heading scale so sections read as one product (blue #2F5BFF / gold
+   #D4F53C pathway identity). */
 .apex-section { padding-block: 3rem; }
 @media (min-width: 768px) { .apex-section { padding-block: 4rem; } }
 .tap-link {
@@ -162,13 +192,28 @@
 }
 
 .apex-container { max-width: 1200px; margin-inline: auto; padding-inline: 1.25rem; }
+
+/* NiZ Academy design devices: lime pill badges, lime underlines,
+   bold blocks. Blue does the work, lime gets the click. */
+.niz-pill {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  background: #D4F53C; color: #0B0F14; border-radius: 9999px;
+  padding: 0.3rem 0.8rem; font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2;
+}
+.niz-underline {
+  background-image: linear-gradient(transparent 62%, #D4F53C 62%, #D4F53C 92%, transparent 92%);
+  background-repeat: no-repeat; padding-inline: 0.08em;
+}
+.niz-block-royal { background: #2F5BFF; color: #FFFFFF; border-radius: 28px; }
+.niz-block-ink { background: #0B0F14; color: #FFFFFF; border-radius: 28px; }
 @media (min-width: 640px) { .apex-container { padding-inline: 1.5rem; } }
 
 /* Soft daylight paper grid */
 .bg-architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11,15,20, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11,15,20, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -214,7 +259,7 @@
 .skeleton-shimmer {
   position: relative;
   overflow: hidden;
-  background-color: #e2e8f0;
+  background-color: #DFE6F2;
 }
 
 .skeleton-shimmer::after {
@@ -245,14 +290,14 @@
   -webkit-backdrop-filter: none;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 8px 24px rgba(15, 23, 42, 0.06);
+    0 8px 24px rgba(11,15,20, 0.06);
 }
 
 .glass-daylight-chip {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px) saturate(160%);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 4px 16px rgba(11,15,20, 0.06);
 }
 
 /* Transparent Apple Glass backdrop & elevated frosted card */
@@ -269,10 +314,10 @@
   border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 24px 64px rgba(15, 23, 42, 0.14);
+    0 24px 64px rgba(11,15,20, 0.14);
 }
 
-/* 3D Isometric Sun Marigold (#F2A900) Box Loader */
+/* 3D Isometric Sun Marigold (#D4F53C) Box Loader */
 .boxes {
   --size: 32px;
   --duration: 800ms;
@@ -326,7 +371,7 @@
 }
 
 .boxes .box > .face-front {
-  background: #f2a900;
+  background: #D4F53C;
   transform: rotateX(-90deg) translateZ(calc(var(--size) / 2));
 }
 
@@ -336,12 +381,12 @@
 }
 
 .boxes .box > .face-top {
-  background: #ffe264;
+  background: #D4F53C;
   transform: translateZ(calc(var(--size) / 2));
 }
 
 .boxes .box > .face-back {
-  background: rgba(242, 169, 0, 0.18);
+  background: rgba(212,245,60, 0.18);
   box-shadow: none;
   filter: blur(2px);
   transform: translateZ(calc(var(--size) * -1.2));
@@ -417,13 +462,13 @@
   }
 
   .pixel-card[data-theme='light'] {
-    --pixel-card-surface: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    --pixel-card-edge: rgba(15, 23, 42, 0.12);
-    --pixel-card-edge-active: rgba(0, 86, 210, 0.42);
+    --pixel-card-surface: linear-gradient(180deg, #ffffff 0%, #FFFFFF 100%);
+    --pixel-card-edge: rgba(11,15,20, 0.12);
+    --pixel-card-edge-active: rgba(47,91,255, 0.42);
     --pixel-card-highlight: rgba(255, 255, 255, 1);
     --pixel-card-shadow:
-      0 20px 44px -24px rgba(0, 86, 210, 0.2),
-      0 8px 18px -12px rgba(15, 23, 42, 0.1);
+      0 20px 44px -24px rgba(47,91,255, 0.2),
+      0 8px 18px -12px rgba(11,15,20, 0.1);
   }
 
   .pixel-card::after {
@@ -448,7 +493,7 @@
   .pixel-card:focus-visible {
     box-shadow:
       var(--pixel-card-shadow),
-      0 0 0 3px rgba(0, 86, 210, 0.35);
+      0 0 0 3px rgba(47,91,255, 0.35);
   }
 
   .pixel-card-canvas {
@@ -471,7 +516,7 @@
     --tc-shadow-color: rgba(0, 0, 0, 0.55);
     --tc-rim-color: rgba(255, 255, 255, 0.08);
     --tc-rim-light: rgba(255, 255, 255, 0.12);
-    --tc-surface: #0f172a;
+    --tc-surface: #0B0F14;
     position: relative;
     display: flex;
     align-items: center;
@@ -485,8 +530,8 @@
   }
 
   .tilted-card[data-theme='light'] {
-    --tc-shadow-color: rgba(0, 86, 210, 0.18);
-    --tc-rim-color: rgba(15, 23, 42, 0.11);
+    --tc-shadow-color: rgba(47,91,255, 0.18);
+    --tc-rim-color: rgba(11,15,20, 0.11);
     --tc-rim-light: rgba(255, 255, 255, 0.96);
     --tc-surface: #ffffff;
   }
@@ -614,7 +659,7 @@
 
   .tilted-card:focus-visible .tilted-card__rim {
     box-shadow:
-      inset 0 0 0 2px rgba(0, 86, 210, 0.7),
+      inset 0 0 0 2px rgba(47,91,255, 0.7),
       inset 0 0 0 3px rgba(255, 255, 255, 0.85);
   }
 
@@ -637,9 +682,9 @@
     border-radius: 7px;
     background: #ffffff;
     box-shadow:
-      0 0 0 1px rgba(15, 23, 42, 0.1),
-      0 8px 18px -6px rgba(15, 23, 42, 0.24);
-    color: #0f172a;
+      0 0 0 1px rgba(11,15,20, 0.1),
+      0 8px 18px -6px rgba(11,15,20, 0.24);
+    color: #0B0F14;
     font-size: 11px;
     font-weight: 700;
     line-height: 15px;
@@ -655,7 +700,7 @@
 .glass-midnight {
   background: linear-gradient(
     180deg,
-    rgba(0, 32, 91, 0.9) 0%,
+    rgba(11,26,92, 0.9) 0%,
     rgba(0, 21, 61, 0.88) 100%
   );
   backdrop-filter: blur(20px) saturate(170%);
@@ -684,7 +729,7 @@
   -webkit-backdrop-filter: blur(14px) saturate(170%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 8px 20px rgba(15, 23, 42, 0.18);
+    0 8px 20px rgba(11,15,20, 0.18);
 }
 
 /* Soft horizontal scroll edge mask (no hard clipping) */
@@ -727,15 +772,15 @@
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: padding-box;
-  background-color: rgba(15, 23, 42, 0.18);
+  background-color: rgba(11,15,20, 0.18);
 }
 
 *:not(.no-scrollbar)::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 86, 210, 0.42);
+  background-color: rgba(47,91,255, 0.42);
 }
 
 *:not(.no-scrollbar)::-webkit-scrollbar-thumb:active {
-  background-color: rgba(0, 86, 210, 0.62);
+  background-color: rgba(47,91,255, 0.62);
 }
 
 .editor-dark-scroll:not(.no-scrollbar)::-webkit-scrollbar-thumb,
@@ -745,13 +790,13 @@
 
 .editor-dark-scroll:not(.no-scrollbar)::-webkit-scrollbar-thumb:hover,
 .editor-dark-scroll *:not(.no-scrollbar)::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(242, 169, 0, 0.55);
+  background-color: rgba(212,245,60, 0.55);
 }
 
 @supports not selector(::-webkit-scrollbar) {
   *:not(.no-scrollbar) {
     scrollbar-width: thin;
-    scrollbar-color: rgba(15, 23, 42, 0.22) transparent;
+    scrollbar-color: rgba(11,15,20, 0.22) transparent;
   }
 
   .editor-dark-scroll:not(.no-scrollbar) {
@@ -821,7 +866,7 @@
   .glass-midnight,
   .glass-midnight-deep,
   .glass-chip {
-    background: #00153d;
+    background: #0B0F14;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -833,7 +878,7 @@
     background: #ffffff;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    border-bottom: 1.5px solid #0f172a;
+    border-bottom: 1.5px solid #0B0F14;
   }
 }
 
@@ -846,7 +891,7 @@
   html,
   body {
     background: #ffffff !important;
-    color: #00205b !important;
+    color: #0B1A5C !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -880,7 +925,7 @@
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #0056d2;
+  outline: 2px solid #2F5BFF;
   outline-offset: 1px;
 }
 

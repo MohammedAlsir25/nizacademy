@@ -63,99 +63,99 @@ const VISUAL_BY_COURSE_ID: Record<string, CourseVisualMeta> = {
   'python-programming-mastery': {
     code: 'PY',
     trackShort: 'PYTHON',
-    gradient: 'linear-gradient(135deg, #0D47A1 0%, #0056D2 55%, #1D6FE8 100%)',
-    accentHex: '#FFE264',
+    gradient: 'linear-gradient(135deg, #0D47A1 0%, #2F5BFF 55%, #2F5BFF 100%)',
+    accentHex: '#D4F53C',
     iconKey: 'terminal',
   },
   'prompt-engineering-systems': {
     code: 'AI',
     trackShort: 'PROMPTS',
-    gradient: 'linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #0284C7 100%)',
-    accentHex: '#FFE264',
+    gradient: 'linear-gradient(135deg, #0B1A5C 0%, #0B1A5C 55%, #2F5BFF 100%)',
+    accentHex: '#D4F53C',
     iconKey: 'sparkles',
   },
   'machine-learning-engineering': {
     code: 'ML',
     trackShort: 'ML LABS',
-    gradient: 'linear-gradient(135deg, #0F3D91 0%, #0056D2 55%, #2563EB 100%)',
-    accentHex: '#FFE264',
+    gradient: 'linear-gradient(135deg, #0F3D91 0%, #2F5BFF 55%, #2F5BFF 100%)',
+    accentHex: '#D4F53C',
     iconKey: 'brain',
   },
   'fullstack-web-typescript': {
     code: 'TS',
     trackShort: 'FULL-STACK',
-    gradient: 'linear-gradient(135deg, #0B4FBF 0%, #0056D2 52%, #0284C7 100%)',
-    accentHex: '#FFE264',
+    gradient: 'linear-gradient(135deg, #0B4FBF 0%, #2F5BFF 52%, #2F5BFF 100%)',
+    accentHex: '#D4F53C',
     iconKey: 'code',
   },
   'ai-for-business-leaders': {
     code: 'AI·BIZ',
     trackShort: 'STRATEGY',
-    gradient: 'linear-gradient(135deg, #1E40AF 0%, #2563EB 55%, #3B82F6 100%)',
-    accentHex: '#FFE264',
+    gradient: 'linear-gradient(135deg, #1E40AF 0%, #2F5BFF 55%, #3B82F6 100%)',
+    accentHex: '#D4F53C',
     iconKey: 'briefcase',
   },
   'sql-relational-mastery': {
     code: 'SQL',
     trackShort: 'DATABASES',
-    gradient: 'linear-gradient(135deg, #035388 0%, #026AA7 55%, #0056D2 100%)',
-    accentHex: '#BAE6FD',
+    gradient: 'linear-gradient(135deg, #035388 0%, #026AA7 55%, #2F5BFF 100%)',
+    accentHex: '#C7D6FF',
     iconKey: 'database',
   },
   'data-analyst-bi-track': {
     code: 'BI',
     trackShort: 'ANALYTICS',
-    gradient: 'linear-gradient(135deg, #075985 0%, #0284C7 55%, #2563EB 100%)',
-    accentHex: '#FFE264',
+    gradient: 'linear-gradient(135deg, #075985 0%, #2F5BFF 55%, #2F5BFF 100%)',
+    accentHex: '#D4F53C',
     iconKey: 'chart',
   },
   'cybersecurity-analyst-defense': {
     code: 'SEC',
     trackShort: 'SECURITY',
-    gradient: 'linear-gradient(135deg, #0D3B86 0%, #1D4ED8 55%, #0369A1 100%)',
-    accentHex: '#FFE264',
+    gradient: 'linear-gradient(135deg, #0D3B86 0%, #0B1A5C 55%, #0369A1 100%)',
+    accentHex: '#D4F53C',
     iconKey: 'shield',
   },
   'excel-financial-modeling': {
     code: 'XLS',
     trackShort: 'FINANCE',
-    gradient: 'linear-gradient(135deg, #065F46 0%, #047857 52%, #0284C7 100%)',
-    accentHex: '#FDE68A',
+    gradient: 'linear-gradient(135deg, #065F46 0%, #047857 52%, #2F5BFF 100%)',
+    accentHex: '#EAF7B8',
     iconKey: 'sheet',
   },
   'computer-support-specialist': {
     code: 'IT',
     trackShort: 'IT SUPPORT',
-    gradient: 'linear-gradient(135deg, #0369A1 0%, #0056D2 55%, #1D4ED8 100%)',
-    accentHex: '#BAE6FD',
+    gradient: 'linear-gradient(135deg, #0369A1 0%, #2F5BFF 55%, #0B1A5C 100%)',
+    accentHex: '#C7D6FF',
     iconKey: 'cpu',
   },
   'ui-ux-product-designer': {
     code: 'UX',
     trackShort: 'PRODUCT UX',
-    gradient: 'linear-gradient(135deg, #3730A3 0%, #2563EB 55%, #0284C7 100%)',
-    accentHex: '#FDE68A',
+    gradient: 'linear-gradient(135deg, #3730A3 0%, #2F5BFF 55%, #2F5BFF 100%)',
+    accentHex: '#EAF7B8',
     iconKey: 'layers',
   },
   'agile-project-management': {
     code: 'PM',
     trackShort: 'AGILE PM',
-    gradient: 'linear-gradient(135deg, #1E3A8A 0%, #0056D2 55%, #0284C7 100%)',
-    accentHex: '#FFE264',
+    gradient: 'linear-gradient(135deg, #0B1A5C 0%, #2F5BFF 55%, #2F5BFF 100%)',
+    accentHex: '#D4F53C',
     iconKey: 'kanban',
   },
   'digital-marketing-specialist': {
     code: 'MKT',
     trackShort: 'MARKETING',
-    gradient: 'linear-gradient(135deg, #1D4ED8 0%, #0284C7 55%, #0E7490 100%)',
-    accentHex: '#FFE264',
+    gradient: 'linear-gradient(135deg, #0B1A5C 0%, #2F5BFF 55%, #0E7490 100%)',
+    accentHex: '#D4F53C',
     iconKey: 'megaphone',
   },
   'social-media-specialist': {
     code: 'SOC',
     trackShort: 'SOCIAL',
-    gradient: 'linear-gradient(135deg, #312E81 0%, #1D4ED8 55%, #0284C7 100%)',
-    accentHex: '#FDE68A',
+    gradient: 'linear-gradient(135deg, #312E81 0%, #0B1A5C 55%, #2F5BFF 100%)',
+    accentHex: '#EAF7B8',
     iconKey: 'share',
   },
 };
@@ -191,8 +191,8 @@ function resolveVisualMeta(courseId?: string, track?: string): CourseVisualMeta 
     return {
       code: 'DATA',
       trackShort: track,
-      gradient: 'linear-gradient(135deg, #035388 0%, #026AA7 55%, #0056D2 100%)',
-      accentHex: '#BAE6FD',
+      gradient: 'linear-gradient(135deg, #035388 0%, #026AA7 55%, #2F5BFF 100%)',
+      accentHex: '#C7D6FF',
       iconKey: 'database',
     };
   }
@@ -200,8 +200,8 @@ function resolveVisualMeta(courseId?: string, track?: string): CourseVisualMeta 
     return {
       code: 'UX',
       trackShort: track,
-      gradient: 'linear-gradient(135deg, #3730A3 0%, #2563EB 55%, #0284C7 100%)',
-      accentHex: '#FDE68A',
+      gradient: 'linear-gradient(135deg, #3730A3 0%, #2F5BFF 55%, #2F5BFF 100%)',
+      accentHex: '#EAF7B8',
       iconKey: 'layers',
     };
   }
@@ -209,16 +209,16 @@ function resolveVisualMeta(courseId?: string, track?: string): CourseVisualMeta 
     return {
       code: 'ENG',
       trackShort: track,
-      gradient: 'linear-gradient(135deg, #0D47A1 0%, #0056D2 55%, #1D6FE8 100%)',
-      accentHex: '#FFE264',
+      gradient: 'linear-gradient(135deg, #0D47A1 0%, #2F5BFF 55%, #2F5BFF 100%)',
+      accentHex: '#D4F53C',
       iconKey: 'code',
     };
   }
   return {
-    code: 'APEX',
+    code: 'NiZ',
     trackShort: track || 'Project pathway',
-    gradient: 'linear-gradient(135deg, #0D47A1 0%, #0056D2 55%, #1D6FE8 100%)',
-    accentHex: '#FFE264',
+    gradient: 'linear-gradient(135deg, #0D47A1 0%, #2F5BFF 55%, #2F5BFF 100%)',
+    accentHex: '#D4F53C',
     iconKey: 'book',
   };
 }
@@ -282,10 +282,10 @@ function DesignedCover({
     return (
       <div
         aria-hidden="true"
-        style={{ backgroundColor: '#0056D2', backgroundImage: meta.gradient }}
+        style={{ backgroundColor: '#2F5BFF', backgroundImage: meta.gradient }}
         className="absolute inset-0 [color-scheme:light] flex flex-col items-center justify-center gap-1 p-2 overflow-hidden select-none"
       >
-        <CoverIcon iconKey={meta.iconKey} className="w-4 h-4 text-[#FFE264]" />
+        <CoverIcon iconKey={meta.iconKey} className="w-4 h-4 text-[#D4F53C]" />
         <span className="text-[10px] font-extrabold tracking-wider text-white leading-none">
           {meta.code}
         </span>
@@ -298,7 +298,7 @@ function DesignedCover({
   return (
     <div
       aria-hidden="true"
-      style={{ backgroundColor: '#0056D2', backgroundImage: meta.gradient }}
+      style={{ backgroundColor: '#2F5BFF', backgroundImage: meta.gradient }}
       className="absolute inset-0 [color-scheme:light] overflow-hidden select-none"
     >
       <div
@@ -310,7 +310,7 @@ function DesignedCover({
         }}
       />
       <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/12 border border-white/15" />
-      <div className="absolute -left-6 -bottom-10 w-28 h-28 rounded-full bg-[#FFE264]/15" />
+      <div className="absolute -left-6 -bottom-10 w-28 h-28 rounded-full bg-[#D4F53C]/15" />
       <div
         className={`relative z-10 h-full w-full flex flex-col justify-end ${
           isHero ? 'pt-10 pb-12 px-6 sm:px-8' : 'pt-11 pb-3.5 px-4'
@@ -324,7 +324,7 @@ function DesignedCover({
           >
             <CoverIcon
               iconKey={meta.iconKey}
-              className={isHero ? 'w-5 h-5 text-[#FFE264]' : 'w-4 h-4 text-[#FFE264]'}
+              className={isHero ? 'w-5 h-5 text-[#D4F53C]' : 'w-4 h-4 text-[#D4F53C]'}
             />
           </span>
           <span
@@ -366,7 +366,7 @@ export function CourseCoverImage({
   const showPhoto = Boolean(src) && !imageFailed;
 
   return (
-    <div className={`absolute inset-0 overflow-hidden bg-[#0056D2] ${className ?? ''}`}>
+    <div className={`absolute inset-0 overflow-hidden bg-[#2F5BFF] ${className ?? ''}`}>
       {/* Gradient/design cover: visible while the photo loads and on error */}
       <DesignedCover alt={alt} meta={meta} variant={variant} />
       {showPhoto && src ? (

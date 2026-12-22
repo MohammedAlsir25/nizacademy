@@ -97,7 +97,7 @@ test.describe('20 Answers exercise (APEX-27/28/29)', () => {
       page.getByText('Executive Growth Funnel & Experiment Decision System')
     ).toBeVisible();
     // Honest save copy: no email/account promise.
-    await expect(page.getByText(/not saved to an Apex Academy account/)).toBeVisible();
+    await expect(page.getByText(/not saved to an NiZ Academy account/)).toBeVisible();
     await expectNoOverflow(page);
 
     // Export downloads without signup and contains all 20 answers.

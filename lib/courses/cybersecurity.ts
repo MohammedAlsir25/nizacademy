@@ -9,9 +9,9 @@ export const CYBERSECURITY_COURSE: Course = {
   subtitle:
     'Starts with the basics — the CIA Triad (confidentiality, integrity, availability) and access controls — then builds to writing SQL queries over security logs, spotting phishing and risky firewall rules in code, scoring vulnerabilities, and a final incident-response project. From Lesson 3 you write SQL and small scripts, so some coding familiarity helps; Lesson 1 is free to check the level.',
   instructor: {
-    name: 'Apex Academic Board',
+    name: 'NiZ Academy',
     role: 'Curriculum Review Council',
-    organization: 'Apex Academy',
+    organization: 'NiZ Academy',
   },
   thumbnailKey: 'data-cloud',
   primaryMode: 'sandbox',

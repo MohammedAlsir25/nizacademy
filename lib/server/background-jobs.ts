@@ -169,7 +169,7 @@ async function executeJob(job: BackgroundJobRecord): Promise<void> {
     }
 
     const to = String(job.payload.to ?? '');
-    const subject = String(job.payload.subject ?? 'Apex Academy Update');
+    const subject = String(job.payload.subject ?? 'NiZ Academy Update');
     const html = String(job.payload.html ?? '');
     const text = String(job.payload.text ?? '');
     const tag = String(job.payload.tag ?? 'background_job');
@@ -262,9 +262,9 @@ async function executeJob(job: BackgroundJobRecord): Promise<void> {
           userId: p.id,
           eventType: 'weekly_streak',
           to: email,
-          subject: `${Number(p.study_streak ?? 1)}-day study streak — weekly Apex Academy digest`,
-          html: `<p>Keep going, ${String(p.full_name || 'Learner')}! Jump back into your next Apex Academy lesson.</p>`,
-          text: `Keep going, ${String(p.full_name || 'Learner')}! Jump back into your next Apex Academy lesson.`,
+          subject: `${Number(p.study_streak ?? 1)}-day study streak — weekly NiZ Academy digest`,
+          html: `<p>Keep going, ${String(p.full_name || 'Learner')}! Jump back into your next NiZ Academy lesson.</p>`,
+          text: `Keep going, ${String(p.full_name || 'Learner')}! Jump back into your next NiZ Academy lesson.`,
           tag: 'weekly_streak',
         },
       });

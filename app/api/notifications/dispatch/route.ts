@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
       }
 
       certCourseTitle = String(certRow.course_title ?? certRow.capstone_title);
-      certTrack = String(certRow.track ?? 'Apex Academy');
+      certTrack = String(certRow.track ?? 'NiZ Academy');
       certCapstoneTitle = String(certRow.capstone_title);
       certScore = Number(certRow.rubric_score);
       certVerificationCode = String(certRow.verification_code);

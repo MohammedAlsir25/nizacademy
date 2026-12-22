@@ -374,7 +374,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
         if (error) throw error;
         // Privacy-preserving message regardless of whether email is registered
         setInfoMsg(
-          'If an Apex Academy account exists for that email, a secure password reset link is on its way.'
+          'If an NiZ Academy account exists for that email, a secure password reset link is on its way.'
         );
       } catch (err) {
         setErrorMsg(mapAuthError(err).message);
@@ -548,7 +548,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
         ? 'Reset your password'
         : mode === 'reset-password'
           ? 'Set a new password'
-          : 'Sign in to Apex Academy';
+          : 'Sign in to NiZ Academy';
 
   const subheading =
     mode === 'signup'
@@ -556,11 +556,11 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
       : mode === 'forgot-password'
         ? 'Enter your email and we will send a secure Supabase recovery link.'
         : mode === 'reset-password'
-          ? 'Choose a strong password for your Apex Academy account.'
+          ? 'Choose a strong password for your NiZ Academy account.'
           : 'Welcome back. Access your enrolled courses, practice workspace code, and verified portfolio.';
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] bg-architectural-grid text-[#0F172A] flex flex-col">
+    <div className="min-h-screen overflow-x-clip bg-[#FFFFFF] bg-architectural-grid text-[#0B0F14] flex flex-col">
       <Header />
 
       {/* Main 2-column balanced auth split */}
@@ -574,16 +574,16 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
             className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-8"
           >
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#0056D2]">
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#2F5BFF]">
                 Account &amp; Enrollment Access
               </p>
-              <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] leading-[1.08] text-[#0F172A] text-balance">
+              <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] leading-[1.08] text-[#0B0F14] text-balance">
                 Build real systems.{' '}
-                <span className="font-serif italic font-semibold text-[#0056D2]">
+                <span className="font-serif italic font-semibold text-[#2F5BFF]">
                   Own your proof.
                 </span>
               </h1>
-              <p className="mt-4 text-sm sm:text-base text-[#475569] leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base text-[#46536A] leading-relaxed">
                 Browsing the curriculum is always open. Sign in with Google, GitHub, or
                 Email to enroll in courses, persist practice workspace progress across devices, and
                 earn certificates anyone can check.
@@ -591,8 +591,8 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
 
               {/* Contextual Course Enrollment Intent Banner */}
               {enrollCourse && (
-                <div className="mt-6 rounded-2xl bg-white border border-[#0056D2]/25 p-4 flex items-center gap-4 shadow-sm">
-                  <div className="relative w-20 h-14 rounded-xl overflow-hidden shrink-0 bg-[#0056D2]">
+                <div className="mt-6 rounded-2xl bg-white border border-[#2F5BFF]/25 p-4 flex items-center gap-4 shadow-sm">
+                  <div className="relative w-20 h-14 rounded-xl overflow-hidden shrink-0 bg-[#2F5BFF]">
                     <CourseCoverImage
                       src={getCourseThumbnail(enrollCourse)}
                       alt={enrollCourse.title}
@@ -603,13 +603,13 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#0056D2]">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#2F5BFF]">
                       Enrolling in Course
                     </p>
-                    <p className="mt-0.5 text-sm font-extrabold text-[#0F172A] truncate">
+                    <p className="mt-0.5 text-sm font-extrabold text-[#0B0F14] truncate">
                       {enrollCourse.title}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#5B6B82] truncate">
+                    <p className="mt-0.5 text-xs text-[#5A6B84] truncate">
                       {enrollCourse.track} · {enrollCourse.moduleCount} Lessons
                     </p>
                   </div>
@@ -618,32 +618,32 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
             </div>
 
             {/* Security Guarantees List */}
-            <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3.5 text-xs text-[#475569] shadow-xs">
+            <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3.5 text-xs text-[#46536A] shadow-xs">
               <div className="flex items-start gap-3">
-                <ShieldCheck className="w-4 h-4 text-[#0056D2] mt-0.5 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#2F5BFF] mt-0.5 shrink-0" />
                 <div>
-                  <p className="font-bold text-[#0F172A]">PKCE OAuth &amp; HTTP-Cookie Sessions</p>
-                  <p className="mt-0.5 text-[#5B6B82]">
+                  <p className="font-bold text-[#0B0F14]">PKCE OAuth &amp; HTTP-Cookie Sessions</p>
+                  <p className="mt-0.5 text-[#5A6B84]">
                     Authentication codes exchange securely on the server with open-redirect
                     protection and automatic token refresh.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Lock className="w-4 h-4 text-[#0056D2] mt-0.5 shrink-0" />
+                <Lock className="w-4 h-4 text-[#2F5BFF] mt-0.5 shrink-0" />
                 <div>
-                  <p className="font-bold text-[#0F172A]">Row-Level Data Isolation</p>
-                  <p className="mt-0.5 text-[#5B6B82]">
+                  <p className="font-bold text-[#0B0F14]">Row-Level Data Isolation</p>
+                  <p className="mt-0.5 text-[#5A6B84]">
                     Your enrollments, code drafts, and mentor scoring checklists are protected per-user
                     in Supabase PostgreSQL and isolated on sign-out.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-4 h-4 text-[#F2A900] mt-0.5 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#2F5BFF] mt-0.5 shrink-0" />
                 <div>
-                  <p className="font-bold text-[#0F172A]">Zero-PII Public Verification</p>
-                  <p className="mt-0.5 text-[#5B6B82]">
+                  <p className="font-bold text-[#0B0F14]">Zero-PII Public Verification</p>
+                  <p className="mt-0.5 text-[#5A6B84]">
                     Issued certificates can be verified publicly by credential ID without
                     exposing your private email address.
                   </p>
@@ -657,7 +657,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...SPRING_CRITICALLY_DAMPED, delay: 0.04 }}
-            className="lg:col-span-7 min-w-0 bg-white text-[#0F172A] rounded-3xl p-6 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.08)] border border-slate-200 flex flex-col justify-center"
+            className="lg:col-span-7 min-w-0 bg-white text-[#0B0F14] rounded-3xl p-6 sm:p-10 shadow-[0_20px_60px_rgba(11,15,20,0.08)] border border-slate-200 flex flex-col justify-center"
           >
             {/* Mode Switcher for Sign In / Create Account */}
             {(mode === 'signin' || mode === 'signup') && (
@@ -666,8 +666,8 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                   href={`/signin${modeQuerySuffix}`}
                   className={`min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
                     mode === 'signin'
-                      ? 'bg-[#0056D2] text-white shadow-sm'
-                      : 'text-[#475569] hover:text-[#0F172A]'
+                      ? 'bg-[#2F5BFF] text-white shadow-sm'
+                      : 'text-[#46536A] hover:text-[#0B0F14]'
                   }`}
                 >
                   Sign In
@@ -676,8 +676,8 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                   href={`/signup${modeQuerySuffix}`}
                   className={`min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
                     mode === 'signup'
-                      ? 'bg-[#0056D2] text-white shadow-sm'
-                      : 'text-[#475569] hover:text-[#0F172A]'
+                      ? 'bg-[#2F5BFF] text-white shadow-sm'
+                      : 'text-[#46536A] hover:text-[#0B0F14]'
                   }`}
                 >
                   Create Account
@@ -685,14 +685,14 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
               </div>
             )}
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] text-balance">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B0F14] text-balance">
               {headline}
             </h2>
-            <p className="mt-2 text-sm text-[#475569] leading-relaxed">{subheading}</p>
+            <p className="mt-2 text-sm text-[#46536A] leading-relaxed">{subheading}</p>
 
             {!isSupabaseConfigured && (
-              <div className="mt-5 rounded-2xl bg-[#EFF6FF] border border-[#0056D2]/20 p-4 text-xs text-[#334155] space-y-1.5">
-                <p className="font-bold text-[#0056D2]">
+              <div className="mt-5 rounded-2xl bg-[#EEF2FF] border border-[#2F5BFF]/20 p-4 text-xs text-[#2A3444] space-y-1.5">
+                <p className="font-bold text-[#2F5BFF]">
                   Local Preview Mode Active (Browser-Saved Progress)
                 </p>
                 <p className="leading-relaxed">
@@ -720,9 +720,9 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                       type="button"
                       disabled={busyProvider !== null}
                       onClick={() => handleOAuthLogin('google')}
-                      className="tactile-press h-11 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0F172A] text-sm font-bold inline-flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer"
+                      className="tactile-press h-11 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0B0F14] text-sm font-bold inline-flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer"
                     >
-                      <Chrome className="w-4 h-4 text-[#0056D2]" />
+                      <Chrome className="w-4 h-4 text-[#2F5BFF]" />
                       <span>
                         {busyProvider === 'google' ? 'Connecting...' : 'Continue with Google'}
                       </span>
@@ -733,9 +733,9 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                     type="button"
                     disabled={busyProvider !== null}
                     onClick={() => handleOAuthLogin('github')}
-                    className="tactile-press h-11 px-4 rounded-xl border border-[#00205B] bg-[#00205B] hover:bg-[#003087] text-white text-sm font-bold inline-flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer"
+                    className="tactile-press h-11 px-4 rounded-xl border border-[#0B1A5C] bg-[#0B1A5C] hover:bg-[#0B1A5C] text-white text-sm font-bold inline-flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer"
                   >
-                    <Github className="w-4 h-4 text-[#F2A900]" />
+                    <Github className="w-4 h-4 text-[#2F5BFF]" />
                     <span>
                       {busyProvider === 'github' ? 'Connecting...' : 'Continue with GitHub'}
                     </span>
@@ -766,7 +766,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                       type="button"
                       disabled={resendCooldown > 0 || busyProvider === 'resend'}
                       onClick={handleResendConfirmation}
-                      className="inline-flex items-center gap-1.5 font-bold text-[#0056D2] hover:underline disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 font-bold text-[#2F5BFF] hover:underline disabled:opacity-50 cursor-pointer"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>
@@ -793,7 +793,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                       type="button"
                       disabled={resendCooldown > 0 || busyProvider === 'resend'}
                       onClick={handleResendConfirmation}
-                      className="inline-flex items-center gap-1.5 font-bold text-[#0056D2] hover:underline disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 font-bold text-[#2F5BFF] hover:underline disabled:opacity-50 cursor-pointer"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>
@@ -808,15 +808,15 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
             )}
 
             {mode === 'reset-password' && !hasRecoverySession ? (
-              <div className="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-5 text-sm text-[#475569] space-y-3">
-                <p className="font-bold text-[#0F172A]">Recovery session required</p>
+              <div className="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-5 text-sm text-[#46536A] space-y-3">
+                <p className="font-bold text-[#0B0F14]">Recovery session required</p>
                 <p>
                   Open the password reset link sent to your email address, or request a fresh
                   reset link below.
                 </p>
                 <Link
                   href="/forgot-password"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0056D2] text-white text-xs font-bold"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2F5BFF] text-white text-xs font-bold"
                 >
                   <span>Request Reset Link</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -828,7 +828,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                   <div>
                     <label
                       htmlFor="auth-fullname"
-                      className="block text-xs font-bold text-[#0F172A] mb-1.5"
+                      className="block text-xs font-bold text-[#0B0F14] mb-1.5"
                     >
                       Full Name (Printed on Certificates)
                     </label>
@@ -844,7 +844,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Jordan Rivera"
-                        className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-300 text-sm text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none focus:border-[#0056D2]"
+                        className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-300 text-sm text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none focus:border-[#2F5BFF]"
                       />
                     </div>
                   </div>
@@ -854,7 +854,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                   <div>
                     <label
                       htmlFor="auth-email"
-                      className="block text-xs font-bold text-[#0F172A] mb-1.5"
+                      className="block text-xs font-bold text-[#0B0F14] mb-1.5"
                     >
                       Email Address
                     </label>
@@ -870,7 +870,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-300 text-sm text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none focus:border-[#0056D2]"
+                        className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-300 text-sm text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none focus:border-[#2F5BFF]"
                       />
                     </div>
                   </div>
@@ -881,14 +881,14 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                     <div className="flex items-center justify-between mb-1.5">
                       <label
                         htmlFor="auth-password"
-                        className="block text-xs font-bold text-[#0F172A]"
+                        className="block text-xs font-bold text-[#0B0F14]"
                       >
                         {mode === 'reset-password' ? 'New Password' : 'Password'}
                       </label>
                       {mode === 'signin' && (
                         <Link
                           href="/forgot-password"
-                          className="inline-flex min-h-[44px] items-center text-xs font-semibold text-[#0056D2] hover:underline"
+                          className="inline-flex min-h-[44px] items-center text-xs font-semibold text-[#2F5BFF] hover:underline"
                         >
                           Forgot password?
                         </Link>
@@ -908,12 +908,12 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                         placeholder={
                           mode === 'signin' ? 'Enter your password' : 'Minimum 8 characters'
                         }
-                        className="w-full h-11 pl-10 pr-11 rounded-xl border border-slate-300 text-sm text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none focus:border-[#0056D2]"
+                        className="w-full h-11 pl-10 pr-11 rounded-xl border border-slate-300 text-sm text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none focus:border-[#2F5BFF]"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
-                        className="absolute right-0 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center text-slate-500 hover:text-[#0F172A] cursor-pointer"
+                        className="absolute right-0 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center text-slate-500 hover:text-[#0B0F14] cursor-pointer"
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
                         {showPassword ? (
@@ -936,7 +936,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                                 : passwordStrength.score === 2
                                   ? 'bg-amber-500'
                                   : passwordStrength.score === 3
-                                    ? 'bg-[#0056D2]'
+                                    ? 'bg-[#2F5BFF]'
                                     : 'bg-emerald-600';
                             return (
                               <span
@@ -947,11 +947,11 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                               />
                             );
                           })}
-                          <span className="ml-2 text-[11px] font-bold text-[#334155]" aria-live="polite">
+                          <span className="ml-2 text-[11px] font-bold text-[#2A3444]" aria-live="polite">
                             {passwordStrength.label}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#5B6B82]">
+                        <p className="text-[11px] text-[#5A6B84]">
                           Use 8+ characters with uppercase, lowercase, and a number or symbol.
                         </p>
                       </div>
@@ -963,7 +963,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                   <div>
                     <label
                       htmlFor="auth-confirm-password"
-                      className="block text-xs font-bold text-[#0F172A] mb-1.5"
+                      className="block text-xs font-bold text-[#0B0F14] mb-1.5"
                     >
                       Confirm Password
                     </label>
@@ -979,7 +979,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="Re-enter your password"
-                        className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-300 text-sm text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none focus:border-[#0056D2]"
+                        className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-300 text-sm text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none focus:border-[#2F5BFF]"
                       />
                     </div>
                   </div>
@@ -988,7 +988,7 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
                 <button
                   type="submit"
                   disabled={busyProvider !== null}
-                  className="tactile-press w-full h-12 mt-2 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(0,86,210,0.24)] disabled:opacity-50 cursor-pointer"
+                  className="tactile-press w-full h-12 mt-2 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(47,91,255,0.24)] disabled:opacity-50 cursor-pointer"
                 >
                   <span>
                     {busyProvider === 'email'
@@ -1014,12 +1014,12 @@ export function AuthExperience({ mode }: AuthExperienceProps) {
               <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between text-xs">
                 <Link
                   href="/signin"
-                  className="tap-link font-bold text-[#0056D2] hover:underline items-center gap-1.5"
+                  className="tap-link font-bold text-[#2F5BFF] hover:underline items-center gap-1.5"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Back to Sign In</span>
                 </Link>
-                <Link href="/signup" className="tap-link justify-end font-semibold text-[#5B6B82] hover:text-[#0F172A]">
+                <Link href="/signup" className="tap-link justify-end font-semibold text-[#5A6B84] hover:text-[#0B0F14]">
                   Create a new account
                 </Link>
               </div>

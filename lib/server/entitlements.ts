@@ -392,7 +392,7 @@ export async function grantSevenDayTrialForUser(userId: string): Promise<{
           active: true,
           expires_at: expiresAt,
           metadata: {
-            planName: 'Apex Plus 7-Day Free Trial',
+            planName: 'NiZ Plus 7-Day Free Trial',
             trialDays: APEX_PLUS_TRIAL_DAYS,
           },
         })

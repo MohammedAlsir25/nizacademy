@@ -61,7 +61,7 @@ export const LEARNER_RANK_TIERS: LearnerRankTier[] = [
     tierNumber: 5,
     name: 'Fellow',
     minCertificates: 10,
-    summary: 'Mastery-tier builder credentialed across Apex Academy flagship disciplines.',
+    summary: 'Mastery-tier builder credentialed across NiZ Academy flagship disciplines.',
     milestoneNote: 'Top academy rank achieved. Continue collecting pathway credentials.',
   },
 ];

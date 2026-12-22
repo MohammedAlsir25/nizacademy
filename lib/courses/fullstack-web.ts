@@ -9,9 +9,9 @@ export const FULLSTACK_WEB_COURSE: Course = {
   subtitle:
     'Start from clean typed UI state and immutable array transforms, then build REST API validation, cursor pagination, SQL relational queries, RBAC authorization guards, sliding-window rate limiters, idempotent webhooks, and a Full-Stack SaaS API Final project.',
   instructor: {
-    name: 'Apex Academic Board',
+    name: 'NiZ Academy',
     role: 'Curriculum Review Council',
-    organization: 'Apex Academy',
+    organization: 'NiZ Academy',
   },
   thumbnailKey: 'software-ai',
   primaryMode: 'sandbox',

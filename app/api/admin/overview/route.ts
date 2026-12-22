@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
         lessons: course.modules.length,
         duration: formatDuration(courseDurationMinutes(course)),
         capstoneTitle: course.capstoneTitle,
-        instructor: 'Apex Academy',
+        instructor: 'NiZ Academy',
       })),
     },
   });

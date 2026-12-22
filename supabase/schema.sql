@@ -1,4 +1,4 @@
--- Apex Academy Hardened Supabase PostgreSQL Master Schema (v0002)
+-- NiZ Academy Hardened Supabase PostgreSQL Master Schema (v0002)
 -- Paste into Supabase SQL Editor for clean first-time provisioning or upgrades.
 -- Includes:
 --   • Core profiles, enrollments, milestone_progress (with optimistic version locking), certificates

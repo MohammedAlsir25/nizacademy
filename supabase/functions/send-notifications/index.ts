@@ -126,7 +126,7 @@ function wrapLayout(opts: {
         </tr>
         <tr>
           <td style="background-color:#F8FAFC;padding:20px 32px;border-top:1px solid #E2E8F0;font-size:12px;color:#475569;">
-            <strong style="color:#00205B;">Apex Academy</strong> &middot; ${escapeHtml(opts.footerNote)}
+            <strong style="color:#00205B;">NiZ Academy</strong> &middot; ${escapeHtml(opts.footerNote)}
           </td>
         </tr>
       </table>
@@ -143,7 +143,7 @@ async function sendEmailViaAdapter(params: {
   text: string;
   tag: string;
 }): Promise<{ provider: 'resend' | 'postmark'; externalMessageId: string | null }> {
-  const fromAddress = Deno.env.get('EMAIL_FROM_ADDRESS')?.trim() || 'Apex Academy <onboarding@resend.dev>';
+  const fromAddress = Deno.env.get('EMAIL_FROM_ADDRESS')?.trim() || 'NiZ Academy <onboarding@resend.dev>';
   const preferred = (Deno.env.get('EMAIL_PROVIDER')?.trim().toLowerCase() || '');
   const resendKey = Deno.env.get('RESEND_API_KEY')?.trim() || '';
   const postmarkToken = Deno.env.get('POSTMARK_SERVER_TOKEN')?.trim() || '';
@@ -277,7 +277,7 @@ Deno.serve(async (req: Request) => {
         });
       }
 
-      const subject = `Welcome to Apex Academy, ${learnerName}`;
+      const subject = `Welcome to NiZ Academy, ${learnerName}`;
       // Reserve idempotency lock BEFORE external send
       const { error: lockErr } = await supabaseAdmin.from('email_notifications_log').insert({
         user_id: userId,
@@ -297,14 +297,14 @@ Deno.serve(async (req: Request) => {
       }
 
       const html = wrapLayout({
-        eyebrow: 'Welcome to Apex Academy',
+        eyebrow: 'Welcome to NiZ Academy',
         headline: 'Your engineering workspace is unlocked',
         bodyHtml: `<p>Hi <strong>${escapeHtml(learnerName)}</strong>,</p><p>Your account is active. Pick a capstone track, pass interactive coding assertions, and earn verifiable proof.</p>`,
         ctaLabel: 'Explore Courses',
         ctaUrl: `${appUrl}/#catalog`,
         footerNote: 'Manage email settings inside your Account panel.',
       });
-      const text = `Welcome to Apex Academy, ${learnerName}! Explore courses at ${appUrl}/#catalog`;
+      const text = `Welcome to NiZ Academy, ${learnerName}! Explore courses at ${appUrl}/#catalog`;
 
       try {
         const outcome = await sendEmailViaAdapter({ to: email, subject, html, text, tag: 'welcome' });
@@ -468,7 +468,7 @@ Deno.serve(async (req: Request) => {
         if (!email) continue;
 
         const streak = Number(p.study_streak ?? 1);
-        const subject = `${streak}-day study streak — weekly Apex Academy digest`;
+        const subject = `${streak}-day study streak — weekly NiZ Academy digest`;
         const html = wrapLayout({
           eyebrow: 'Weekly Study Momentum',
           headline: `${streak}-day streak in progress`,

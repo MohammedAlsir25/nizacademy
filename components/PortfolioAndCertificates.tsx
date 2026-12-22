@@ -89,7 +89,7 @@ export function PortfolioAndCertificates({
 
   const handleCopySharePost = async (cert: CertificateRecord) => {
     const origin =
-      typeof window !== 'undefined' ? window.location.origin : 'https://apexacademy-app.vercel.app';
+      typeof window !== 'undefined' ? window.location.origin : 'https://nizacademy.com';
     const post = buildEmployerSharePost({
       learnerName: cert.learnerName || learnerName,
       courseTitle: cert.courseTitle,
@@ -148,7 +148,7 @@ export function PortfolioAndCertificates({
             courseId: `diploma-${track}`,
             courseTitle: `${track} Pathway Diploma`,
             track,
-            verificationCode: `APEX-DIPLOMA-${track
+            verificationCode: `NIZ-DIPLOMA-${track
               .replace(/[^A-Z]/gi, '')
               .slice(0, 6)
               .toUpperCase()}`,
@@ -165,9 +165,9 @@ export function PortfolioAndCertificates({
                 trackCourses.flatMap((c) => COURSE_SKILLS_VERIFIED[c.id] ?? [])
               )
             ).slice(0, 8),
-            instructorName: 'Apex Academy',
-            instructorRole: 'Apex Academy',
-            instructorOrg: 'Apex Academy',
+            instructorName: 'NiZ Academy',
+            instructorRole: 'NiZ Academy',
+            instructorOrg: 'NiZ Academy',
             issuedAt: earnedCerts[earnedCerts.length - 1]?.issuedAt ?? new Date().toISOString(),
           }
         : null;
@@ -331,18 +331,18 @@ export function PortfolioAndCertificates({
     )?.diplomaRecord;
 
     return (
-      <section className="py-16 bg-[#F8FAFC] text-[#0F172A] min-h-[75vh]">
+      <section className="py-16 bg-[#FFFFFF] text-[#0B0F14] min-h-[75vh]">
         <div className="max-w-[1120px] mx-auto px-6 space-y-12">
           {/* Header + Public Verification Lookup */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 no-print">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#0056D2]">
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#2F5BFF]">
                 Certificates &amp; Verification
               </p>
-              <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.1] text-[#0F172A]">
+              <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.1] text-[#0B0F14]">
                 Verified Certificates
               </h1>
-              <p className="mt-2 text-sm text-[#475569] max-w-xl">
+              <p className="mt-2 text-sm text-[#46536A] max-w-xl">
                 Every certificate has a unique ID anyone can look up free on this
                 site, plus a score transcript and PNG/PDF export. A lookup
                 confirms the record exists in our system; sample IDs are
@@ -353,12 +353,12 @@ export function PortfolioAndCertificates({
             <div className="w-full lg:w-80">
               <label
                 htmlFor="verify-lookup"
-                className="block text-[11px] font-bold uppercase tracking-[0.04em] text-[#0056D2] mb-1.5"
+                className="block text-[11px] font-bold uppercase tracking-[0.04em] text-[#2F5BFF] mb-1.5"
               >
                 Verify Credential ID
               </label>
               <div className="relative">
-                <Search className="w-4 h-4 text-[#5B6B82] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#5A6B84] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="verify-lookup"
                   type="search"
@@ -368,15 +368,15 @@ export function PortfolioAndCertificates({
                   aria-describedby="verify-lookup-hint"
                   value={verifyQuery}
                   onChange={(e) => setVerifyQuery(e.target.value)}
-                  placeholder="Enter ID (e.g. APEX-2026-...)"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none focus:border-[#0056D2] transition-colors shadow-xs"
+                  placeholder="Enter ID (e.g. NIZ-2027-...)"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none focus:border-[#2F5BFF] transition-colors shadow-xs"
                 />
               </div>
-              <p id="verify-lookup-hint" className="mt-2 text-[11px] text-[#5B6B82]">
+              <p id="verify-lookup-hint" className="mt-2 text-[11px] text-[#5A6B84]">
                 Results update as you type. Checking a certificate is free — no account or pass needed.
                 Questions? Email{' '}
-                <a href="mailto:hello.apexacademyofficial@gmail.com" className="font-semibold text-[#0056D2] hover:underline">
-                  hello.apexacademyofficial@gmail.com
+                <a href="mailto:hello@nizacademy.com" className="font-semibold text-[#2F5BFF] hover:underline">
+                  hello@nizacademy.com
                 </a>
               </p>
             </div>
@@ -387,9 +387,9 @@ export function PortfolioAndCertificates({
             <div aria-live="polite" className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm no-print">
               {verifiedLookupResult === 'LOADING' ? (
                 <div className="space-y-3" role="status" aria-label="Checking certificate lookup">
-                  <p className="text-xs font-semibold text-[#475569]">
+                  <p className="text-xs font-semibold text-[#46536A]">
                     Verifying credential{' '}
-                    <span className="font-mono font-bold text-[#0056D2]">
+                    <span className="font-mono font-bold text-[#2F5BFF]">
                       {verifyQuery.trim()}
                     </span>{' '}
                     in the certificate lookup...
@@ -400,9 +400,9 @@ export function PortfolioAndCertificates({
                   </div>
                 </div>
               ) : verifiedLookupResult === 'NOT_FOUND' ? (
-                <p className="text-sm text-[#475569]">
+                <p className="text-sm text-[#46536A]">
                   No issued credential matching{' '}
-                  <span className="font-mono font-bold text-[#0056D2]">
+                  <span className="font-mono font-bold text-[#2F5BFF]">
                     {verifyQuery.trim()}
                   </span>{' '}
                   was found. Complete the final project (Lesson 12)
@@ -415,20 +415,20 @@ export function PortfolioAndCertificates({
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="flex items-start gap-3">
-                      <Award className="w-6 h-6 text-[#B45309] shrink-0 mt-0.5" />
+                      <Award className="w-6 h-6 text-[#0B1A5C] shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#92400E]">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#0B1A5C]">
                           Sample Demo Credential (Not Issued)
                         </p>
-                        <p className="mt-1 text-base font-extrabold text-[#0F172A]">
+                        <p className="mt-1 text-base font-extrabold text-[#0B0F14]">
                           {verifiedLookupResult.record.courseTitle} —{' '}
                           {verifiedLookupResult.record.capstoneTitle}
                         </p>
-                        <p className="mt-1 text-xs text-[#475569] max-w-2xl leading-relaxed">
-                          <span className="font-mono font-semibold text-[#0F172A]">
+                        <p className="mt-1 text-xs text-[#46536A] max-w-2xl leading-relaxed">
+                          <span className="font-mono font-semibold text-[#0B0F14]">
                             {verifiedLookupResult.record.verificationCode}
                           </span>{' '}
-                          is a public sample preview ID used to demonstrate Apex Academy&apos;s
+                          is a public sample preview ID used to demonstrate NiZ Academy&apos;s
                           certificate and score transcript layout. It is not an issued graduate
                           record.
                         </p>
@@ -437,7 +437,7 @@ export function PortfolioAndCertificates({
                     <button
                       type="button"
                       onClick={() => setVerifyQuery('')}
-                      className="text-xs font-bold text-[#0056D2] hover:underline self-start sm:self-center cursor-pointer"
+                      className="text-xs font-bold text-[#2F5BFF] hover:underline self-start sm:self-center cursor-pointer"
                     >
                       Clear Lookup
                     </button>
@@ -446,16 +446,16 @@ export function PortfolioAndCertificates({
                   verifiedLookupResult && (
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="flex items-start gap-3">
-                        <ShieldCheck className="w-6 h-6 text-[#0056D2] shrink-0 mt-0.5" />
+                        <ShieldCheck className="w-6 h-6 text-[#2F5BFF] shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-xs font-bold uppercase tracking-wider text-[#0056D2]">
+                          <p className="text-xs font-bold uppercase tracking-wider text-[#2F5BFF]">
                             Certificate record found
                           </p>
-                          <p className="mt-1 text-base font-extrabold text-[#0F172A]">
+                          <p className="mt-1 text-base font-extrabold text-[#0B0F14]">
                             {verifiedLookupResult.record.learnerName} —{' '}
                             {verifiedLookupResult.record.capstoneTitle}
                           </p>
-                          <p className="mt-0.5 text-xs text-[#5B6B82]">
+                          <p className="mt-0.5 text-xs text-[#5A6B84]">
                             {verifiedLookupResult.record.track} · Scoring checklist{' '}
                             <RollingNumber
                               value={verifiedLookupResult.record.rubricScore}
@@ -472,7 +472,7 @@ export function PortfolioAndCertificates({
                       <button
                         type="button"
                         onClick={() => setVerifyQuery('')}
-                        className="text-xs font-bold text-[#0056D2] hover:underline self-start sm:self-center cursor-pointer"
+                        className="text-xs font-bold text-[#2F5BFF] hover:underline self-start sm:self-center cursor-pointer"
                       >
                         Clear Lookup
                       </button>
@@ -487,13 +487,13 @@ export function PortfolioAndCertificates({
           {certificateList.length === 0 ? (
             <div className="space-y-6">
               <div className="rounded-3xl bg-white border border-slate-200 p-8 sm:p-12 text-center shadow-sm">
-                <Award className="w-10 h-10 text-[#F2A900] mx-auto mb-4" />
-                <h2 className="text-xl font-extrabold text-[#0F172A]">
+                <Award className="w-10 h-10 text-[#2F5BFF] mx-auto mb-4" />
+                <h2 className="text-xl font-extrabold text-[#0B0F14]">
                   No certificates yet
                 </h2>
-                <p className="mt-2 text-sm text-[#475569] max-w-lg mx-auto leading-relaxed">
+                <p className="mt-2 text-sm text-[#46536A] max-w-lg mx-auto leading-relaxed">
                   Once a learner completes all 12 lessons and scores &ge; 80/100 in the structured self-check against the
-                  published final-project rubric, Apex Academy issues a certificate with a unique
+                  published final-project rubric, NiZ Academy issues a certificate with a unique
                   ID anyone can look up free on this site, a score transcript, and PNG/PDF
                   export.
                 </p>
@@ -501,7 +501,7 @@ export function PortfolioAndCertificates({
                   <button
                     type="button"
                     onClick={onBrowseCatalog}
-                    className="tactile-press min-h-[44px] px-6 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-sm font-bold cursor-pointer"
+                    className="tactile-press min-h-[44px] px-6 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-sm font-bold cursor-pointer"
                   >
                     Browse Courses
                   </button>
@@ -509,7 +509,7 @@ export function PortfolioAndCertificates({
                     type="button"
                     data-testid="toggle-sample-credential-preview"
                     onClick={() => setShowSamplePreview((prev) => !prev)}
-                    className="tactile-press min-h-[44px] px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#0F172A] text-sm font-bold cursor-pointer"
+                    className="tactile-press min-h-[44px] px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#0B0F14] text-sm font-bold cursor-pointer"
                   >
                     {showSamplePreview ? 'Hide Sample Format' : 'Preview Sample Format'}
                   </button>
@@ -517,7 +517,7 @@ export function PortfolioAndCertificates({
                     type="button"
                     data-testid="test-sample-lookup-id"
                     onClick={() => setVerifyQuery(SAMPLE_COURSE_CERT.verificationCode)}
-                    className="tactile-press min-h-[44px] px-4 py-2.5 rounded-full bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 text-[#0056D2] text-xs font-mono font-bold cursor-pointer"
+                    className="tactile-press min-h-[44px] px-4 py-2.5 rounded-full bg-[#FFFFFF] hover:bg-slate-100 border border-slate-200 text-[#2F5BFF] text-xs font-mono font-bold cursor-pointer"
                   >
                     Try Lookup: {SAMPLE_COURSE_CERT.verificationCode}
                   </button>
@@ -526,7 +526,7 @@ export function PortfolioAndCertificates({
 
               {showSamplePreview && (
                 <div className="space-y-3" data-testid="registry-sample-preview">
-                  <p className="text-xs font-bold uppercase tracking-[0.06em] text-[#92400E] text-center">
+                  <p className="text-xs font-bold uppercase tracking-[0.06em] text-[#0B1A5C] text-center">
                     Sample Credential Preview (Format Demonstration Only)
                   </p>
                   <CertificateDisplay
@@ -554,15 +554,15 @@ export function PortfolioAndCertificates({
                         }}
                         className={`relative tactile-press px-4 py-2 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
                           isSelected
-                            ? 'text-white border-[#0056D2]'
-                            : 'bg-white text-[#475569] border-slate-200 hover:text-[#0F172A]'
+                            ? 'text-white border-[#2F5BFF]'
+                            : 'bg-white text-[#46536A] border-slate-200 hover:text-[#0B0F14]'
                         }`}
                       >
                         {isSelected && (
                           <motion.span
                             layoutId="cert-selector-pill"
                             transition={SPRING_CRITICALLY_DAMPED}
-                            className="absolute inset-0 rounded-[11px] bg-[#0056D2] shadow-xs"
+                            className="absolute inset-0 rounded-[11px] bg-[#2F5BFF] shadow-xs"
                           />
                         )}
                         <span className="relative z-10">{cert.courseTitle}</span>
@@ -596,8 +596,8 @@ export function PortfolioAndCertificates({
               className="pt-8 border-t border-slate-200 no-print"
             >
               <div className="flex items-center gap-2.5 mb-5">
-                <GraduationCap className="w-5 h-5 text-[#0056D2]" />
-                <h2 className="text-xl font-extrabold text-[#0F172A]">
+                <GraduationCap className="w-5 h-5 text-[#2F5BFF]" />
+                <h2 className="text-xl font-extrabold text-[#0B0F14]">
                   Pathway Diplomas
                 </h2>
               </div>
@@ -608,24 +608,24 @@ export function PortfolioAndCertificates({
                     key={item.track}
                     className={`rounded-2xl p-5 border flex flex-col justify-between gap-4 shadow-xs ${
                       item.completed
-                        ? 'bg-[#EFF6FF] border-[#0056D2]/40'
+                        ? 'bg-[#EEF2FF] border-[#2F5BFF]/40'
                         : 'bg-white border-slate-200'
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#0056D2] tabular-nums">
+                      <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#2F5BFF] tabular-nums">
                         <span>
                           <RollingNumber value={item.earnedCount} duration={0.4} /> /{' '}
                           {item.totalCourses} Courses Certified
                         </span>
                         <RollingNumber value={item.readinessPct} duration={0.45} suffix="%" />
                       </div>
-                      <h3 className="mt-1.5 text-sm font-extrabold text-[#0F172A] leading-snug">
+                      <h3 className="mt-1.5 text-sm font-extrabold text-[#0B0F14] leading-snug">
                         {item.track}
                       </h3>
                       <div className="mt-2.5 w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
                         <div
-                          className="h-full bg-[#0056D2] transition-all duration-300"
+                          className="h-full bg-[#2F5BFF] transition-all duration-300"
                           style={{ width: `${item.readinessPct}%` }}
                         />
                       </div>
@@ -635,12 +635,12 @@ export function PortfolioAndCertificates({
                       <button
                         type="button"
                         onClick={() => setActiveDiplomaTrack(item.track)}
-                        className="tactile-press px-4 py-2 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer self-start"
+                        className="tactile-press px-4 py-2 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer self-start"
                       >
                         View Pathway Diploma
                       </button>
                     ) : (
-                      <span className="text-[11px] text-[#5B6B82]">
+                      <span className="text-[11px] text-[#5A6B84]">
                         Complete all courses in this pathway to unlock its diploma
                       </span>
                     )}
@@ -656,18 +656,18 @@ export function PortfolioAndCertificates({
 
   // PORTFOLIO VIEW
   return (
-    <section className="py-16 bg-[#F8FAFC] text-[#0F172A] min-h-[75vh]">
+    <section className="py-16 bg-[#FFFFFF] text-[#0B0F14] min-h-[75vh]">
       <div className="max-w-[1200px] mx-auto px-6 space-y-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#0056D2]">
+            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#2F5BFF]">
               Learner Showcase
             </p>
-            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.1] text-[#0F172A]">
+            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.1] text-[#0B0F14]">
               {isAuthenticated ? learnerName : 'Portfolio preview'}
             </h1>
             {isAuthenticated ? (
-              <p className="mt-1 text-sm text-[#475569]">
+              <p className="mt-1 text-sm text-[#46536A]">
                 {learnerHeadline} ·{' '}
                 <span className="tabular-nums">
                   <RollingNumber value={certificateList.length} duration={0.45} /> Verified certificates ·{' '}
@@ -681,7 +681,7 @@ export function PortfolioAndCertificates({
                 </span>
               </p>
             ) : (
-              <p className="mt-1 text-sm text-[#475569]">
+              <p className="mt-1 text-sm text-[#46536A]">
                 Sign in to track active courses, scored final project scoring checklists, and verified credentials.
               </p>
             )}
@@ -690,7 +690,7 @@ export function PortfolioAndCertificates({
           <button
             type="button"
             onClick={onBrowseCatalog}
-            className="squash-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-sm font-bold cursor-pointer self-start sm:self-auto"
+            className="squash-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-sm font-bold cursor-pointer self-start sm:self-auto"
           >
             <span>Explore More Courses</span>
             <ArrowRight className="w-4 h-4" />
@@ -702,15 +702,15 @@ export function PortfolioAndCertificates({
           <div data-testid="portfolio-bookmarks-section">
             <div className="flex items-center justify-between gap-4 mb-4">
               <div className="flex items-center gap-2">
-                <Bookmark className="w-4 h-4 fill-[#F2A900] text-[#F2A900]" />
-                <h2 className="text-xl font-extrabold text-[#0F172A]">
+                <Bookmark className="w-4 h-4 fill-[#D4F53C] text-[#2F5BFF]" />
+                <h2 className="text-xl font-extrabold text-[#0B0F14]">
                   Saved Courses ({bookmarkedCourses.length})
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={onBrowseCatalog}
-                className="text-xs font-bold text-[#0056D2] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#2F5BFF] hover:underline cursor-pointer"
               >
                 Browse Catalog →
               </button>
@@ -726,7 +726,7 @@ export function PortfolioAndCertificates({
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#0056D2]">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#2F5BFF]">
                           {course.track}
                         </span>
                         {onToggleBookmark && (
@@ -734,16 +734,16 @@ export function PortfolioAndCertificates({
                             type="button"
                             onClick={() => onToggleBookmark(course.id)}
                             aria-label={`Remove ${course.title} from saved courses`}
-                            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-[#F2A900] cursor-pointer shrink-0"
+                            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-[#2F5BFF] cursor-pointer shrink-0"
                           >
-                            <Bookmark className="w-4 h-4 fill-[#F2A900] text-[#F2A900]" />
+                            <Bookmark className="w-4 h-4 fill-[#D4F53C] text-[#2F5BFF]" />
                           </button>
                         )}
                       </div>
-                      <h3 className="mt-1 text-base font-extrabold text-[#0F172A] leading-snug">
+                      <h3 className="mt-1 text-base font-extrabold text-[#0B0F14] leading-snug">
                         {course.title}
                       </h3>
-                      <p className="mt-1 text-xs text-[#5B6B82] line-clamp-1">
+                      <p className="mt-1 text-xs text-[#5A6B84] line-clamp-1">
                         Final project: {course.capstoneTitle}
                       </p>
                     </div>
@@ -751,7 +751,7 @@ export function PortfolioAndCertificates({
                     <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
                       <Link
                         href={`/courses/${course.slug}`}
-                        className="text-xs font-semibold text-[#475569] hover:text-[#0056D2]"
+                        className="text-xs font-semibold text-[#46536A] hover:text-[#2F5BFF]"
                       >
                         Syllabus
                       </Link>
@@ -759,7 +759,7 @@ export function PortfolioAndCertificates({
                         <button
                           type="button"
                           onClick={() => onOpenCourse(course)}
-                          className="tactile-press min-h-[44px] px-4 py-1.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer"
+                          className="tactile-press min-h-[44px] px-4 py-1.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer"
                         >
                           Resume Lab
                         </button>
@@ -769,7 +769,7 @@ export function PortfolioAndCertificates({
                           onClick={() =>
                             onPreviewCourse ? onPreviewCourse(course) : onOpenCourse(course)
                           }
-                          className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-4 py-1.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer"
+                          className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-4 py-1.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer"
                         >
                           <Play className="w-3 h-3 fill-current" />
                           <span>Try Lesson 1 Free</span>
@@ -787,7 +787,7 @@ export function PortfolioAndCertificates({
         {(enrolledList.length > 0 || certificateList.length > 0) && (
           <div className="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xs">
             <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-[#5B6B82] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#5A6B84] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={portfolioQuery}
@@ -795,7 +795,7 @@ export function PortfolioAndCertificates({
                 placeholder="Search workspaces, final projects, or verification ID..."
                 aria-label="Filter portfolio workspaces and final projects"
                 data-testid="portfolio-search-input"
-                className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none focus:border-[#0056D2]"
+                className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-[#FFFFFF] border border-slate-200 text-xs sm:text-sm text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none focus:border-[#2F5BFF]"
               />
             </div>
 
@@ -805,15 +805,15 @@ export function PortfolioAndCertificates({
                 onClick={() => setPortfolioTrackFilter('ALL')}
                 className={`relative min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border transition-colors ${
                   portfolioTrackFilter === 'ALL'
-                    ? 'border-[#0056D2] text-white'
-                    : 'bg-[#F8FAFC] border-slate-200 text-[#475569] hover:text-[#0F172A]'
+                    ? 'border-[#2F5BFF] text-white'
+                    : 'bg-[#FFFFFF] border-slate-200 text-[#46536A] hover:text-[#0B0F14]'
                 }`}
               >
                 {portfolioTrackFilter === 'ALL' && (
                   <motion.span
                     layoutId="portfolio-track-filter-pill"
                     transition={SPRING_CRITICALLY_DAMPED}
-                    className="absolute inset-0 rounded-[7px] bg-[#0056D2]"
+                    className="absolute inset-0 rounded-[7px] bg-[#2F5BFF]"
                   />
                 )}
                 <span className="relative z-10">All Pathways</span>
@@ -827,15 +827,15 @@ export function PortfolioAndCertificates({
                     onClick={() => setPortfolioTrackFilter(tp.track)}
                     className={`relative min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border transition-colors ${
                       isSelected
-                        ? 'border-[#0056D2] text-white'
-                        : 'bg-[#F8FAFC] border-slate-200 text-[#475569] hover:text-[#0F172A]'
+                        ? 'border-[#2F5BFF] text-white'
+                        : 'bg-[#FFFFFF] border-slate-200 text-[#46536A] hover:text-[#0B0F14]'
                     }`}
                   >
                     {isSelected && (
                       <motion.span
                         layoutId="portfolio-track-filter-pill"
                         transition={SPRING_CRITICALLY_DAMPED}
-                        className="absolute inset-0 rounded-[7px] bg-[#0056D2]"
+                        className="absolute inset-0 rounded-[7px] bg-[#2F5BFF]"
                       />
                     )}
                     <span className="relative z-10">{tp.track}</span>
@@ -848,29 +848,29 @@ export function PortfolioAndCertificates({
 
         {/* Active Enrolled Courses */}
         <div>
-          <h2 className="text-xl font-extrabold text-[#0F172A] mb-5">
+          <h2 className="text-xl font-extrabold text-[#0B0F14] mb-5">
             Active Step-by-step guidance Workspaces
           </h2>
           {!isAuthenticated ? (
             <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center shadow-sm">
-              <p className="text-base font-bold text-[#0F172A]">
+              <p className="text-base font-bold text-[#0B0F14]">
                 Sign in to build your verified final project portfolio
               </p>
-              <p className="mt-1.5 text-sm text-[#475569] max-w-lg mx-auto">
-                Create a free Apex Academy account with Google, GitHub, or Email to enroll in
+              <p className="mt-1.5 text-sm text-[#46536A] max-w-lg mx-auto">
+                Create a free NiZ Academy account with Google, GitHub, or Email to enroll in
                 courses, save practice workspace code, and publish verified case studies.
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/signin"
-                  className="tactile-press px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold"
+                  className="tactile-press px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold"
                 >
                   Sign In or Create Account
                 </Link>
                 <button
                   type="button"
                   onClick={onBrowseCatalog}
-                  className="tactile-press px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-[#0F172A] text-xs font-bold cursor-pointer"
+                  className="tactile-press px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-[#0B0F14] text-xs font-bold cursor-pointer"
                 >
                   Browse Courses
                 </button>
@@ -878,22 +878,22 @@ export function PortfolioAndCertificates({
             </div>
           ) : enrolledList.length === 0 ? (
             <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center shadow-sm">
-              <p className="text-base font-bold text-[#0F172A]">
+              <p className="text-base font-bold text-[#0B0F14]">
                 You haven&apos;t enrolled in a course yet
               </p>
-              <p className="mt-1.5 text-sm text-[#475569]">
+              <p className="mt-1.5 text-sm text-[#46536A]">
                 Pick any course from our {COURSE_CATALOG.length} flagship project-based courses to start building.
               </p>
               <button
                 type="button"
                 onClick={onBrowseCatalog}
-                className="tactile-press mt-5 px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer"
+                className="tactile-press mt-5 px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer"
               >
                 Open Course Catalog
               </button>
             </div>
           ) : filteredEnrolledList.length === 0 ? (
-            <div className="rounded-2xl bg-white border border-slate-200 p-6 text-sm text-[#475569]">
+            <div className="rounded-2xl bg-white border border-slate-200 p-6 text-sm text-[#46536A]">
               No active workspaces match your search or pathway filter.{' '}
               <button
                 type="button"
@@ -901,7 +901,7 @@ export function PortfolioAndCertificates({
                   setPortfolioQuery('');
                   setPortfolioTrackFilter('ALL');
                 }}
-                className="font-bold text-[#0056D2] hover:underline cursor-pointer"
+                className="font-bold text-[#2F5BFF] hover:underline cursor-pointer"
               >
                 Reset filters
               </button>
@@ -923,31 +923,31 @@ export function PortfolioAndCertificates({
                     className="rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between gap-4 shadow-xs"
                   >
                     <div>
-                      <div className="flex items-center justify-between text-xs text-[#5B6B82]">
+                      <div className="flex items-center justify-between text-xs text-[#5A6B84]">
                         <span>{course.track}</span>
-                        <span className="tabular-nums font-bold text-[#0056D2]">
+                        <span className="tabular-nums font-bold text-[#2F5BFF]">
                           <RollingNumber value={completedCount} duration={0.4} />/{course.moduleCount} Lessons
                         </span>
                       </div>
-                      <h3 className="mt-2 text-lg font-extrabold text-[#0F172A]">
+                      <h3 className="mt-2 text-lg font-extrabold text-[#0B0F14]">
                         {course.title}
                       </h3>
                       <div className="mt-3 w-full h-2 rounded-full bg-slate-100 overflow-hidden">
                         <div
-                          className="h-full bg-[#0056D2] transition-all duration-300"
+                          className="h-full bg-[#2F5BFF] transition-all duration-300"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
                     </div>
 
                     <div className="flex items-center justify-between pt-2">
-                      <span className="text-xs text-[#5B6B82]">
+                      <span className="text-xs text-[#5A6B84]">
                         Final project: {course.capstoneTitle}
                       </span>
                       <button
                         type="button"
                         onClick={() => onOpenCourse(course)}
-                        className="squash-cta px-4 py-2 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold shrink-0 cursor-pointer"
+                        className="squash-cta px-4 py-2 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold shrink-0 cursor-pointer"
                       >
                         Resume Lab
                       </button>
@@ -963,8 +963,8 @@ export function PortfolioAndCertificates({
         {isAuthenticated && (
           <div>
             <div className="flex items-center gap-2 mb-5">
-              <GraduationCap className="w-5 h-5 text-[#0056D2]" />
-              <h2 className="text-xl font-extrabold text-[#0F172A]">
+              <GraduationCap className="w-5 h-5 text-[#2F5BFF]" />
+              <h2 className="text-xl font-extrabold text-[#0B0F14]">
                 Pathway Diploma Readiness
               </h2>
             </div>
@@ -974,11 +974,11 @@ export function PortfolioAndCertificates({
                   key={item.track}
                   className={`rounded-2xl p-5 border space-y-2.5 shadow-xs ${
                     item.completed
-                      ? 'bg-[#EFF6FF] border-[#0056D2]/40'
+                      ? 'bg-[#EEF2FF] border-[#2F5BFF]/40'
                       : 'bg-white border-slate-200'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#0056D2] tabular-nums">
+                  <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#2F5BFF] tabular-nums">
                     <span>{item.track}</span>
                     <span>
                       {item.earnedCount}/{item.totalCourses}
@@ -986,11 +986,11 @@ export function PortfolioAndCertificates({
                   </div>
                   <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
                     <div
-                      className="h-full bg-[#0056D2] transition-all duration-300"
+                      className="h-full bg-[#2F5BFF] transition-all duration-300"
                       style={{ width: `${item.readinessPct}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-[#5B6B82] tabular-nums">
+                  <p className="text-[11px] text-[#5A6B84] tabular-nums">
                     {item.completed
                       ? 'Specialization diploma unlocked'
                       : `${item.enrolledCount} active · ${item.totalCourses - item.earnedCount} final project${
@@ -1005,16 +1005,16 @@ export function PortfolioAndCertificates({
 
         {/* Verified Final project Case Studies */}
         <div>
-          <h2 className="text-xl font-extrabold text-[#0F172A] mb-5">
+          <h2 className="text-xl font-extrabold text-[#0B0F14] mb-5">
             Published final-project case studies
           </h2>
           {certificateList.length === 0 ? (
-            <div className="rounded-2xl bg-white border border-slate-200 p-8 text-sm text-[#475569] shadow-xs">
+            <div className="rounded-2xl bg-white border border-slate-200 p-8 text-sm text-[#46536A] shadow-xs">
               Completed final project and rubric scores appear here once you
               pass the final project in any course.
             </div>
           ) : filteredCertificates.length === 0 ? (
-            <div className="rounded-2xl bg-white border border-slate-200 p-6 text-sm text-[#475569] shadow-xs">
+            <div className="rounded-2xl bg-white border border-slate-200 p-6 text-sm text-[#46536A] shadow-xs">
               No final project case studies match your filter.
             </div>
           ) : (
@@ -1029,10 +1029,10 @@ export function PortfolioAndCertificates({
                     delay: prefersReducedMotion ? 0 : Math.min(idx * 0.04, 0.24),
                     ease: AWSMD_EASE,
                   }}
-                  className="rounded-2xl bg-white border border-slate-200 text-[#0F172A] p-6 flex flex-col justify-between gap-5 shadow-xs"
+                  className="rounded-2xl bg-white border border-slate-200 text-[#0B0F14] p-6 flex flex-col justify-between gap-5 shadow-xs"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs font-bold text-[#0056D2]">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#2F5BFF]">
                       <span>{cert.track}</span>
                       <span className="tabular-nums">
                         Scoring checklist:{' '}
@@ -1043,17 +1043,17 @@ export function PortfolioAndCertificates({
                         />
                       </span>
                     </div>
-                    <h3 className="mt-2 text-xl font-extrabold text-[#0F172A]">
+                    <h3 className="mt-2 text-xl font-extrabold text-[#0B0F14]">
                       {cert.capstoneTitle}
                     </h3>
-                    <p className="mt-2 text-sm text-[#475569] leading-relaxed">
+                    <p className="mt-2 text-sm text-[#46536A] leading-relaxed">
                       {cert.capstoneSummary}
                     </p>
                   </div>
 
                   <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
-                    <span className="inline-flex items-center gap-1.5 font-bold text-[#0056D2]">
-                      <CheckCircle2 className="w-4 h-4 text-[#F2A900]" />
+                    <span className="inline-flex items-center gap-1.5 font-bold text-[#2F5BFF]">
+                      <CheckCircle2 className="w-4 h-4 text-[#2F5BFF]" />
                       <span>{cert.verificationCode}</span>
                     </span>
 
@@ -1062,7 +1062,7 @@ export function PortfolioAndCertificates({
                         type="button"
                         onClick={() => void handleCopySharePost(cert)}
                         data-testid={`copy-share-kit-${cert.courseId}`}
-                        className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1 rounded-full bg-[#F8FAFC] border border-slate-200 hover:border-[#0056D2] font-bold text-[#0F172A] cursor-pointer whitespace-nowrap"
+                        className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1 rounded-full bg-[#FFFFFF] border border-slate-200 hover:border-[#2F5BFF] font-bold text-[#0B0F14] cursor-pointer whitespace-nowrap"
                       >
                         {copiedShareCode === cert.verificationCode ? (
                           <>
@@ -1071,7 +1071,7 @@ export function PortfolioAndCertificates({
                           </>
                         ) : (
                           <>
-                            <Share2 className="w-3.5 h-3.5 text-[#0056D2]" />
+                            <Share2 className="w-3.5 h-3.5 text-[#2F5BFF]" />
                             <span>Copy Share Kit</span>
                           </>
                         )}
@@ -1081,9 +1081,9 @@ export function PortfolioAndCertificates({
                         type="button"
                         onClick={() => handleDownloadCaseStudy(cert)}
                         data-testid={`download-case-study-${cert.courseId}`}
-                        className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1 rounded-full bg-[#F8FAFC] border border-slate-200 hover:border-[#0056D2] font-bold text-[#0F172A] cursor-pointer whitespace-nowrap"
+                        className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1 rounded-full bg-[#FFFFFF] border border-slate-200 hover:border-[#2F5BFF] font-bold text-[#0B0F14] cursor-pointer whitespace-nowrap"
                       >
-                        <Download className="w-3.5 h-3.5 text-[#0056D2]" />
+                        <Download className="w-3.5 h-3.5 text-[#2F5BFF]" />
                         <span>README (.md)</span>
                       </button>
 
@@ -1092,7 +1092,7 @@ export function PortfolioAndCertificates({
                           href={cert.artifactUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-bold text-[#0F172A] hover:text-[#0056D2] px-1.5"
+                          className="inline-flex items-center gap-1 font-bold text-[#0B0F14] hover:text-[#2F5BFF] px-1.5"
                         >
                           <span>View Artifact</span>
                           <ExternalLink className="w-3.5 h-3.5" />

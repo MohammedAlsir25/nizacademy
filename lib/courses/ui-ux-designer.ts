@@ -9,9 +9,9 @@ export const UI_UX_DESIGNER_COURSE: Course = {
   subtitle:
     'Start from what separates UX from UI and empathy-first user flows, then master visual hierarchy, WCAG contrast math, typography measures, 8pt nested spacing, interactive states, 60-30-10 tokens, and Nielsen heuristics into an Accessible SaaS Checkout.',
   instructor: {
-    name: 'Apex Academic Board',
+    name: 'NiZ Academy',
     role: 'Curriculum Review Council',
-    organization: 'Apex Academy',
+    organization: 'NiZ Academy',
   },
   thumbnailKey: 'ux-product',
   primaryMode: 'sandbox',
@@ -798,8 +798,8 @@ console.log(computeCardGeometry(24, 16), computeCardGeometry(16, 20));`,
         ],
         liveExample: {
           title: 'Live Example: 60-30-10 Semantic Map',
-          description: 'Clean role-based mapping used in Apex Academy.',
-          code: '60% Canvas: --surface-canvas (#FFFFFF)\n30% Structure: --surface-frame (#00205B) / --surface-accent (#003087)\n10% Action: --cta-primary (#F2A900)',
+          description: 'Clean role-based mapping used in NiZ Academy.',
+          code: '60% Canvas: --surface-canvas (#FFFFFF)\n30% Structure: --surface-frame (#0B1A5C) / --surface-accent (#0B1A5C)\n10% Action: --cta-primary (#D4F53C)',
           expectedOutput: 'Instant visual restraint and clear CTA focus.',
         },
         commonMistake: {

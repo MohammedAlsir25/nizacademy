@@ -9,9 +9,9 @@ export const PROMPT_ENGINEERING_COURSE: Course = {
   subtitle:
     'Start from how LLMs predict text and write your first clear directive, then layer roles, {{variables}}, strict JSON, few-shot examples, grounding, Chain-of-Thought, and injection defense into a Guardrailed Copilot.',
   instructor: {
-    name: 'Apex Academic Board',
+    name: 'NiZ Academy',
     role: 'Curriculum Review Council',
-    organization: 'Apex Academy',
+    organization: 'NiZ Academy',
   },
   thumbnailKey: 'software-ai',
   primaryMode: 'sandbox',

@@ -236,7 +236,7 @@ export function TwentyAnswersExercise({
 
   if (!hydrated) {
     return (
-      <p role="status" className="py-16 text-center text-sm text-[#475569]">
+      <p role="status" className="py-16 text-center text-sm text-[#46536A]">
         Loading the exercise…
       </p>
     );
@@ -248,18 +248,18 @@ export function TwentyAnswersExercise({
         <section aria-labelledby="twenty-answers-setup-heading">
           <h2
             id="twenty-answers-setup-heading"
-            className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]"
+            className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B0F14]"
           >
             Not sure where to start? Write your way there.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#475569]">
+          <p className="mt-4 text-base leading-relaxed text-[#46536A]">
             Answer one question 20 different ways. The first few will be
             obvious — the last few are usually the ones worth building a plan
             around. It takes about 15 minutes, there are no right answers,
             and nothing here is written for you.
           </p>
-          <p className="mt-3 inline-flex items-start gap-2 text-sm text-[#475569]">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0056D2]" />
+          <p className="mt-3 inline-flex items-start gap-2 text-sm text-[#46536A]">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#2F5BFF]" />
             <span>
               Your answers are private. They are saved only in this browser,
               never published, and never sent anywhere. (Like the rest of
@@ -270,35 +270,35 @@ export function TwentyAnswersExercise({
           </p>
 
           {resumed && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0056D2]/30 bg-[#0056D2]/5 px-4 py-3">
-              <p className="text-sm font-semibold text-[#0F172A]">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#2F5BFF]/30 bg-[#2F5BFF]/5 px-4 py-3">
+              <p className="text-sm font-semibold text-[#0B0F14]">
                 You have a saved draft in this browser ({filled}/
                 {TWENTY_ANSWERS_TOTAL} answers).
               </p>
               <button
                 type="button"
                 onClick={startOver}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#0F172A]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#0B0F14]"
               >
                 <RotateCcw className="h-3.5 w-3.5" /> Start over
               </button>
             </div>
           )}
 
-          <h2 className="mt-10 text-lg font-bold text-[#0F172A]">
+          <h2 className="mt-10 text-lg font-bold text-[#0B0F14]">
             1. Which role are you aiming for?
           </h2>
-          <p className="mt-1 text-sm text-[#475569]">
-            Pick the closest match from Apex Academy&apos;s three pathways
+          <p className="mt-1 text-sm text-[#46536A]">
+            Pick the closest match from NiZ Academy&apos;s three pathways
             (14 roles). This also decides which course we recommend at the
-            end. <strong className="text-[#0F172A]">Beginner</strong> means{' '}
+            end. <strong className="text-[#0B0F14]">Beginner</strong> means{' '}
             {LEVEL_DESCRIPTIONS.Beginner.toLowerCase()}{' '}
-            <strong className="text-[#0F172A]">Intermediate</strong> means{' '}
+            <strong className="text-[#0B0F14]">Intermediate</strong> means{' '}
             {LEVEL_DESCRIPTIONS.Intermediate.toLowerCase()}
           </p>
           <div className="relative mt-4">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5B6B82]"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6B84]"
               aria-hidden="true"
             />
             <input
@@ -308,10 +308,10 @@ export function TwentyAnswersExercise({
               placeholder="Search roles, courses or levels — e.g. data, designer, beginner"
               aria-label="Search target roles"
               data-testid="twenty-answers-role-search"
-              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-base text-[#0F172A] outline-none focus:border-[#0056D2] focus:ring-2 focus:ring-[#0056D2]/30"
+              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-base text-[#0B0F14] outline-none focus:border-[#2F5BFF] focus:ring-2 focus:ring-[#2F5BFF]/30"
             />
           </div>
-          <p className="mt-2 text-xs text-[#475569]" aria-live="polite">
+          <p className="mt-2 text-xs text-[#46536A]" aria-live="polite">
             {roleQuery.trim()
               ? `${roleMatchCount} of 14 roles match “${roleQuery.trim()}”.`
               : 'Showing all 14 roles, grouped by pathway.'}
@@ -320,14 +320,14 @@ export function TwentyAnswersExercise({
               : ''}
           </p>
           {roleGroups.length === 0 && (
-            <p className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-6 text-center text-sm text-[#475569]">
+            <p className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-6 text-center text-sm text-[#46536A]">
               No roles match that search. Try a shorter word, or clear the
               search to see all 14 roles.
             </p>
           )}
           {roleGroups.map(({ pathway, courses }) => (
             <fieldset key={pathway} className="mt-6">
-              <legend className="text-xs font-extrabold uppercase tracking-wider text-[#0056D2]">
+              <legend className="text-xs font-extrabold uppercase tracking-wider text-[#2F5BFF]">
                 {pathway} pathway · {courses.length}{' '}
                 {courses.length === 1 ? 'role' : 'roles'}
               </legend>
@@ -339,7 +339,7 @@ export function TwentyAnswersExercise({
                       key={c.id}
                       className={`flex min-h-[44px] cursor-pointer items-start gap-3 rounded-2xl border bg-white px-4 py-3.5 transition-colors ${
                         selected
-                          ? 'border-[#0056D2] ring-2 ring-[#0056D2]/30'
+                          ? 'border-[#2F5BFF] ring-2 ring-[#2F5BFF]/30'
                           : 'border-slate-200 hover:border-slate-300'
                       }`}
                     >
@@ -349,13 +349,13 @@ export function TwentyAnswersExercise({
                         value={c.id}
                         checked={selected}
                         onChange={() => update({ courseId: c.id })}
-                        className="mt-1 h-4 w-4 shrink-0 accent-[#0056D2]"
+                        className="mt-1 h-4 w-4 shrink-0 accent-[#2F5BFF]"
                       />
                       <span className="min-w-0">
-                        <span className="block text-sm font-bold text-[#0F172A]">
+                        <span className="block text-sm font-bold text-[#0B0F14]">
                           {roleTitleForCourse(c)}
                         </span>
-                        <span className="mt-0.5 block text-xs text-[#475569]">
+                        <span className="mt-0.5 block text-xs text-[#46536A]">
                           {c.title} course · {c.level} —{' '}
                           {LEVEL_DESCRIPTIONS[c.level]}
                         </span>
@@ -367,7 +367,7 @@ export function TwentyAnswersExercise({
             </fieldset>
           ))}
 
-          <h2 className="mt-10 text-lg font-bold text-[#0F172A]">
+          <h2 className="mt-10 text-lg font-bold text-[#0B0F14]">
             2. Over what timeframe?
           </h2>
           <div
@@ -386,8 +386,8 @@ export function TwentyAnswersExercise({
                   onClick={() => update({ timeframeMonths: months })}
                   className={`min-h-[44px] rounded-2xl border px-3 py-3 text-sm font-bold transition-colors ${
                     selected
-                      ? 'border-[#0056D2] bg-[#0056D2] text-white'
-                      : 'border-slate-200 bg-white text-[#0F172A] hover:border-slate-300'
+                      ? 'border-[#2F5BFF] bg-[#2F5BFF] text-white'
+                      : 'border-slate-200 bg-white text-[#0B0F14] hover:border-slate-300'
                   }`}
                 >
                   {months} months
@@ -397,7 +397,7 @@ export function TwentyAnswersExercise({
           </div>
 
           {course && draft.timeframeMonths && (
-            <p className="mt-6 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm leading-relaxed text-[#0F172A]">
+            <p className="mt-6 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm leading-relaxed text-[#0B0F14]">
               Your question will be:{' '}
               <strong>
                 {twentyAnswersQuestion(course, draft.timeframeMonths)}
@@ -410,13 +410,13 @@ export function TwentyAnswersExercise({
             disabled={!course || !draft.timeframeMonths}
             onClick={beginWriting}
             data-testid="twenty-answers-begin"
-            className="mt-8 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#0056D2] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0041A3] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+            className="mt-8 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#2F5BFF] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0B1A5C] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
           >
             {filled > 0 ? 'Continue writing' : 'Start writing my 20 answers'}
             <ArrowRight className="h-4 w-4" />
           </button>
           {(!course || !draft.timeframeMonths) && (
-            <p className="mt-3 text-xs text-[#475569]">
+            <p className="mt-3 text-xs text-[#46536A]">
               Choose a target role and a timeframe to begin.
             </p>
           )}
@@ -425,16 +425,16 @@ export function TwentyAnswersExercise({
 
       {draft.stage === 'write' && course && draft.timeframeMonths && (
         <section aria-labelledby="twenty-answers-question">
-          <div className="sticky top-16 md:top-[72px] z-20 -mx-5 border-b border-slate-200 bg-[#F8FAFC]/95 px-5 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+          <div className="sticky top-16 md:top-[72px] z-20 -mx-5 border-b border-slate-200 bg-[#FFFFFF]/95 px-5 py-3 backdrop-blur sm:-mx-6 sm:px-6">
             <div className="flex items-center justify-between gap-3">
               <p
-                className="text-sm font-extrabold text-[#0F172A]"
+                className="text-sm font-extrabold text-[#0B0F14]"
                 data-testid="twenty-answers-progress"
                 aria-live="polite"
               >
                 {filled}/{TWENTY_ANSWERS_TOTAL} answers
               </p>
-              <p className="text-xs font-semibold text-[#475569]">
+              <p className="text-xs font-semibold text-[#46536A]">
                 Saved in this browser as you type
               </p>
             </div>
@@ -447,7 +447,7 @@ export function TwentyAnswersExercise({
               aria-label="Answers written"
             >
               <div
-                className="h-full rounded-full bg-[#0056D2] transition-all"
+                className="h-full rounded-full bg-[#2F5BFF] transition-all"
                 style={{ width: `${(filled / TWENTY_ANSWERS_TOTAL) * 100}%` }}
               />
             </div>
@@ -455,25 +455,25 @@ export function TwentyAnswersExercise({
 
           <h2
             id="twenty-answers-question"
-            className="mt-6 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]"
+            className="mt-6 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B0F14]"
           >
             {twentyAnswersQuestion(course, draft.timeframeMonths)}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#475569]" aria-live="polite">
+          <p className="mt-3 text-sm leading-relaxed text-[#46536A]" aria-live="polite">
             {encouragementForCount(filled)}
           </p>
           <button
             type="button"
             onClick={() => update({ stage: 'setup' })}
-            className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-[#0056D2] hover:text-[#0041A3]"
+            className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-[#2F5BFF] hover:text-[#0B1A5C]"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Change role or timeframe
             (answers are kept)
           </button>
 
           <div className="mt-4">
-            <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#475569]">
-              <Lightbulb className="h-3.5 w-3.5 text-[#F2A900]" />
+            <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#46536A]">
+              <Lightbulb className="h-3.5 w-3.5 text-[#2F5BFF]" />
               Stuck? Try a category
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -487,8 +487,8 @@ export function TwentyAnswersExercise({
                   }
                   className={`min-h-[44px] rounded-full border px-3.5 py-2 text-xs font-bold transition-colors ${
                     openHint === label
-                      ? 'border-[#0056D2] bg-[#0056D2]/10 text-[#0056D2]'
-                      : 'border-slate-300 bg-white text-[#0F172A]'
+                      ? 'border-[#2F5BFF] bg-[#2F5BFF]/10 text-[#2F5BFF]'
+                      : 'border-slate-300 bg-white text-[#0B0F14]'
                   }`}
                 >
                   {label}
@@ -496,7 +496,7 @@ export function TwentyAnswersExercise({
               ))}
             </div>
             {openHint && (
-              <p className="mt-2 text-sm text-[#475569]" aria-live="polite">
+              <p className="mt-2 text-sm text-[#46536A]" aria-live="polite">
                 {TWENTY_ANSWERS_HINTS.find((h) => h.label === openHint)?.hint}{' '}
                 <span className="text-xs">
                   (Hints are categories only — the answer itself is yours to
@@ -516,8 +516,8 @@ export function TwentyAnswersExercise({
                   aria-hidden="true"
                   className={`mt-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
                     answer.trim()
-                      ? 'bg-[#0056D2] text-white'
-                      : 'bg-slate-100 text-[#475569]'
+                      ? 'bg-[#2F5BFF] text-white'
+                      : 'bg-slate-100 text-[#46536A]'
                   }`}
                 >
                   {index + 1}
@@ -537,7 +537,7 @@ export function TwentyAnswersExercise({
                           : 'Another way to answer…'
                     }
                     data-testid={`twenty-answers-answer-${index + 1}`}
-                    className="w-full resize-y rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 py-2.5 text-base leading-relaxed text-[#0F172A] outline-none focus:border-[#0056D2] focus:ring-2 focus:ring-[#0056D2]/30"
+                    className="w-full resize-y rounded-xl border border-slate-200 bg-[#FFFFFF] px-3 py-2.5 text-base leading-relaxed text-[#0B0F14] outline-none focus:border-[#2F5BFF] focus:ring-2 focus:ring-[#2F5BFF]/30"
                   />
                 </label>
                 {answer.trim().length > 0 && (
@@ -545,7 +545,7 @@ export function TwentyAnswersExercise({
                     type="button"
                     onClick={() => setAnswer(index, '')}
                     aria-label={`Delete answer ${index + 1}`}
-                    className="mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#475569] hover:bg-slate-100 hover:text-[#0F172A]"
+                    className="mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#46536A] hover:bg-slate-100 hover:text-[#0B0F14]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -563,13 +563,13 @@ export function TwentyAnswersExercise({
                 window.scrollTo({ top: 0 });
               }}
               data-testid="twenty-answers-to-choose"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0056D2] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0041A3] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#2F5BFF] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0B1A5C] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Choose my strongest answer
               <ArrowRight className="h-4 w-4" />
             </button>
             {!complete && (
-              <p className="text-xs text-[#475569]">
+              <p className="text-xs text-[#46536A]">
                 {TWENTY_ANSWERS_TOTAL - filled} more to go — all 20 are
                 needed before you choose. You can edit any answer above at
                 any time.
@@ -583,11 +583,11 @@ export function TwentyAnswersExercise({
         <section aria-labelledby="twenty-answers-choose-heading">
           <h2
             id="twenty-answers-choose-heading"
-            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]"
+            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B0F14]"
           >
             Which one is strongest?
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+          <p className="mt-3 text-sm leading-relaxed text-[#46536A]">
             Read your 20 answers to &ldquo;
             {twentyAnswersQuestion(course, draft.timeframeMonths)}&rdquo; and
             pick the single one you would actually start with. Not the most
@@ -601,7 +601,7 @@ export function TwentyAnswersExercise({
                   key={index}
                   className={`flex min-h-[44px] cursor-pointer items-start gap-3 rounded-2xl border bg-white px-4 py-3.5 transition-colors ${
                     selected
-                      ? 'border-[#0056D2] ring-2 ring-[#0056D2]/30'
+                      ? 'border-[#2F5BFF] ring-2 ring-[#2F5BFF]/30'
                       : 'border-slate-200 hover:border-slate-300'
                   }`}
                 >
@@ -611,10 +611,10 @@ export function TwentyAnswersExercise({
                     checked={selected}
                     onChange={() => update({ chosenIndex: index })}
                     data-testid={`twenty-answers-choose-${index + 1}`}
-                    className="mt-1 h-4 w-4 shrink-0 accent-[#0056D2]"
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#2F5BFF]"
                   />
-                  <span className="min-w-0 text-sm leading-relaxed text-[#0F172A]">
-                    <span className="mr-2 font-extrabold text-[#0056D2]">
+                  <span className="min-w-0 text-sm leading-relaxed text-[#0B0F14]">
+                    <span className="mr-2 font-extrabold text-[#2F5BFF]">
                       {index + 1}.
                     </span>
                     {answer.trim()}
@@ -629,7 +629,7 @@ export function TwentyAnswersExercise({
               disabled={draft.chosenIndex === null}
               onClick={confirmChoice}
               data-testid="twenty-answers-confirm-choice"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0056D2] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0041A3] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#2F5BFF] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0B1A5C] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Build my plan around this answer
               <ArrowRight className="h-4 w-4" />
@@ -637,7 +637,7 @@ export function TwentyAnswersExercise({
             <button
               type="button"
               onClick={() => update({ stage: 'write' })}
-              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0F172A]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0B0F14]"
             >
               <ArrowLeft className="h-4 w-4" /> Edit my answers
             </button>
@@ -650,19 +650,19 @@ export function TwentyAnswersExercise({
         draft.timeframeMonths &&
         draft.chosenIndex !== null && (
           <section aria-labelledby="twenty-answers-results-heading">
-            <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0056D2]">
+            <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#2F5BFF]">
               <CheckCircle2 className="h-4 w-4" /> Your plan
             </p>
             <h2
               id="twenty-answers-results-heading"
-              className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]"
+              className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B0F14]"
             >
               Start with this one
             </h2>
-            <blockquote className="mt-4 rounded-2xl border-l-4 border-[#F2A900] bg-white px-5 py-4 text-lg font-semibold leading-relaxed text-[#0F172A]">
+            <blockquote className="mt-4 rounded-2xl border-l-4 border-[#D4F53C] bg-white px-5 py-4 text-lg font-semibold leading-relaxed text-[#0B0F14]">
               {draft.answers[draft.chosenIndex].trim()}
             </blockquote>
-            <p className="mt-3 text-sm text-[#475569]">
+            <p className="mt-3 text-sm text-[#46536A]">
               Chosen from your 20 answers for becoming a{' '}
               {roleTitleForCourse(course)} over the next{' '}
               {draft.timeframeMonths} months. The other 19 are in your
@@ -670,45 +670,45 @@ export function TwentyAnswersExercise({
             </p>
 
             <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#0056D2]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#2F5BFF]">
                 Recommended course · {course.track} pathway
               </p>
-              <h2 className="mt-2 text-xl font-extrabold text-[#0F172A]">
+              <h2 className="mt-2 text-xl font-extrabold text-[#0B0F14]">
                 {course.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+              <p className="mt-2 text-sm leading-relaxed text-[#46536A]">
                 <InlineMarkdown text={course.subtitle} />
               </p>
-              <p className="mt-2 text-sm text-[#334155]">
-                <strong className="text-[#0F172A]">{course.level}</strong> ·{' '}
+              <p className="mt-2 text-sm text-[#2A3444]">
+                <strong className="text-[#0B0F14]">{course.level}</strong> ·{' '}
                 {course.moduleCount} lessons ·{' '}
-                <strong className="text-[#0F172A]">
+                <strong className="text-[#0B0F14]">
                   {formatPlanPrice(PRICING_PLANS.single_course, 'AED')} (
                   {formatPlanPrice(PRICING_PLANS.single_course, 'USD')})
                 </strong>{' '}
-                one payment for life, or Apex Plus{' '}
+                one payment for life, or NiZ Plus{' '}
                 {formatPlanPrice(PRICING_PLANS.pro_monthly, 'AED')} (
                 {formatPlanPrice(PRICING_PLANS.pro_monthly, 'USD')}) for 31 days for
                 all 14 courses. Start with a 7-day free trial (free account, no card
                 upfront); it expires with no charge and paid access does not auto-renew.
               </p>
-              <div className="mt-5 rounded-2xl bg-[#F8FAFC] px-4 py-4">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[#475569]">
+              <div className="mt-5 rounded-2xl bg-[#FFFFFF] px-4 py-4">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#46536A]">
                   What you finish by Lesson 12
                 </p>
-                <p className="mt-1.5 text-base font-bold text-[#0F172A]">
+                <p className="mt-1.5 text-base font-bold text-[#0B0F14]">
                   <InlineMarkdown text={course.capstoneTitle} />
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-[#475569]">
+                <p className="mt-1 text-sm leading-relaxed text-[#46536A]">
                   <InlineMarkdown text={course.capstoneSummary} />
                 </p>
                 <ul className="mt-3 space-y-1.5">
                   {course.capstoneDeliverables.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 text-sm text-[#0F172A]"
+                      className="flex items-start gap-2 text-sm text-[#0B0F14]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0056D2]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2F5BFF]" />
                       <span><InlineMarkdown text={item} /></span>
                     </li>
                   ))}
@@ -723,31 +723,31 @@ export function TwentyAnswersExercise({
                     })
                   }
                   data-testid="twenty-answers-lesson1-cta"
-                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-[#0056D2] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0041A3]"
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-[#2F5BFF] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0B1A5C]"
                 >
-                  <Play className="h-4 w-4 fill-[#F2A900] text-[#F2A900]" />
+                  <Play className="h-4 w-4 fill-[#D4F53C] text-[#2F5BFF]" />
                   Start {course.title} Lesson 1 free — no sign-up
                 </Link>
                 <Link
                   href={`/courses/${course.slug}`}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0F172A]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0B0F14]"
                 >
                   See the full course
                 </Link>
               </div>
-              <p className="mt-3 text-xs text-[#475569]">{FREE_TIER_SUMMARY}</p>
+              <p className="mt-3 text-xs text-[#46536A]">{FREE_TIER_SUMMARY}</p>
             </div>
 
             <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
-              <h2 className="text-base font-extrabold text-[#0F172A]">
+              <h2 className="text-base font-extrabold text-[#0B0F14]">
                 Keep your plan
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+              <p className="mt-2 text-sm leading-relaxed text-[#46536A]">
                 Download all 20 answers, your chosen answer, and the course
                 recommendation as a Markdown file — no sign-up, no email
                 address. Your answers also stay saved in this browser, so
                 you can come back to this page and pick up where you left
-                off. They are not saved to an Apex Academy account and we
+                off. They are not saved to an NiZ Academy account and we
                 cannot email them to you, so the download is your permanent
                 copy.
               </p>
@@ -755,14 +755,14 @@ export function TwentyAnswersExercise({
                 type="button"
                 onClick={exportPlan}
                 data-testid="twenty-answers-export"
-                className="mt-4 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#0056D2] bg-white px-6 py-3 text-sm font-bold text-[#0056D2] transition-colors hover:bg-[#0056D2]/5"
+                className="mt-4 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#2F5BFF] bg-white px-6 py-3 text-sm font-bold text-[#2F5BFF] transition-colors hover:bg-[#2F5BFF]/5"
               >
                 <Download className="h-4 w-4" />
                 Download my plan (.md)
               </button>
               {exported && (
-                <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F172A]" aria-live="polite">
-                  <CheckCircle2 className="h-4 w-4 text-[#0056D2]" />
+                <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B0F14]" aria-live="polite">
+                  <CheckCircle2 className="h-4 w-4 text-[#2F5BFF]" />
                   Downloaded — check your downloads folder.
                 </p>
               )}
@@ -772,21 +772,21 @@ export function TwentyAnswersExercise({
               <button
                 type="button"
                 onClick={() => update({ stage: 'choose' })}
-                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0F172A]"
+                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0B0F14]"
               >
                 <ArrowLeft className="h-4 w-4" /> Choose a different answer
               </button>
               <button
                 type="button"
                 onClick={() => update({ stage: 'write' })}
-                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0F172A]"
+                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0B0F14]"
               >
                 Edit my 20 answers
               </button>
               <button
                 type="button"
                 onClick={startOver}
-                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full px-4 py-3 text-sm font-bold text-[#475569] hover:text-[#0F172A]"
+                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full px-4 py-3 text-sm font-bold text-[#46536A] hover:text-[#0B0F14]"
               >
                 <X className="h-4 w-4" /> Delete and start over
               </button>

@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   keywords: [
-    'Apex Academy',
+    'NiZ Academy',
     'project-based learning',
     'software engineering final projects',
     'AI engineering courses',
@@ -116,7 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         slogan: SITE_TAGLINE,
         url: resolvedBaseUrl,
         description: SITE_DESCRIPTION,
-        logo: `${resolvedBaseUrl}/brand/apex-academy-badge-midnight.svg`,
+        logo: `${resolvedBaseUrl}/icon.svg`,
         image: `${resolvedBaseUrl}${SITE_OG_IMAGE.url}`,
         email: SUPPORT_EMAIL,
         sameAs: [INSTAGRAM_URL],
@@ -140,7 +140,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
       className={`${plusJakarta.variable} ${playfair.variable} ${ibmMono.variable}`}
     >
-      <body suppressHydrationWarning className="min-h-screen bg-[#F8FAFC] text-[#0F172A] font-sans antialiased selection:bg-[#0056D2] selection:text-white">
+      <body suppressHydrationWarning className="min-h-screen bg-[#FFFFFF] text-[#0B0F14] font-sans antialiased selection:bg-[#2F5BFF] selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -159,23 +159,23 @@ export function PaywallUpgradeModal({
       maxWidthClass="max-w-2xl"
       transformOrigin="center center"
     >
-      <div className="px-6 pt-3 pb-6 sm:px-8 border-b border-slate-200 bg-[#F8FAFC]">
+      <div className="px-6 pt-3 pb-6 sm:px-8 border-b border-slate-200 bg-[#FFFFFF]">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.05em] text-[#0056D2]">
+            <p className="text-xs font-semibold uppercase tracking-[0.05em] text-[#2F5BFF]">
               {reason === 'certificate'
-                ? 'Apex Plus · Verified Certificates'
-                : `Apex Plus · Unlock Lessons 04–12 in ${course.title}`}
+                ? 'NiZ Plus · Verified Certificates'
+                : `NiZ Plus · Unlock Lessons 04–12 in ${course.title}`}
             </p>
             <h2
               id="paywall-modal-title"
-              className="mt-1.5 text-2xl font-extrabold tracking-[-0.02em] text-[#0F172A]"
+              className="mt-1.5 text-2xl font-extrabold tracking-[-0.02em] text-[#0B0F14]"
             >
               {reason === 'certificate'
                 ? `Start your ${APEX_PLUS_TRIAL_DAYS}-day free trial to earn certificates`
                 : `Unlock Lesson ${lockedLessonNumber ?? '04'} & all 14 courses free for ${APEX_PLUS_TRIAL_DAYS} days`}
             </h2>
-            <p className="mt-2 text-sm text-[#475569] leading-relaxed">
+            <p className="mt-2 text-sm text-[#46536A] leading-relaxed">
               Get immediate access to all 14 project-based courses, the portfolio templates and
               checklists, and unlimited verified certificates. The trial needs a free
               account but no card upfront, and simply expires after 7 days with no charge.
@@ -186,7 +186,7 @@ export function PaywallUpgradeModal({
             type="button"
             onClick={onClose}
             aria-label="Close upgrade options"
-            className="tactile-press p-2 rounded-full bg-slate-200/70 hover:bg-slate-200 text-[#0F172A] shrink-0 cursor-pointer"
+            className="tactile-press p-2 rounded-full bg-slate-200/70 hover:bg-slate-200 text-[#0B0F14] shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -194,21 +194,21 @@ export function PaywallUpgradeModal({
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F1F5F9] border border-slate-200">
+            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#EEF2F9] border border-slate-200">
               <button
                 type="button"
                 onClick={() => setInterval('annual')}
                 className={`relative px-3 py-1 rounded-md text-xs font-bold cursor-pointer transition-colors ${
                   interval === 'annual'
                     ? 'text-white'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    : 'text-[#46536A] hover:text-[#0B0F14]'
                 }`}
               >
                 {interval === 'annual' && (
                   <motion.span
                     layoutId="paywall-interval-pill"
                     transition={SPRING_CRITICALLY_DAMPED}
-                    className="absolute inset-0 rounded-md bg-[#0056D2] shadow-xs"
+                    className="absolute inset-0 rounded-md bg-[#2F5BFF] shadow-xs"
                   />
                 )}
                 <span className="relative z-10">Annual · Founding price</span>
@@ -219,21 +219,21 @@ export function PaywallUpgradeModal({
                 className={`relative px-3 py-1 rounded-md text-xs font-bold cursor-pointer transition-colors ${
                   interval === 'monthly'
                     ? 'text-white'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    : 'text-[#46536A] hover:text-[#0B0F14]'
                 }`}
               >
                 {interval === 'monthly' && (
                   <motion.span
                     layoutId="paywall-interval-pill"
                     transition={SPRING_CRITICALLY_DAMPED}
-                    className="absolute inset-0 rounded-md bg-[#0056D2] shadow-xs"
+                    className="absolute inset-0 rounded-md bg-[#2F5BFF] shadow-xs"
                   />
                 )}
                 <span className="relative z-10">Monthly</span>
               </button>
             </div>
 
-            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F1F5F9] border border-slate-200">
+            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#EEF2F9] border border-slate-200">
               {(['USD', 'AED'] as const).map((curr) => (
                 <button
                   key={curr}
@@ -241,8 +241,8 @@ export function PaywallUpgradeModal({
                   onClick={() => setCurrency(curr)}
                   className={`relative px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer transition-colors ${
                     currency === curr
-                      ? 'text-[#0F172A]'
-                      : 'text-[#475569] hover:text-[#0F172A]'
+                      ? 'text-[#0B0F14]'
+                      : 'text-[#46536A] hover:text-[#0B0F14]'
                   }`}
                 >
                   {currency === curr && (
@@ -260,15 +260,15 @@ export function PaywallUpgradeModal({
 
           <span
             data-testid="paywall-calm-assurance"
-            className="inline-flex items-center gap-1.5 text-xs text-[#5B6B82]"
+            className="inline-flex items-center gap-1.5 text-xs text-[#5A6B84]"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#F2A900]" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#2F5BFF]" />
             <span>Self-paced · No card upfront · Trial expires, nothing to cancel</span>
           </span>
         </div>
       </div>
 
-      <div data-sheet-body className="bg-white text-[#0F172A] p-6 sm:p-8 space-y-5 overflow-y-auto">
+      <div data-sheet-body className="bg-white text-[#0B0F14] p-6 sm:p-8 space-y-5 overflow-y-auto">
         {errorMsg && (
           <div
             role="alert"
@@ -281,13 +281,13 @@ export function PaywallUpgradeModal({
         {/* Endowment Effect: Learner Draft Ownership + Live Personalized Certificate Preview */}
         <div
           data-testid="paywall-endowment-preview"
-          className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5 space-y-4"
+          className="rounded-2xl bg-[#FFFFFF] border border-slate-200 p-5 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-bold text-[#0F172A]">
+            <span className="font-bold text-[#0B0F14]">
               Your Owned Draft Progress
             </span>
-            <span className="font-semibold text-[#0056D2] tabular-nums">
+            <span className="font-semibold text-[#2F5BFF] tabular-nums">
               <RollingNumber value={endowment.completedLessons} duration={0.4} />/{endowment.totalLessons} Lessons ·{' '}
               <RollingNumber value={endowment.savedCodeLines} duration={0.45} /> Saved Code Lines ·{' '}
               <RollingNumber value={endowment.progressPct} suffix="%" duration={0.45} /> Complete
@@ -295,46 +295,46 @@ export function PaywallUpgradeModal({
           </div>
 
           {/* Live Personalized Certificate Draft Card */}
-          <div className="rounded-xl bg-white border border-[#F2A900]/75 p-4 flex items-center justify-between gap-4 shadow-2xs">
+          <div className="rounded-xl bg-white border border-[#D4F53C]/75 p-4 flex items-center justify-between gap-4 shadow-2xs">
             <div className="min-w-0 space-y-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#0056D2]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#2F5BFF]">
                 Reserved Credential Draft · {course.track}
               </p>
-              <p className="text-base font-extrabold text-[#0F172A] truncate">
+              <p className="text-base font-extrabold text-[#0B0F14] truncate">
                 {endowment.recipientName}
               </p>
-              <p className="text-xs text-[#475569] truncate">
-                {course.title} — <span className="font-semibold text-[#0F172A]">{course.capstoneTitle}</span>
+              <p className="text-xs text-[#46536A] truncate">
+                {course.title} — <span className="font-semibold text-[#0B0F14]">{course.capstoneTitle}</span>
               </p>
-              <p className="text-[11px] font-mono text-[#5B6B82] truncate">
+              <p className="text-[11px] font-mono text-[#5A6B84] truncate">
                 Draft ID: {endowment.draftVerificationId} · 100-Pt Scoring checklist (&ge;80/100)
               </p>
             </div>
-            <div className="w-12 h-12 rounded-full bg-[#00205B] border-2 border-[#F2A900] text-[#F2A900] flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-full bg-[#0B1A5C] border-2 border-[#D4F53C] text-[#2F5BFF] flex items-center justify-center shrink-0">
               <Award className="w-5 h-5" />
             </div>
           </div>
         </div>
 
-        {/* Unified Apex Plus Single-Offer Card */}
+        {/* Unified NiZ Plus Single-Offer Card */}
         <div
           data-testid="paywall-apex-plus"
-          className="rounded-2xl bg-[#EFF6FF] border-2 border-[#0056D2] text-[#0F172A] p-6 space-y-5 shadow-sm"
+          className="rounded-2xl bg-[#EEF2FF] border-2 border-[#2F5BFF] text-[#0B0F14] p-6 space-y-5 shadow-sm"
         >
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.05em] text-[#0056D2]">
-                <Sparkles className="w-3.5 h-3.5 text-[#F2A900]" />
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.05em] text-[#2F5BFF]">
+                <Sparkles className="w-3.5 h-3.5 text-[#2F5BFF]" />
                 <span>{selectedPlan.highlightLabel}</span>
               </p>
-              <h3 className="mt-1 text-2xl font-extrabold text-[#0F172A]">
+              <h3 className="mt-1 text-2xl font-extrabold text-[#0B0F14]">
                 {selectedPlan.name}
               </h3>
             </div>
 
             <div className="text-left sm:text-right">
               <div className="flex items-baseline sm:justify-end gap-2">
-                <p className="text-3xl font-extrabold text-[#0F172A] tabular-nums">
+                <p className="text-3xl font-extrabold text-[#0B0F14] tabular-nums">
                   <AttentionPulse changeKey={`${interval}-${currency}`}>
                     <RollingNumber
                       value={currency === 'AED' ? selectedPlan.priceAed : selectedPlan.priceUsd}
@@ -343,21 +343,21 @@ export function PaywallUpgradeModal({
                       duration={0.38}
                     />
                   </AttentionPulse>
-                  <span className="text-xs font-medium text-[#5B6B82] ml-1.5">
+                  <span className="text-xs font-medium text-[#5A6B84] ml-1.5">
                     {interval === 'annual' ? 'one payment · 366 days' : 'one payment · 31 days'}
                   </span>
                 </p>
               </div>
-              <p className="text-[11px] font-semibold text-[#0056D2] tabular-nums">
+              <p className="text-[11px] font-semibold text-[#2F5BFF] tabular-nums">
                 No card upfront · {APEX_PLUS_TRIAL_DAYS} days free, then it expires — pay only if you choose to
               </p>
             </div>
           </div>
 
-          <ul className="space-y-2 text-xs sm:text-sm text-[#334155]">
+          <ul className="space-y-2 text-xs sm:text-sm text-[#2A3444]">
             {selectedPlan.features.map((feat) => (
               <li key={feat} className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#0056D2] mt-0.5 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#2F5BFF] mt-0.5 shrink-0" />
                 <span>{feat}</span>
               </li>
             ))}
@@ -370,7 +370,7 @@ export function PaywallUpgradeModal({
                 disabled={startingTrial || loadingSku !== null}
                 onClick={() => void handleStartTrial()}
                 data-testid="paywall-start-trial"
-                className="squash-cta w-full min-h-[48px] py-3 px-5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-sm font-bold cursor-pointer disabled:opacity-60 shadow-[0_8px_22px_rgba(0,86,210,0.22)]"
+                className="squash-cta w-full min-h-[48px] py-3 px-5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-sm font-bold cursor-pointer disabled:opacity-60 shadow-[0_8px_22px_rgba(47,91,255,0.22)]"
               >
                 {startingTrial
                   ? 'Activating 7-Day Free Trial...'
@@ -395,8 +395,8 @@ export function PaywallUpgradeModal({
               data-testid="paywall-checkout-pro-annual"
               className={`tactile-press w-full min-h-[44px] py-2.5 px-5 rounded-full text-xs font-bold cursor-pointer disabled:opacity-60 transition-colors ${
                 alreadyClaimedTrial
-                  ? 'bg-[#0056D2] hover:bg-[#0041A3] text-white shadow-sm'
-                  : 'border border-[#0056D2]/35 bg-white hover:bg-slate-50 text-[#0056D2]'
+                  ? 'bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white shadow-sm'
+                  : 'border border-[#2F5BFF]/35 bg-white hover:bg-slate-50 text-[#2F5BFF]'
               }`}
             >
               {loadingSku === selectedPlan.id
@@ -406,12 +406,12 @@ export function PaywallUpgradeModal({
                   } (no auto-renewal)`}
             </button>
 
-            <p className="text-[11px] text-[#334155] text-center font-medium">
+            <p className="text-[11px] text-[#2A3444] text-center font-medium">
               {reason === 'certificate'
                 ? BECAUSE_RATIONALES.paywallCertificateGate
                 : BECAUSE_RATIONALES.paywallLessonsGate}
             </p>
-            <p className="text-[11px] text-[#475569] text-center">
+            <p className="text-[11px] text-[#46536A] text-center">
               {BECAUSE_RATIONALES.freeTrialCta}
             </p>
           </div>
@@ -420,24 +420,24 @@ export function PaywallUpgradeModal({
         {/* JOLT Compact Hesitation Resolver for FOMU */}
         <JoltHesitationCheckIn variant="compact" coursePreviewHref="/courses" />
 
-        <div className="rounded-xl bg-[#F8FAFC] border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#334155]">
-          <span className="inline-flex items-center gap-1.5 font-semibold text-[#0F172A]">
-            <ShieldCheck className="w-4 h-4 text-[#F2A900]" />
+        <div className="rounded-xl bg-[#FFFFFF] border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#2A3444]">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-[#0B0F14]">
+            <ShieldCheck className="w-4 h-4 text-[#2F5BFF]" />
             <span>{CAPSTONE_SHIP_GUARANTEE.headline}</span>
           </span>
           <Link
             href={`/pricing?course=${encodeURIComponent(course.id)}&plan=single_course#single-course-plan`}
-            className="font-bold text-[#0056D2] hover:underline"
+            className="font-bold text-[#2F5BFF] hover:underline"
           >
             View all plans and team options →
           </Link>
         </div>
 
-        <div className="pt-1 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B6B82]">
+        <div className="pt-1 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A6B84]">
           <span className="inline-flex items-center gap-1.5">
-            <CreditCard className="w-3.5 h-3.5 text-[#0056D2]" />
+            <CreditCard className="w-3.5 h-3.5 text-[#2F5BFF]" />
             <span>
-              Paid access is a single payment on Ziina&rsquo;s hosted checkout and does not auto-renew — Apex Academy never sees or stores your card details. No tax or fee is added in checkout; VAT treatment is not stated. No refund policy is published. 30-day final-project coaching promise (conditions apply); questions: hello.apexacademyofficial@gmail.com.
+              Paid access is a single payment on Ziina&rsquo;s hosted checkout and does not auto-renew — NiZ Academy never sees or stores your card details. No tax or fee is added in checkout; VAT treatment is not stated. No refund policy is published. 30-day final-project coaching promise (conditions apply); questions: hello@nizacademy.com.
             </span>
           </span>
         </div>

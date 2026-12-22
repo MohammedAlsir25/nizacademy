@@ -106,13 +106,13 @@ export function ScaffoldingSection() {
         <ScrollReveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-[0.06em] uppercase text-[#0056D2]">
-                How Apex Academy Works
+              <p className="text-xs font-semibold tracking-[0.06em] uppercase text-[#2F5BFF]">
+                How NiZ Academy Works
               </p>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-[#0F172A] text-balance">
+              <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-[#0B0F14] text-balance">
                 One piece at a time, lesson by lesson
               </h2>
-              <p className="mt-3 text-base text-[#475569] leading-relaxed">
+              <p className="mt-3 text-base text-[#46536A] leading-relaxed">
                 Every course starts with the basics in Lesson 1 — with diagrams, plain-English guides,
                 and runnable examples—until all 12 lessons click together into a full project.
               </p>
@@ -120,7 +120,7 @@ export function ScaffoldingSection() {
 
             {/* Segmented Mode Switcher with Gliding Spring Pill */}
             <div
-              className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-xl bg-[#F1F5F9] border border-slate-200 shrink-0"
+              className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-xl bg-[#EEF2F9] border border-slate-200 shrink-0"
               role="group"
               aria-label="How lessons work"
             >
@@ -133,14 +133,14 @@ export function ScaffoldingSection() {
                     aria-pressed={isSelected}
                     onClick={() => setSelectedMode(mode.id)}
                     className={`tactile-press relative px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
-                      isSelected ? 'text-white' : 'text-[#475569] hover:text-[#0F172A]'
+                      isSelected ? 'text-white' : 'text-[#46536A] hover:text-[#0B0F14]'
                     }`}
                   >
                     {isSelected && (
                       <motion.span
                         layoutId="scaffolding-mode-pill"
                         transition={SPRING_CRITICALLY_DAMPED}
-                        className="absolute inset-0 rounded-lg bg-[#0056D2] shadow-[0_6px_16px_rgba(0,86,210,0.2)]"
+                        className="absolute inset-0 rounded-lg bg-[#2F5BFF] shadow-[0_6px_16px_rgba(47,91,255,0.2)]"
                       />
                     )}
                     <span className="relative z-10">{mode.label}</span>
@@ -161,35 +161,35 @@ export function ScaffoldingSection() {
             transition={SPRING_SNAPPY}
             className="grid lg:grid-cols-12 gap-8 items-stretch"
           >
-            <div className="lg:col-span-5 bg-[#F8FAFC] border border-slate-200 rounded-2xl p-7 flex flex-col justify-between shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+            <div className="lg:col-span-5 bg-[#FFFFFF] border border-slate-200 rounded-2xl p-7 flex flex-col justify-between shadow-[0_8px_24px_rgba(11,15,20,0.04)]">
               <div>
-                <div className="flex items-center gap-2.5 text-xs font-bold text-[#0056D2]">
+                <div className="flex items-center gap-2.5 text-xs font-bold text-[#2F5BFF]">
                   {active.id === 'sandbox' && <Code2 className="w-4 h-4 shrink-0" />}
                   {active.id === 'deliverable' && <ShieldAlert className="w-4 h-4 shrink-0" />}
                   {active.id === 'rubric' && <ClipboardCheck className="w-4 h-4 shrink-0" />}
                   <span>{active.discipline}</span>
                 </div>
-                <h3 className="mt-3 text-2xl font-bold tracking-[-0.015em] leading-snug text-[#0F172A]">
+                <h3 className="mt-3 text-2xl font-bold tracking-[-0.015em] leading-snug text-[#0B0F14]">
                   {active.headline}
                 </h3>
-                <p className="mt-3 text-sm text-[#475569] leading-relaxed">
+                <p className="mt-3 text-sm text-[#46536A] leading-relaxed">
                   {active.description}
                 </p>
               </div>
 
-              <div className="mt-8 pt-5 border-t border-slate-200 flex items-center gap-2.5 text-xs font-semibold text-[#0F172A]">
-                <CheckCircle2 className="w-4 h-4 text-[#0056D2] shrink-0" />
+              <div className="mt-8 pt-5 border-t border-slate-200 flex items-center gap-2.5 text-xs font-semibold text-[#0B0F14]">
+                <CheckCircle2 className="w-4 h-4 text-[#2F5BFF] shrink-0" />
                 <span>{active.sampleCheck}</span>
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-white text-[#0F172A] border border-slate-200 rounded-2xl p-7 flex flex-col justify-between shadow-[0_14px_34px_rgba(15,23,42,0.06)]">
+            <div className="lg:col-span-7 bg-white text-[#0B0F14] border border-slate-200 rounded-2xl p-7 flex flex-col justify-between shadow-[0_14px_34px_rgba(11,15,20,0.06)]">
               <div className="flex items-center justify-between pb-4 border-b border-slate-200">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
-                  <Layers className="w-4 h-4 text-[#0056D2]" />
+                <div className="flex items-center gap-2 text-sm font-bold text-[#0B0F14]">
+                  <Layers className="w-4 h-4 text-[#2F5BFF]" />
                   <span>12-Lesson Progression Chain</span>
                 </div>
-                <span className="text-xs font-medium text-[#5B6B82]">
+                <span className="text-xs font-medium text-[#5A6B84]">
                   Sequential unlock · Zero passive skips
                 </span>
               </div>
@@ -200,20 +200,20 @@ export function ScaffoldingSection() {
                     key={stage.step}
                     className="flex items-start gap-4 pb-5 border-b border-slate-100 last:border-b-0 last:pb-0"
                   >
-                    <span className="w-9 h-9 rounded-lg bg-[#EFF6FF] border border-[#0056D2]/20 text-[#0056D2] font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+                    <span className="w-9 h-9 rounded-lg bg-[#EEF2FF] border border-[#2F5BFF]/20 text-[#2F5BFF] font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
                       {stage.step}
                     </span>
                     <div>
-                      <h4 className="text-sm font-bold text-[#0F172A]">{stage.title}</h4>
-                      <p className="mt-1 text-sm text-[#475569]">{stage.output}</p>
+                      <h4 className="text-sm font-bold text-[#0B0F14]">{stage.title}</h4>
+                      <p className="mt-1 text-sm text-[#46536A]">{stage.output}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-xl bg-[#FEF3C7]/60 border border-[#F2A900]/30 px-4 py-3 text-xs text-[#0F172A] flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-xl bg-[#F2FBD2]/60 border border-[#D4F53C]/30 px-4 py-3 text-xs text-[#0B0F14] flex flex-wrap items-center justify-between gap-2">
                 <span className="font-bold">Lesson 12 · Final project</span>
-                <span className="font-semibold text-[#0056D2]">
+                <span className="font-semibold text-[#2F5BFF]">
                   Unlocks Verified Certificate &amp; Counts Toward a Pathway Diploma
                 </span>
               </div>

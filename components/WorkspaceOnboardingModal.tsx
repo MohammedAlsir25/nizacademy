@@ -161,19 +161,19 @@ export function WorkspaceOnboardingModal({
             : SPRING_CRITICALLY_DAMPED
         }
         style={{ transformOrigin: 'top right' }}
-        className="relative z-10 w-full max-w-[660px] max-h-[92dvh] flex flex-col rounded-2xl bg-white border border-slate-200 shadow-[0_28px_72px_rgba(15,23,42,0.22)] overflow-hidden"
+        className="relative z-10 w-full max-w-[660px] max-h-[92dvh] flex flex-col rounded-2xl bg-white border border-slate-200 shadow-[0_28px_72px_rgba(11,15,20,0.22)] overflow-hidden"
       >
         {/* Top Modal Utility Header */}
-        <div className="px-5 sm:px-6 py-4 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between gap-3 shrink-0">
+        <div className="px-5 sm:px-6 py-4 bg-[#FFFFFF] border-b border-slate-200 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-8 h-8 rounded-lg bg-[#0056D2] text-white flex items-center justify-center shrink-0 shadow-xs">
+            <span className="w-8 h-8 rounded-lg bg-[#2F5BFF] text-white flex items-center justify-center shrink-0 shadow-xs">
               <HelpCircle className="w-4 h-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-extrabold text-[#0F172A]">
-                Apex Classroom Guide
+              <p className="text-xs font-extrabold text-[#0B0F14]">
+                NiZ Classroom Guide
               </p>
-              <p className="text-[11px] font-semibold text-[#5B6B82] font-mono tabular-nums">
+              <p className="text-[11px] font-semibold text-[#5A6B84] font-mono tabular-nums">
                 Step {stepIndex + 1} of {TOTAL_SLIDES}
               </p>
             </div>
@@ -184,7 +184,7 @@ export function WorkspaceOnboardingModal({
               type="button"
               onClick={onClose}
               data-testid="onboarding-skip-btn"
-              className="tactile-press min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold text-[#475569] hover:text-[#0F172A] hover:bg-slate-200/70 whitespace-nowrap cursor-pointer"
+              className="tactile-press min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold text-[#46536A] hover:text-[#0B0F14] hover:bg-slate-200/70 whitespace-nowrap cursor-pointer"
             >
               Skip Tour
             </button>
@@ -193,7 +193,7 @@ export function WorkspaceOnboardingModal({
               onClick={onClose}
               aria-label="Close classroom guide"
               data-testid="onboarding-close-btn"
-              className="tactile-press min-w-[44px] min-h-[44px] p-2 rounded-xl bg-white border border-slate-200 text-[#475569] hover:text-[#0F172A] hover:border-[#0056D2] flex items-center justify-center cursor-pointer"
+              className="tactile-press min-w-[44px] min-h-[44px] p-2 rounded-xl bg-white border border-slate-200 text-[#46536A] hover:text-[#0B0F14] hover:border-[#2F5BFF] flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -234,35 +234,35 @@ export function WorkspaceOnboardingModal({
               className="space-y-5 cursor-grab active:cursor-grabbing"
             >
               {/* Slide Schematic Card */}
-              <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 sm:p-5">
+              <div className="rounded-2xl border border-slate-200 bg-[#FFFFFF] p-4 sm:p-5">
                 {stepIndex === 0 && (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="rounded-xl bg-white border border-[#0056D2]/30 p-3.5 shadow-2xs">
+                    <div className="rounded-xl bg-white border border-[#2F5BFF]/30 p-3.5 shadow-2xs">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-bold text-[#0056D2] tabular-nums">
+                        <span className="font-mono text-[11px] font-bold text-[#2F5BFF] tabular-nums">
                           01
                         </span>
-                        <BookOpen className="w-4 h-4 text-[#0056D2]" />
+                        <BookOpen className="w-4 h-4 text-[#2F5BFF]" />
                       </div>
-                      <p className="mt-2.5 text-xs font-extrabold text-[#0F172A]">
+                      <p className="mt-2.5 text-xs font-extrabold text-[#0B0F14]">
                         Handbook
                       </p>
-                      <p className="mt-1 text-[11px] text-[#475569] leading-relaxed">
+                      <p className="mt-1 text-[11px] text-[#46536A] leading-relaxed">
                         Clear visual diagrams &amp; real-world pitfalls.
                       </p>
                     </div>
 
-                    <div className="rounded-xl bg-white border border-[#F2A900]/60 p-3.5 shadow-2xs">
+                    <div className="rounded-xl bg-white border border-[#D4F53C]/60 p-3.5 shadow-2xs">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-[11px] font-bold text-[#9A6700] tabular-nums">
                           02
                         </span>
-                        <Terminal className="w-4 h-4 text-[#F2A900]" />
+                        <Terminal className="w-4 h-4 text-[#2F5BFF]" />
                       </div>
-                      <p className="mt-2.5 text-xs font-extrabold text-[#0F172A]">
+                      <p className="mt-2.5 text-xs font-extrabold text-[#0B0F14]">
                         Practice
                       </p>
-                      <p className="mt-1 text-[11px] text-[#475569] leading-relaxed">
+                      <p className="mt-1 text-[11px] text-[#46536A] leading-relaxed">
                         Run live workspace tests with instant feedback.
                       </p>
                     </div>
@@ -274,10 +274,10 @@ export function WorkspaceOnboardingModal({
                         </span>
                         <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                       </div>
-                      <p className="mt-2.5 text-xs font-extrabold text-[#0F172A]">
+                      <p className="mt-2.5 text-xs font-extrabold text-[#0B0F14]">
                         Pass Quiz
                       </p>
-                      <p className="mt-1 text-[11px] text-[#475569] leading-relaxed">
+                      <p className="mt-1 text-[11px] text-[#46536A] leading-relaxed">
                         Confirm mastery and unlock the next lesson.
                       </p>
                     </div>
@@ -288,41 +288,41 @@ export function WorkspaceOnboardingModal({
                   <div className="space-y-3">
                     {/* Mock Study Tabs Bar */}
                     <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-white border border-slate-200 p-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0056D2] text-white text-[11px] font-bold">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2F5BFF] text-white text-[11px] font-bold">
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>Handbook</span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-[#334155] text-[11px] font-semibold">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0056D2]" />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-[#2A3444] text-[11px] font-semibold">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5BFF]" />
                         <span>Quiz</span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-[#334155] text-[11px] font-semibold">
-                        <StickyNote className="w-3.5 h-3.5 text-[#F2A900]" />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-[#2A3444] text-[11px] font-semibold">
+                        <StickyNote className="w-3.5 h-3.5 text-[#2F5BFF]" />
                         <span>Notes</span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-[#334155] text-[11px] font-semibold">
-                        <MessageSquare className="w-3.5 h-3.5 text-[#307FE2]" />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-[#2A3444] text-[11px] font-semibold">
+                        <MessageSquare className="w-3.5 h-3.5 text-[#2F5BFF]" />
                         <span>Q&amp;A</span>
                       </span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div className="rounded-xl bg-[#FFFBEB] border border-[#F2A900]/50 p-3.5">
-                        <div className="flex items-center gap-2 text-xs font-extrabold text-[#0F172A]">
-                          <Lightbulb className="w-4 h-4 text-[#F2A900]" />
+                      <div className="rounded-xl bg-[#FBFEEF] border border-[#D4F53C]/50 p-3.5">
+                        <div className="flex items-center gap-2 text-xs font-extrabold text-[#0B0F14]">
+                          <Lightbulb className="w-4 h-4 text-[#2F5BFF]" />
                           <span>Progressive Hints</span>
                         </div>
-                        <p className="mt-1.5 text-[11px] text-[#475569] leading-relaxed">
+                        <p className="mt-1.5 text-[11px] text-[#46536A] leading-relaxed">
                           Reveal one clue at a time—or load the lesson&apos;s interactive Walkthrough directly into the practice workspace.
                         </p>
                       </div>
 
                       <div className="rounded-xl bg-white border border-slate-200 p-3.5">
-                        <div className="flex items-center gap-2 text-xs font-extrabold text-[#0F172A]">
-                          <Sparkles className="w-4 h-4 text-[#0056D2]" />
+                        <div className="flex items-center gap-2 text-xs font-extrabold text-[#0B0F14]">
+                          <Sparkles className="w-4 h-4 text-[#2F5BFF]" />
                           <span>Isolated Scratchpad</span>
                         </div>
-                        <p className="mt-1.5 text-[11px] text-[#475569] leading-relaxed">
+                        <p className="mt-1.5 text-[11px] text-[#46536A] leading-relaxed">
                           Prototype snippets safely without touching your exercise starter code.
                         </p>
                       </div>
@@ -334,44 +334,44 @@ export function WorkspaceOnboardingModal({
                   <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 items-stretch">
                     <div className="sm:col-span-2 rounded-xl bg-white border border-slate-200 p-3.5 flex flex-col justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="w-8 h-8 rounded-lg bg-[#EFF6FF] border border-[#0056D2]/25 text-[#0056D2] flex items-center justify-center shrink-0">
+                        <span className="w-8 h-8 rounded-lg bg-[#EEF2FF] border border-[#2F5BFF]/25 text-[#2F5BFF] flex items-center justify-center shrink-0">
                           <PanelLeftOpen className="w-4 h-4" />
                         </span>
                         <div>
-                          <p className="text-xs font-extrabold text-[#0F172A]">
+                          <p className="text-xs font-extrabold text-[#0B0F14]">
                             Modules Button
                           </p>
-                          <p className="font-mono text-[10px] font-bold text-[#0056D2] tabular-nums">
+                          <p className="font-mono text-[10px] font-bold text-[#2F5BFF] tabular-nums">
                             0/{totalModules} Unlocked
                           </p>
                         </div>
                       </div>
-                      <p className="mt-2.5 text-[11px] text-[#475569] leading-relaxed">
+                      <p className="mt-2.5 text-[11px] text-[#46536A] leading-relaxed">
                         Pinned to the left edge so your roadmap stays one tap away without shrinking the editor.
                       </p>
                     </div>
 
                     <div className="sm:col-span-3 rounded-xl bg-white border border-slate-200 p-3.5 space-y-2">
-                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0F172A]">
-                        <Keyboard className="w-4 h-4 text-[#0056D2]" />
+                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0B0F14]">
+                        <Keyboard className="w-4 h-4 text-[#2F5BFF]" />
                         <span>Handy Workspace Shortcuts</span>
                       </div>
                       <div className="space-y-1.5 text-[11px]">
                         <div className="flex items-center justify-between gap-3 py-1 border-b border-slate-100">
-                          <span className="text-[#475569] font-medium">Run &amp; verify code</span>
-                          <kbd className="rounded-md bg-[#F8FAFC] border border-slate-300 px-2 py-0.5 font-mono text-[10px] font-bold text-[#0F172A] whitespace-nowrap">
+                          <span className="text-[#46536A] font-medium">Run &amp; verify code</span>
+                          <kbd className="rounded-md bg-[#FFFFFF] border border-slate-300 px-2 py-0.5 font-mono text-[10px] font-bold text-[#0B0F14] whitespace-nowrap">
                             Ctrl / ⌘ + Enter
                           </kbd>
                         </div>
                         <div className="flex items-center justify-between gap-3 py-1 border-b border-slate-100">
-                          <span className="text-[#475569] font-medium">Toggle hint / scratchpad</span>
-                          <kbd className="rounded-md bg-[#F8FAFC] border border-slate-300 px-2 py-0.5 font-mono text-[10px] font-bold text-[#0F172A] whitespace-nowrap">
+                          <span className="text-[#46536A] font-medium">Toggle hint / scratchpad</span>
+                          <kbd className="rounded-md bg-[#FFFFFF] border border-slate-300 px-2 py-0.5 font-mono text-[10px] font-bold text-[#0B0F14] whitespace-nowrap">
                             Alt + H / Alt + S
                           </kbd>
                         </div>
                         <div className="flex items-center justify-between gap-3 pt-1">
-                          <span className="text-[#475569] font-medium">Open shortcut cheat sheet</span>
-                          <kbd className="rounded-md bg-[#F8FAFC] border border-slate-300 px-2 py-0.5 font-mono text-[10px] font-bold text-[#0F172A] whitespace-nowrap">
+                          <span className="text-[#46536A] font-medium">Open shortcut cheat sheet</span>
+                          <kbd className="rounded-md bg-[#FFFFFF] border border-slate-300 px-2 py-0.5 font-mono text-[10px] font-bold text-[#0B0F14] whitespace-nowrap">
                             ?
                           </kbd>
                         </div>
@@ -383,16 +383,16 @@ export function WorkspaceOnboardingModal({
 
               {/* Copy Section */}
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#0056D2]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#2F5BFF]">
                   {currentSlide.eyebrow}
                 </p>
                 <h2
                   id="workspace-onboarding-title"
-                  className="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] leading-snug"
+                  className="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B0F14] leading-snug"
                 >
                   {currentSlide.title}
                 </h2>
-                <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">
+                <p className="mt-2.5 text-sm text-[#46536A] leading-relaxed">
                   {currentSlide.description}
                 </p>
               </div>
@@ -401,7 +401,7 @@ export function WorkspaceOnboardingModal({
         </div>
 
         {/* Modal Footer Carousel Controls */}
-        <div className="px-5 sm:px-6 py-4 bg-[#F8FAFC] border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="px-5 sm:px-6 py-4 bg-[#FFFFFF] border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
           {/* Interactive Step Indicators */}
           <div className="flex items-center" role="group" aria-label="Onboarding steps">
             {slides.map((slide, idx) => {
@@ -424,7 +424,7 @@ export function WorkspaceOnboardingModal({
                       <motion.span
                         layoutId="onboarding-active-pill"
                         transition={SPRING_CRITICALLY_DAMPED}
-                        className="absolute inset-0 rounded-full bg-[#0056D2]"
+                        className="absolute inset-0 rounded-full bg-[#2F5BFF]"
                       />
                     )}
                   </span>
@@ -440,7 +440,7 @@ export function WorkspaceOnboardingModal({
                 type="button"
                 onClick={handlePrev}
                 data-testid="onboarding-prev-btn"
-                className="tactile-press inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-[#334155] whitespace-nowrap cursor-pointer"
+                className="tactile-press inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-[#2A3444] whitespace-nowrap cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back</span>
@@ -452,9 +452,9 @@ export function WorkspaceOnboardingModal({
                 type="button"
                 onClick={handleNext}
                 data-testid="onboarding-finish-btn"
-                className="tactile-press squash-cta inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold whitespace-nowrap cursor-pointer shadow-sm"
+                className="tactile-press squash-cta inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold whitespace-nowrap cursor-pointer shadow-sm"
               >
-                <Play className="w-3.5 h-3.5 fill-[#F2A900] text-[#F2A900]" />
+                <Play className="w-3.5 h-3.5 fill-[#D4F53C] text-[#2F5BFF]" />
                 <span>Start Building</span>
               </button>
             ) : (
@@ -462,7 +462,7 @@ export function WorkspaceOnboardingModal({
                 type="button"
                 onClick={handleNext}
                 data-testid="onboarding-next-btn"
-                className="tactile-press squash-cta inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold whitespace-nowrap cursor-pointer shadow-sm"
+                className="tactile-press squash-cta inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold whitespace-nowrap cursor-pointer shadow-sm"
               >
                 <span>Next Step</span>
                 <ArrowRight className="w-3.5 h-3.5" />

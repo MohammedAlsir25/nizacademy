@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     canonical: '/courses',
   },
   openGraph: {
-    title: 'Project-Based Courses for Beginners | Apex Academy',
+    title: 'Project-Based Courses for Beginners | NiZ Academy',
     description: COURSES_DESCRIPTION,
     url: '/courses',
     type: 'website',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'All Courses | Apex Academy',
+    title: 'All Courses | NiZ Academy',
     description: COURSES_DESCRIPTION,
     images: [SITE_OG_IMAGE.url],
   },
@@ -44,7 +44,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Apex Academy project-based courses',
+    name: 'NiZ Academy project-based courses',
     numberOfItems: COURSE_CATALOG.length,
     itemListElement: COURSE_CATALOG.map((course, index) => ({
       '@type': 'ListItem',

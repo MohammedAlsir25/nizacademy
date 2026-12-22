@@ -9,9 +9,9 @@ export const COMPUTER_SUPPORT_COURSE: Course = {
   subtitle:
     'Start from how CPU, RAM, storage, and POST boot a computer—then build step-by-step through binary/IPv4, CIDR subnet math, OSI layers, DNS/DHCP outages, ticket triage, SLA routing, and Zero-Trust MFA recovery.',
   instructor: {
-    name: 'Apex Academic Board',
+    name: 'NiZ Academy',
     role: 'Curriculum Review Council',
-    organization: 'Apex Academy',
+    organization: 'NiZ Academy',
   },
   thumbnailKey: 'data-cloud',
   primaryMode: 'sandbox',

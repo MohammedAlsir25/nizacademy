@@ -24,7 +24,7 @@ export function getEmailProviderConfigStatus() {
     | 'postmark'
     | '';
   const fromAddress =
-    process.env.EMAIL_FROM_ADDRESS?.trim() || 'Apex Academy <onboarding@resend.dev>';
+    process.env.EMAIL_FROM_ADDRESS?.trim() || 'NiZ Academy <onboarding@resend.dev>';
 
   const resendConfigured = resendKey.length > 5;
   const postmarkConfigured = postmarkToken.length > 5;

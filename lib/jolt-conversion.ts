@@ -151,7 +151,7 @@ export function computeJoltRecommendation(
       alternativeSku,
       recommendedCourse,
       estimatedWeeks,
-      headline: `Recommended: Apex Plus Monthly + ${recommendedCourse.title}`,
+      headline: `Recommended: NiZ Plus Monthly + ${recommendedCourse.title}`,
       honestRationale:
         'At 5+ hours per week focused on one skill, Monthly saves you money over Annual—you can finish all 12 lessons inside one or two 31-day payments without paying for a full 366 days.',
       scopeSummary: `12 interactive browser lessons · ~${estimatedWeeks} weeks at your pace · Switch courses anytime; the trial needs no card and simply expires.`,
@@ -163,7 +163,7 @@ export function computeJoltRecommendation(
     alternativeSku,
     recommendedCourse,
     estimatedWeeks,
-    headline: `Recommended: Apex Plus Annual + ${recommendedCourse.title}`,
+    headline: `Recommended: NiZ Plus Annual + ${recommendedCourse.title}`,
     honestRationale:
       profile.weeklyHours === 'steady_2_4'
         ? 'At a steady 2–4 hrs/week alongside work, completing multiple final projects takes 4+ months—Annual costs about 57% less than 12 Monthly payments, with no rush. Neither auto-renews.'
@@ -181,7 +181,7 @@ export const JOLT_HESITATIONS: JoltHesitationSpec[] = [
     safetyHeadline: 'Switch courses anytime + try the free lessons first',
     protections: [
       'Try Lesson 1 in any course right now with no sign-up; Lessons 2–3 are free with a free account, and Lessons 4–12 are paid.',
-      'Apex Plus unlocks all 14 courses—switch courses in one click without extra fees. Paid access does not auto-renew.',
+      'NiZ Plus unlocks all 14 courses—switch courses in one click without extra fees. Paid access does not auto-renew.',
       'Your code checkpoints and notes remain saved if you ever return to an earlier course.',
     ],
     recommendedActionLabel: 'Test Lesson 01 Free First',
@@ -209,7 +209,7 @@ export const JOLT_HESITATIONS: JoltHesitationSpec[] = [
     safetyHeadline: 'Nothing due today · Free lessons first · Coaching promise',
     protections: [
       'Check the lesson quality in the free lessons first — Lesson 1 with no sign-up, Lessons 2–3 with a free account — before entering any payment method.',
-      'Start a 7-day Apex Plus trial with nothing due today and one-click cancellation before day 7.',
+      'Start a 7-day NiZ Plus trial with nothing due today and one-click cancellation before day 7.',
       'If you complete all 12 lessons and submit your final project within 30 days of paying but your structured self-check scores below 80/100, email us for feedback on what to fix before resubmitting. This coaching promise does not include a refund.',
     ],
     recommendedActionLabel: 'Start 7-Day Free Trial',

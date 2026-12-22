@@ -32,7 +32,7 @@ function getSigningSecret(): string {
 
 function getEnvAdminConfig(): { configured: boolean; email: string; password: string } {
   const rawPassword = process.env.ADMIN_PASSWORD?.trim() ?? '';
-  const rawEmail = (process.env.ADMIN_EMAIL?.trim() || 'admin@apex.com').toLowerCase();
+  const rawEmail = (process.env.ADMIN_EMAIL?.trim() || 'admin@nizacademy.com').toLowerCase();
   return {
     configured: rawPassword.length >= 8,
     email: rawEmail,
@@ -299,7 +299,7 @@ export async function verifyAdminRequest(
         if (profileRow?.role === 'admin') {
           return {
             authorized: true,
-            email: user.email || 'admin@apex.com',
+            email: user.email || 'admin@nizacademy.com',
             method: 'supabase',
           };
         }

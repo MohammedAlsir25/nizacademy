@@ -24,8 +24,8 @@ function renderTokens(
             key={key}
             className={
               variant === 'dark'
-                ? 'mx-0.5 inline-block max-w-full break-words rounded-md bg-white border border-[#0056D2]/30 px-1.5 py-0.5 font-mono text-[0.92em] font-semibold text-[#0F172A]'
-                : 'mx-0.5 inline-block max-w-full break-words rounded-md bg-[#FEF3C7] border border-[#F2A900]/55 px-1.5 py-0.5 font-mono text-[0.92em] font-semibold text-[#0F172A]'
+                ? 'mx-0.5 inline-block max-w-full break-words rounded-md bg-white border border-[#2F5BFF]/30 px-1.5 py-0.5 font-mono text-[0.92em] font-semibold text-[#0B0F14]'
+                : 'mx-0.5 inline-block max-w-full break-words rounded-md bg-[#F2FBD2] border border-[#D4F53C]/55 px-1.5 py-0.5 font-mono text-[0.92em] font-semibold text-[#0B0F14]'
             }
           >
             {token.text}
@@ -33,7 +33,7 @@ function renderTokens(
         );
       case 'bold':
         return (
-          <strong key={key} className="font-bold text-[#0F172A]">
+          <strong key={key} className="font-bold text-[#0B0F14]">
             {renderTokens(token.children, variant, key)}
           </strong>
         );

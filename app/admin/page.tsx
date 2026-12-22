@@ -9,8 +9,8 @@ import { AdminDashboard } from '@/components/AdminDashboard';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Admin Console — Apex Academy',
-  description: 'Protected curriculum management and credential verification console for Apex Academy.',
+  title: 'Admin Console — NiZ Academy',
+  description: 'Protected curriculum management and credential verification console for NiZ Academy.',
   robots: {
     index: false,
     follow: false,

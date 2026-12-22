@@ -9,9 +9,9 @@ export const DATA_ANALYST_COURSE: Course = {
   subtitle:
     'Learn how analysts turn raw events into executive decisions—starting from table grain and clear metric definitions, through SQL funnel math, CASE tiers, Python null/outlier cleaning, and A/B lift validation.',
   instructor: {
-    name: 'Apex Academic Board',
+    name: 'NiZ Academy',
     role: 'Curriculum Review Council',
-    organization: 'Apex Academy',
+    organization: 'NiZ Academy',
   },
   thumbnailKey: 'data-cloud',
   primaryMode: 'sandbox',

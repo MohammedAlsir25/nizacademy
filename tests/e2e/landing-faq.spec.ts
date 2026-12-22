@@ -32,7 +32,7 @@ test.describe('Course Landing Page FAQ Accordion', () => {
     await homeFaq.getByRole('tab', { name: 'Certification' }).click();
     await expect(
       homeFaq.getByRole('button', {
-        name: /What is included on an Apex Academy verified certificate/i,
+        name: /What is included on an NiZ Academy verified certificate/i,
       })
     ).toBeVisible();
     await expect(q1Button).toHaveCount(0);

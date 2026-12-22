@@ -15,32 +15,32 @@ export function CheckoutCancelView() {
     : '/pricing';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] bg-architectural-grid text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] bg-architectural-grid text-[#0B0F14]">
       <Header />
 
       <main id="main-content" tabIndex={-1} className="flex-1 flex items-center justify-center px-6 py-16">
-        <div className="w-full max-w-lg rounded-3xl bg-white border border-slate-200 text-[#0F172A] p-8 shadow-xl space-y-5">
-          <p className="text-xs font-bold uppercase tracking-[0.05em] text-[#0056D2]">
+        <div className="w-full max-w-lg rounded-3xl bg-white border border-slate-200 text-[#0B0F14] p-8 shadow-xl space-y-5">
+          <p className="text-xs font-bold uppercase tracking-[0.05em] text-[#2F5BFF]">
             Ziina Checkout Canceled
           </p>
-          <h1 className="text-2xl font-extrabold text-[#0F172A]">
+          <h1 className="text-2xl font-extrabold text-[#0B0F14]">
             No payment was processed
           </h1>
-          <p className="text-sm text-[#475569] leading-relaxed">
+          <p className="text-sm text-[#46536A] leading-relaxed">
             You canceled the Ziina checkout window before completing payment. Your free lessons remain available anytime (Lesson 1 with no sign-up, Lessons 2–3 with your free account), and you can retry checkout whenever you&apos;re ready.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <Link
               href={retryHref}
-              className="tactile-press flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-sm font-bold shadow-sm"
+              className="tactile-press flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-sm font-bold shadow-sm"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Compare Plans &amp; Retry</span>
             </Link>
             <Link
               href={courseParam ? `/?enroll=${encodeURIComponent(courseParam)}` : '/'}
-              className="tactile-press min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full border border-slate-300 hover:border-[#0056D2] text-xs font-bold text-[#0F172A]"
+              className="tactile-press min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full border border-slate-300 hover:border-[#2F5BFF] text-xs font-bold text-[#0B0F14]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>{courseParam ? 'Back to Course' : 'Back to courses'}</span>

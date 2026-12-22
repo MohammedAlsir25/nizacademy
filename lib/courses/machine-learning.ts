@@ -9,9 +9,9 @@ export const MACHINE_LEARNING_COURSE: Course = {
   subtitle:
     'Start from what Machine Learning actually is and build every piece in pure Python—averages, variance, Z-score scaling, linear predictions, gradient descent, sigmoid risk, precision/recall/F1, and cosine similarity—into a Fraud Scoring Engine.',
   instructor: {
-    name: 'Apex Academic Board',
+    name: 'NiZ Academy',
     role: 'Curriculum Review Council',
-    organization: 'Apex Academy',
+    organization: 'NiZ Academy',
   },
   thumbnailKey: 'software-ai',
   primaryMode: 'sandbox',

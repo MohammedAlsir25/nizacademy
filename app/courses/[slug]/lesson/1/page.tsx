@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: LessonOnePageProps): Promise<
   if (!course) {
     return {
       title: 'Lesson Not Found',
-      description: 'Explore project-based courses at Apex Academy.',
+      description: 'Explore project-based courses at NiZ Academy.',
     };
   }
   const lessonOne = course.modulesMeta[0];
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: LessonOnePageProps): Promise<
     description: description.length > 160 ? `${description.slice(0, 157)}...` : description,
     alternates: { canonical: `/courses/${course.slug}/lesson/1` },
     openGraph: {
-      title: `${title} | Apex Academy`,
+      title: `${title} | NiZ Academy`,
       description,
       url: `/courses/${course.slug}/lesson/1`,
       type: 'website',
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: LessonOnePageProps): Promise<
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} | Apex Academy`,
+      title: `${title} | NiZ Academy`,
       description,
       images: [thumbUrl],
     },

@@ -107,7 +107,7 @@ export async function POST(request: NextRequest) {
     await recordSpendAndCheckBudget('api_writes', 1);
     const ziinaStatus = getZiinaConfigStatus();
 
-    const descriptionParts = [`Apex Academy — ${plan.name}`];
+    const descriptionParts = [`NiZ Academy — ${plan.name}`];
     if (courseId) {
       const c = getCourseById(courseId);
       if (c) descriptionParts.push(`(${c.title})`);

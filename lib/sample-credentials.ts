@@ -4,7 +4,7 @@ export const SAMPLE_COURSE_CERT: CertificateRecord = {
   courseId: 'python-programming-mastery',
   courseTitle: 'Python Programming Mastery',
   track: 'Engineering, AI & Automation',
-  verificationCode: 'APEX-2026-PYTH-4892',
+  verificationCode: 'NIZ-2027-PYTH-4892',
   learnerName: '',
   capstoneTitle: 'SAMPLE — Expense & CLI Operations System',
   capstoneSummary:
@@ -56,9 +56,9 @@ export const SAMPLE_COURSE_CERT: CertificateRecord = {
     }
 ],
   skillsVerified: ['Python 3', 'Automated Testing', 'CLI Architecture', 'Data Validation'],
-  instructorName: 'Apex Academy',
-  instructorRole: 'Apex Academy',
-  instructorOrg: 'Apex Academy',
+  instructorName: 'NiZ Academy',
+  instructorRole: 'NiZ Academy',
+  instructorOrg: 'NiZ Academy',
   issuedAt: '2026-11-30T00:00:00.000Z',
 };
 
@@ -66,7 +66,7 @@ export const SAMPLE_DIPLOMA_CERT: CertificateRecord = {
   courseId: 'diploma-Engineering, AI & Automation',
   courseTitle: 'Engineering, AI & Automation Pathway Diploma',
   track: 'Engineering, AI & Automation',
-  verificationCode: 'APEX-DIPLOMA-ENGIN',
+  verificationCode: 'NIZ-DIPLOMA-ENGIN',
   learnerName: '',
   capstoneTitle: 'Python, Prompt Engineering, ML, Full-Stack TypeScript & AI Strategy Portfolio',
   capstoneSummary:
@@ -75,9 +75,9 @@ export const SAMPLE_DIPLOMA_CERT: CertificateRecord = {
   rubricScore: 95,
   rubricBreakdown: [],
   skillsVerified: ['Python', 'Prompt Systems', 'Machine Learning', 'Full-Stack TS'],
-  instructorName: 'Apex Academy',
-  instructorRole: 'Apex Academy',
-  instructorOrg: 'Apex Academy',
+  instructorName: 'NiZ Academy',
+  instructorRole: 'NiZ Academy',
+  instructorOrg: 'NiZ Academy',
   issuedAt: '2026-11-30T00:00:00.000Z',
 };
 

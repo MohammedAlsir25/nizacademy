@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: '/20-answers',
   },
   openGraph: {
-    title: '20 Answers: Write Your Way to a Plan | Apex Academy',
+    title: '20 Answers: Write Your Way to a Plan | NiZ Academy',
     description: DESCRIPTION,
     url: '/20-answers',
     type: 'website',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '20 Answers: Write Your Way to a Plan | Apex Academy',
+    title: '20 Answers: Write Your Way to a Plan | NiZ Academy',
     description: DESCRIPTION,
     images: [SITE_OG_IMAGE.url],
   },
@@ -38,7 +38,7 @@ export default async function TwentyAnswersPage({
 }: TwentyAnswersPageProps) {
   const { course, track } = await searchParams;
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A] overflow-x-clip">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#0B0F14] overflow-x-clip">
       <Header />
 
       <main id="main-content" tabIndex={-1} className="flex-1">

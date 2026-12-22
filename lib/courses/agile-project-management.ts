@@ -9,9 +9,9 @@ export const AGILE_PROJECT_MANAGEMENT_COURSE: Course = {
   subtitle:
     'Start from clear project charters and Waterfall vs Agile trade-offs, then build WBS task breakdowns, PERT & critical-path calculators, sprint velocity forecasters, RICE prioritization engines, risk reserves, and a SaaS Launch Playbook.',
   instructor: {
-    name: 'Apex Academic Board',
+    name: 'NiZ Academy',
     role: 'Curriculum Review Council',
-    organization: 'Apex Academy',
+    organization: 'NiZ Academy',
   },
   thumbnailKey: 'ux-product',
   primaryMode: 'deliverable',

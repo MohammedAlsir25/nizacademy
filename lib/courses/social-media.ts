@@ -9,9 +9,9 @@ export const SOCIAL_MEDIA_COURSE: Course = {
   subtitle:
     'Start from how discovery feeds differ from community channels and define 4 sustainable content pillars—then craft 3-second hooks, short-form retention scripts, content repurposing, weighted engagement calculators, creator ROI attribution, and crisis SLAs.',
   instructor: {
-    name: 'Apex Academic Board',
+    name: 'NiZ Academy',
     role: 'Curriculum Review Council',
-    organization: 'Apex Academy',
+    organization: 'NiZ Academy',
   },
   thumbnailKey: 'ux-product',
   primaryMode: 'sandbox',

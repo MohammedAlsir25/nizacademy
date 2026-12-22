@@ -12,7 +12,7 @@ function formatPublicCertificate(row: Record<string, unknown>) {
   return {
     courseId: row.course_id,
     courseTitle: row.course_title ?? row.capstone_title,
-    track: row.track ?? 'Apex Academy Track',
+    track: row.track ?? 'NiZ Academy Track',
     verificationCode: row.verification_code,
     learnerName: row.learner_name,
     capstoneTitle: row.capstone_title,

@@ -1,6 +1,6 @@
 # python-programming-mastery — Capstone Scenario Pack (SAMPLE inputs)
 
-> **FICTIONAL INPUTS — SAMPLE.** Every company, dataset, figure and name in this pack was invented by Apex Academy for assessment. It is not a real company, real student work, or a real outcome. Marking uses the published rubric; do not present pack figures as real results.
+> **FICTIONAL INPUTS — SAMPLE.** Every company, dataset, figure and name in this pack was invented by NiZ Academy for assessment. It is not a real company, real student work, or a real outcome. Marking uses the published rubric; do not present pack figures as real results.
 
 ## Artefact you submit
 

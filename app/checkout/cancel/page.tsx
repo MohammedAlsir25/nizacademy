@@ -5,7 +5,7 @@ import BoxLoader from '@/components/ui/box-loader';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
-  title: 'Checkout Canceled | Apex Academy',
+  title: 'Checkout Canceled | NiZ Academy',
   description: 'Your Ziina checkout was canceled. Return to plans, or keep learning: Lesson 1 is free with no sign-up, Lessons 2–3 are free with a free account, and Lessons 4–12 are paid.',
 };
 

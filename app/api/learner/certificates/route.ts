@@ -28,7 +28,7 @@ function mintVerificationCode(courseId: string): string {
     .slice(0, 4)
     .toUpperCase();
   const suffix = randomBytes(3).toString('hex').toUpperCase();
-  return `APEX-${year}-${prefix}-${suffix}`;
+  return `NIZ-${year}-${prefix}-${suffix}`;
 }
 
 export async function POST(request: NextRequest) {
@@ -167,9 +167,9 @@ export async function POST(request: NextRequest) {
           skillsVerified: Array.isArray(existingCert.skills_verified)
             ? existingCert.skills_verified
             : COURSE_SKILLS_VERIFIED[courseId] ?? [],
-          instructorName: existingCert.instructor_name ?? 'Apex Academic Board',
+          instructorName: existingCert.instructor_name ?? 'NiZ Academy',
           instructorRole: existingCert.instructor_role ?? 'Curriculum Review Council',
-          instructorOrg: existingCert.instructor_org ?? 'Apex Academy',
+          instructorOrg: existingCert.instructor_org ?? 'NiZ Academy',
           issuedAt: existingCert.issued_at,
         },
       });
@@ -203,7 +203,7 @@ export async function POST(request: NextRequest) {
         request,
         {
           error:
-            'Claiming a verified certificate requires Apex Plus (7-day free trial or paid access) or a Team seat.',
+            'Claiming a verified certificate requires NiZ Plus (7-day free trial or paid access) or a Team seat.',
           requiresUpgrade: true,
         },
         { status: 402 }
@@ -244,9 +244,9 @@ export async function POST(request: NextRequest) {
           rubric_score: computedScore,
           rubric_breakdown: verifiedBreakdown,
           skills_verified: skillsVerified,
-          instructor_name: 'Apex Academic Board',
+          instructor_name: 'NiZ Academy',
           instructor_role: 'Curriculum Review Council',
-          instructor_org: 'Apex Academy',
+          instructor_org: 'NiZ Academy',
           issued_at: issuedAt,
         },
         { onConflict: 'user_id,course_id' }
@@ -268,9 +268,9 @@ export async function POST(request: NextRequest) {
       rubricScore: computedScore,
       rubricBreakdown: verifiedBreakdown,
       skillsVerified,
-      instructorName: 'Apex Academic Board',
+      instructorName: 'NiZ Academy',
       instructorRole: 'Curriculum Review Council',
-      instructorOrg: 'Apex Academy',
+      instructorOrg: 'NiZ Academy',
       issuedAt: inserted?.issued_at ?? issuedAt,
     };
 

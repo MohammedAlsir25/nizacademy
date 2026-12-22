@@ -158,16 +158,16 @@ export function ApexRibbonMedalSvg({
       height={size}
       viewBox="0 0 120 120"
       role="img"
-      aria-label="Apex Academy Mastery Medallion"
-      className="shrink-0 drop-shadow-[0_3px_10px_rgba(0,32,91,0.14)]"
+      aria-label="NiZ Academy Mastery Medallion"
+      className="shrink-0 drop-shadow-[0_3px_10px_rgba(11,26,92,0.14)]"
     >
       <defs>
         <path id={topArcId} d="M 22,60 A 38,38 0 1,1 98,60" />
         <path id={botArcId} d="M 98,60 A 38,38 0 1,1 22,60" />
       </defs>
 
-      <circle cx="60" cy="60" r="57" fill="#FFFFFF" stroke="#F2A900" strokeWidth="2.4" />
-      <circle cx="60" cy="60" r="51" fill="#FFFFFF" stroke="#00205B" strokeWidth="1.1" strokeOpacity="0.32" />
+      <circle cx="60" cy="60" r="57" fill="#FFFFFF" stroke="#D4F53C" strokeWidth="2.4" />
+      <circle cx="60" cy="60" r="51" fill="#FFFFFF" stroke="#0B1A5C" strokeWidth="1.1" strokeOpacity="0.32" />
 
       {/* Precision Guilloche Radial Engraving Ticks */}
       {tickAngles.map((deg) => (
@@ -177,17 +177,17 @@ export function ApexRibbonMedalSvg({
           y1="7"
           x2="60"
           y2="11"
-          stroke="#F2A900"
+          stroke="#D4F53C"
           strokeWidth="1.2"
           strokeLinecap="round"
           transform={`rotate(${deg} 60 60)`}
         />
       ))}
 
-      <circle cx="60" cy="60" r="30" fill="#F8FAFC" stroke="#F2A900" strokeWidth="1.2" />
+      <circle cx="60" cy="60" r="30" fill="#FFFFFF" stroke="#D4F53C" strokeWidth="1.2" />
 
       <text
-        fill="#00205B"
+        fill="#0B1A5C"
         fontSize="7.4"
         fontWeight="700"
         letterSpacing="2.2"
@@ -198,7 +198,7 @@ export function ApexRibbonMedalSvg({
         </textPath>
       </text>
       <text
-        fill="#003087"
+        fill="#0B1A5C"
         fontSize="7"
         fontWeight="700"
         letterSpacing="2.2"
@@ -211,9 +211,9 @@ export function ApexRibbonMedalSvg({
 
       {/* Architectural Gold & Navy Apex Emblem */}
       <g transform="translate(43, 43) scale(0.56)">
-        <path d="M6 17L17.5 6H54V26.5L41 39V17H6Z" fill="#00205B" />
-        <path d="M6 19.5H19V39H41L28 54H6V19.5Z" fill="#00205B" />
-        <rect x="41" y="39" width="13" height="15" fill="#F2A900" />
+        <path d="M6 17L17.5 6H54V26.5L41 39V17H6Z" fill="#0B1A5C" />
+        <path d="M6 19.5H19V39H41L28 54H6V19.5Z" fill="#0B1A5C" />
+        <rect x="41" y="39" width="13" height="15" fill="#D4F53C" />
       </g>
     </svg>
   );
@@ -221,7 +221,7 @@ export function ApexRibbonMedalSvg({
 
 export function ApexAcademicSealSvg({
   size = 68,
-  topText = 'APEX ACADEMY',
+  topText = 'NiZ ACADEMY',
   bottomText = 'CHECKABLE ID',
 }: SealSvgProps) {
   const uid = useId().replace(/:/g, '');
@@ -234,7 +234,7 @@ export function ApexAcademicSealSvg({
       height={size}
       viewBox="0 0 120 120"
       role="img"
-      aria-label="Apex Academy certificate mark"
+      aria-label="NiZ Academy certificate mark"
       className="shrink-0"
     >
       <defs>
@@ -242,12 +242,12 @@ export function ApexAcademicSealSvg({
         <path id={bottomArcId} d="M 99,60 A 39,39 0 1,1 21,60" />
       </defs>
 
-      <circle cx="60" cy="60" r="57" fill="#FFFFFF" stroke="#00205B" strokeWidth="1.6" strokeOpacity="0.85" />
-      <circle cx="60" cy="60" r="52" fill="#FFFFFF" stroke="#F2A900" strokeWidth="2.2" />
-      <circle cx="60" cy="60" r="31" fill="#F8FAFC" stroke="#00205B" strokeWidth="1" strokeOpacity="0.25" />
+      <circle cx="60" cy="60" r="57" fill="#FFFFFF" stroke="#0B1A5C" strokeWidth="1.6" strokeOpacity="0.85" />
+      <circle cx="60" cy="60" r="52" fill="#FFFFFF" stroke="#D4F53C" strokeWidth="2.2" />
+      <circle cx="60" cy="60" r="31" fill="#FFFFFF" stroke="#0B1A5C" strokeWidth="1" strokeOpacity="0.25" />
 
       <text
-        fill="#00205B"
+        fill="#0B1A5C"
         fontSize="7"
         fontWeight="700"
         letterSpacing="1.8"
@@ -258,7 +258,7 @@ export function ApexAcademicSealSvg({
         </textPath>
       </text>
       <text
-        fill="#003087"
+        fill="#0B1A5C"
         fontSize="6.8"
         fontWeight="700"
         letterSpacing="2"
@@ -270,9 +270,9 @@ export function ApexAcademicSealSvg({
       </text>
 
       <g transform="translate(43, 43) scale(0.56)">
-        <path d="M6 17L17.5 6H54V26.5L41 39V17H6Z" fill="#00205B" />
-        <path d="M6 19.5H19V39H41L28 54H6V19.5Z" fill="#F2A900" />
-        <rect x="41" y="39" width="13" height="15" fill="#00205B" />
+        <path d="M6 17L17.5 6H54V26.5L41 39V17H6Z" fill="#0B1A5C" />
+        <path d="M6 19.5H19V39H41L28 54H6V19.5Z" fill="#D4F53C" />
+        <rect x="41" y="39" width="13" height="15" fill="#0B1A5C" />
       </g>
     </svg>
   );
@@ -317,7 +317,7 @@ export function CertificateDisplay({
 
   return (
     <div
-      className={`bg-white text-[#00205B] border border-[#00205B]/18 ring-1 ring-[#F2A900]/40 shadow-[0_22px_54px_rgba(0,10,36,0.28)] overflow-hidden flex ${
+      className={`bg-white text-[#0B1A5C] border border-[#0B1A5C]/18 ring-1 ring-[#D4F53C]/40 shadow-[0_22px_54px_rgba(0,10,36,0.28)] overflow-hidden flex ${
         compact ? 'rounded-2xl' : 'rounded-3xl'
       } ${className}`}
     >
@@ -325,16 +325,16 @@ export function CertificateDisplay({
       <aside
         className={`${
           compact ? 'w-14 sm:w-18' : 'w-20 sm:w-28'
-        } shrink-0 bg-gradient-to-b from-[#F6F8FC] via-[#E8EEF6] to-[#F6F8FC] border-l-[3px] border-[#00205B] border-r-2 border-r-[#F2A900] shadow-[inset_3px_0_0_rgba(0,32,91,0.06),inset_-2px_0_0_rgba(242,169,0,0.16)] text-[#00205B] flex flex-col items-center justify-between ${
+        } shrink-0 bg-gradient-to-b from-[#F5F8FF] via-[#E8EEF6] to-[#F5F8FF] border-l-[3px] border-[#0B1A5C] border-r-2 border-r-[#D4F53C] shadow-[inset_3px_0_0_rgba(11,26,92,0.06),inset_-2px_0_0_rgba(212,245,60,0.16)] text-[#0B1A5C] flex flex-col items-center justify-between ${
           compact ? 'py-4 px-1.5' : 'py-7 px-2'
         } relative`}
       >
         <span
           className={`${
             compact ? 'text-[9px]' : 'text-[10px]'
-          } font-mono font-bold tracking-[0.14em] text-[#003087] tabular-nums text-center`}
+          } font-mono font-bold tracking-[0.14em] text-[#0B1A5C] tabular-nums text-center`}
         >
-          APEX · 26
+          NiZ · 27
         </span>
 
         <div className="my-auto py-3 flex items-center justify-center">
@@ -362,7 +362,7 @@ export function CertificateDisplay({
                   cy="32"
                   r="27"
                   fill="none"
-                  stroke="rgba(0,32,91,0.12)"
+                  stroke="rgba(11,26,92,0.12)"
                   strokeWidth="4.5"
                 />
                 <circle
@@ -370,7 +370,7 @@ export function CertificateDisplay({
                   cy="32"
                   r="27"
                   fill="none"
-                  stroke="#F2A900"
+                  stroke="#D4F53C"
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   strokeDasharray={`${Math.round((scorePct / 100) * 169.65)} 169.65`}
@@ -380,14 +380,14 @@ export function CertificateDisplay({
                 <span
                   className={`${
                     compact ? 'text-xs' : 'text-lg'
-                  } font-extrabold text-[#00205B] tabular-nums leading-none`}
+                  } font-extrabold text-[#0B1A5C] tabular-nums leading-none`}
                 >
                   {scorePct}%
                 </span>
                 <span
                   className={`${
                     compact ? 'text-[6.5px]' : 'text-[8px]'
-                  } font-bold uppercase tracking-[0.08em] text-[#003087] mt-0.5`}
+                  } font-bold uppercase tracking-[0.08em] text-[#0B1A5C] mt-0.5`}
                 >
                   Scoring checklist
                 </span>
@@ -399,7 +399,7 @@ export function CertificateDisplay({
         <span
           className={`${
             compact ? 'text-[8px]' : 'text-[10px]'
-          } font-bold uppercase tracking-[0.16em] text-[#00205B]/75 text-center`}
+          } font-bold uppercase tracking-[0.16em] text-[#0B1A5C]/75 text-center`}
         >
           {page === 'transcript' ? 'PAGE 02' : isDiploma ? 'DIPLOMA' : 'COURSE'}
         </span>
@@ -415,7 +415,7 @@ export function CertificateDisplay({
           <>
             {/* Page 1 Top Header */}
             <div
-              className={`flex flex-wrap items-center justify-between gap-3 border-b border-[#00205B]/12 ${
+              className={`flex flex-wrap items-center justify-between gap-3 border-b border-[#0B1A5C]/12 ${
                 compact ? 'pb-3' : 'pb-5'
               }`}
             >
@@ -425,7 +425,7 @@ export function CertificateDisplay({
                 {promotional && (
                   <span
                     data-testid="sample-credential-badge"
-                    className={`inline-block rounded-md bg-amber-50 border border-amber-300 text-[#92400E] font-bold uppercase tracking-[0.08em] mb-1 ${
+                    className={`inline-block rounded-md bg-amber-50 border border-amber-300 text-[#0B1A5C] font-bold uppercase tracking-[0.08em] mb-1 ${
                       compact ? 'px-2 py-0.5 text-[9px]' : 'px-2.5 py-0.5 text-[10px]'
                     }`}
                   >
@@ -435,7 +435,7 @@ export function CertificateDisplay({
                 <p
                   className={`${
                     compact ? 'text-[9px]' : 'text-[11px]'
-                  } font-bold tracking-[0.14em] uppercase text-[#003087]`}
+                  } font-bold tracking-[0.14em] uppercase text-[#0B1A5C]`}
                 >
                   {promotional
                     ? isDiploma
@@ -448,7 +448,7 @@ export function CertificateDisplay({
                 <p
                   className={`${
                     compact ? 'text-[10px]' : 'text-xs'
-                  } font-mono font-semibold text-[#00205B]/70 tabular-nums mt-0.5`}
+                  } font-mono font-semibold text-[#0B1A5C]/70 tabular-nums mt-0.5`}
                 >
                   {promotional ? 'Sample ID' : 'ID'}: {cert.verificationCode}
                 </p>
@@ -462,7 +462,7 @@ export function CertificateDisplay({
                   <p
                     className={`${
                       compact ? 'text-[10px]' : 'text-xs'
-                    } font-bold uppercase tracking-[0.16em] text-[#003087]`}
+                    } font-bold uppercase tracking-[0.16em] text-[#0B1A5C]`}
                   >
                     {isDiploma ? 'Specialization Certificate' : 'Course Certificate'}
                   </p>
@@ -471,21 +471,21 @@ export function CertificateDisplay({
                     <h3
                       className={`${
                         compact ? 'text-lg sm:text-2xl' : 'text-2xl sm:text-3xl'
-                      } font-extrabold tracking-[-0.02em] text-[#00205B] leading-tight`}
+                      } font-extrabold tracking-[-0.02em] text-[#0B1A5C] leading-tight`}
                     >
                       {cert.courseTitle}
                     </h3>
                     <p
                       className={`${
                         compact ? 'text-xs' : 'text-sm sm:text-base'
-                      } font-semibold text-[#003087] mt-1.5`}
+                      } font-semibold text-[#0B1A5C] mt-1.5`}
                     >
                       Final project: {cert.capstoneTitle}
                     </p>
                     <p
                       className={`${
                         compact ? 'text-xs' : 'text-sm'
-                      } text-[#00205B]/78 leading-relaxed max-w-2xl mt-2`}
+                      } text-[#0B1A5C]/78 leading-relaxed max-w-2xl mt-2`}
                     >
                       {isDiploma
                         ? `Earn a verified multi-course credential across every final project in the ${cert.track} specialization.`
@@ -496,20 +496,20 @@ export function CertificateDisplay({
                   <div
                     className={`${
                       compact ? 'text-[11px]' : 'text-xs sm:text-sm'
-                    } flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[#00205B]/80 font-medium tabular-nums pt-1`}
+                    } flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[#0B1A5C]/80 font-medium tabular-nums pt-1`}
                   >
                     <span>{details.durationLabel} of lessons</span>
                     <span aria-hidden="true">·</span>
                     <span>{details.moduleCount} Lessons</span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-bold text-[#00205B]">
+                    <span className="font-bold text-[#0B1A5C]">
                       Scoring checklist Graded &ge; 80 / 100
                     </span>
                   </div>
 
                   {details.skills.length > 0 && (
-                    <p className="text-[11px] text-[#00205B]/75 pt-0.5">
-                      <span className="font-bold uppercase tracking-[0.08em] text-[#003087] mr-2">
+                    <p className="text-[11px] text-[#0B1A5C]/75 pt-0.5">
+                      <span className="font-bold uppercase tracking-[0.08em] text-[#0B1A5C] mr-2">
                         Skills covered:
                       </span>
                       {details.skills.slice(0, 4).join('  ·  ')}
@@ -521,7 +521,7 @@ export function CertificateDisplay({
                   <p
                     className={`${
                       compact ? 'text-[10px]' : 'text-xs'
-                    } font-bold uppercase tracking-[0.18em] text-[#003087]`}
+                    } font-bold uppercase tracking-[0.18em] text-[#0B1A5C]`}
                   >
                     This certifies that
                   </p>
@@ -529,7 +529,7 @@ export function CertificateDisplay({
                   <h3
                     className={`${
                       compact ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-5xl'
-                    } font-serif italic font-bold tracking-[-0.015em] text-[#00205B] leading-tight`}
+                    } font-serif italic font-bold tracking-[-0.015em] text-[#0B1A5C] leading-tight`}
                   >
                     {displayName}
                   </h3>
@@ -537,12 +537,12 @@ export function CertificateDisplay({
                   <p
                     className={`${
                       compact ? 'text-xs' : 'text-sm sm:text-base'
-                    } text-[#00205B]/80 leading-relaxed max-w-2xl`}
+                    } text-[#0B1A5C]/80 leading-relaxed max-w-2xl`}
                   >
                     {isDiploma ? (
                       <>
                         has mastered every required project-based course within the{' '}
-                        <strong className="font-bold text-[#00205B]">{cert.track}</strong>{' '}
+                        <strong className="font-bold text-[#0B1A5C]">{cert.track}</strong>{' '}
                         specialization:
                       </>
                     ) : (
@@ -556,19 +556,19 @@ export function CertificateDisplay({
                     <p
                       className={`${
                         compact ? 'text-base sm:text-lg' : 'text-xl sm:text-3xl'
-                      } font-extrabold tracking-[-0.02em] text-[#00205B]`}
+                      } font-extrabold tracking-[-0.02em] text-[#0B1A5C]`}
                     >
                       {cert.courseTitle}
                     </p>
                     <p
                       className={`${
                         compact ? 'text-xs' : 'text-sm sm:text-base'
-                      } font-semibold text-[#003087] mt-1`}
+                      } font-semibold text-[#0B1A5C] mt-1`}
                     >
                       Final project: {cert.capstoneTitle}
                     </p>
                     {!compact && cert.capstoneSummary && (
-                      <p className="mt-2 text-sm text-[#00205B]/75 max-w-2xl leading-relaxed">
+                      <p className="mt-2 text-sm text-[#0B1A5C]/75 max-w-2xl leading-relaxed">
                         {cert.capstoneSummary}
                       </p>
                     )}
@@ -578,20 +578,20 @@ export function CertificateDisplay({
                   <div
                     className={`${
                       compact ? 'text-[11px]' : 'text-xs sm:text-sm'
-                    } flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[#00205B]/80 font-medium tabular-nums pt-1`}
+                    } flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[#0B1A5C]/80 font-medium tabular-nums pt-1`}
                   >
                     <span>Completed {formattedIssueDate}</span>
                     <span aria-hidden="true">·</span>
                     <span>{details.durationLabel} of lessons</span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-bold text-[#00205B]">
+                    <span className="font-bold text-[#0B1A5C]">
                       Scoring checklist {cert.rubricScore} / 100
                     </span>
                   </div>
 
                   {!compact && details.skills.length > 0 && (
-                    <p className="text-xs text-[#00205B]/75 pt-1">
-                      <span className="font-bold uppercase tracking-[0.08em] text-[#003087] mr-2">
+                    <p className="text-xs text-[#0B1A5C]/75 pt-1">
+                      <span className="font-bold uppercase tracking-[0.08em] text-[#0B1A5C] mr-2">
                         Skills covered:
                       </span>
                       {details.skills.slice(0, 4).join('  ·  ')}
@@ -603,7 +603,7 @@ export function CertificateDisplay({
 
             {/* Page 1 Footer: Board Title on Left · Certificate ID mark at Bottom-Right */}
             <div
-              className={`border-t border-[#00205B]/12 flex flex-wrap items-center justify-between gap-4 ${
+              className={`border-t border-[#0B1A5C]/12 flex flex-wrap items-center justify-between gap-4 ${
                 compact ? 'pt-3' : 'pt-5'
               }`}
             >
@@ -611,22 +611,22 @@ export function CertificateDisplay({
                 <Award
                   className={`${
                     compact ? 'w-4 h-4' : 'w-5 h-5'
-                  } text-[#F2A900] shrink-0`}
+                  } text-[#2F5BFF] shrink-0`}
                 />
                 <div className="min-w-0">
                   <p
                     className={`${
                       compact ? 'text-xs' : 'text-sm'
-                    } font-extrabold text-[#00205B] truncate`}
+                    } font-extrabold text-[#0B1A5C] truncate`}
                   >
-                    Apex Academy
+                    NiZ Academy
                   </p>
                   <p
                     className={`${
                       compact ? 'text-[10px]' : 'text-xs'
-                    } text-[#00205B]/70 truncate`}
+                    } text-[#0B1A5C]/70 truncate`}
                   >
-                    Certificate issuer · Apex Academy
+                    Certificate issuer · NiZ Academy
                   </p>
                 </div>
               </div>
@@ -634,25 +634,25 @@ export function CertificateDisplay({
               {/* Bottom-Right Stamp + Engraved Seal (Replaced QR) */}
               <div className="flex items-center gap-3 shrink-0">
                 <div
-                  className={`rounded-lg border border-[#00205B]/20 bg-[#F8FAFC] ${
+                  className={`rounded-lg border border-[#0B1A5C]/20 bg-[#FFFFFF] ${
                     compact ? 'px-2.5 py-1.5' : 'px-3.5 py-2'
                   }`}
                 >
-                  <div className="flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[#003087]">
-                    <ShieldCheck className="w-3 h-3 text-[#F2A900]" />
+                  <div className="flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[#0B1A5C]">
+                    <ShieldCheck className="w-3 h-3 text-[#2F5BFF]" />
                     <span>{promotional ? 'Sample Preview ID' : 'Certificate ID lookup'}</span>
                   </div>
                   <p
                     className={`${
                       compact ? 'text-[10px]' : 'text-xs'
-                    } font-mono font-bold text-[#00205B] tabular-nums mt-0.5`}
+                    } font-mono font-bold text-[#0B1A5C] tabular-nums mt-0.5`}
                   >
                     {cert.verificationCode}
                   </p>
                   <p
                     className={`${
                       compact ? 'text-[9px]' : 'text-[10px]'
-                    } text-[#00205B]/65`}
+                    } text-[#0B1A5C]/65`}
                   >
                     {promotional ? 'Demo / Preview Format' : `Issued ${formattedIssueDate}`}
                   </p>
@@ -660,7 +660,7 @@ export function CertificateDisplay({
 
                 <ApexAcademicSealSvg
                   size={compact ? 52 : 68}
-                  topText="APEX ACADEMY"
+                  topText="NiZ ACADEMY"
                   bottomText={isDiploma ? 'PATHWAY RECORD' : 'CHECKABLE ID'}
                 />
               </div>
@@ -670,7 +670,7 @@ export function CertificateDisplay({
           <>
             {/* Page 2: score & syllabus transcript */}
             <div
-              className={`flex flex-wrap items-start justify-between gap-4 border-b border-[#00205B]/12 ${
+              className={`flex flex-wrap items-start justify-between gap-4 border-b border-[#0B1A5C]/12 ${
                 compact ? 'pb-3' : 'pb-5'
               }`}
             >
@@ -679,7 +679,7 @@ export function CertificateDisplay({
                   {promotional && (
                     <span
                       data-testid="sample-transcript-badge"
-                      className="inline-block rounded-md bg-amber-50 border border-amber-300 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-[#92400E]"
+                      className="inline-block rounded-md bg-amber-50 border border-amber-300 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-[#0B1A5C]"
                     >
                       Sample Credential
                     </span>
@@ -687,7 +687,7 @@ export function CertificateDisplay({
                   <p
                     className={`${
                       compact ? 'text-[9px]' : 'text-[11px]'
-                    } font-bold uppercase tracking-[0.14em] text-[#003087]`}
+                    } font-bold uppercase tracking-[0.14em] text-[#0B1A5C]`}
                   >
                     {promotional
                       ? 'Sample Scoring checklist & Syllabus Transcript'
@@ -697,7 +697,7 @@ export function CertificateDisplay({
                 <h3
                   className={`${
                     compact ? 'text-base sm:text-lg' : 'text-xl sm:text-2xl'
-                  } font-extrabold tracking-[-0.015em] text-[#00205B] mt-0.5`}
+                  } font-extrabold tracking-[-0.015em] text-[#0B1A5C] mt-0.5`}
                 >
                   {promotional || !displayName
                     ? cert.courseTitle
@@ -706,7 +706,7 @@ export function CertificateDisplay({
                 <p
                   className={`${
                     compact ? 'text-[10px]' : 'text-xs'
-                  } font-mono text-[#00205B]/75 tabular-nums mt-0.5`}
+                  } font-mono text-[#0B1A5C]/75 tabular-nums mt-0.5`}
                 >
                   {promotional ? 'Sample ID' : 'ID'}: {cert.verificationCode} ·{' '}
                   {details.durationLabel} · {details.moduleCount} Lessons
@@ -717,15 +717,15 @@ export function CertificateDisplay({
                 <p
                   className={`${
                     compact ? 'text-lg' : 'text-2xl sm:text-3xl'
-                  } font-extrabold text-[#00205B] tabular-nums leading-none`}
+                  } font-extrabold text-[#0B1A5C] tabular-nums leading-none`}
                 >
                   {cert.rubricScore}
-                  <span className="text-xs font-semibold text-[#00205B]/60">
+                  <span className="text-xs font-semibold text-[#0B1A5C]/60">
                     {' '}
                     / 100
                   </span>
                 </p>
-                <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#003087] mt-1">
+                <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#0B1A5C] mt-1">
                   Overall Score (Pass &ge; 80)
                 </p>
               </div>
@@ -738,18 +738,18 @@ export function CertificateDisplay({
               }`}
             >
               <div className={compact ? 'space-y-2.5' : 'lg:col-span-7 space-y-3'}>
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#003087]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#0B1A5C]">
                   Final-Project Score Breakdown
                 </p>
                 <p
                   className={`${
                     compact ? 'text-xs' : 'text-sm'
-                  } font-bold text-[#00205B]`}
+                  } font-bold text-[#0B1A5C]`}
                 >
                   {cert.capstoneTitle}
                 </p>
 
-                <div className="divide-y divide-[#00205B]/10 border-t border-b border-[#00205B]/10">
+                <div className="divide-y divide-[#0B1A5C]/10 border-t border-b border-[#0B1A5C]/10">
                   {details.rubricRows.map((row) => (
                     <div
                       key={row.criterion}
@@ -757,10 +757,10 @@ export function CertificateDisplay({
                         compact ? 'py-1.5 text-[11px]' : 'py-2.5 text-xs sm:text-sm'
                       }`}
                     >
-                      <span className="font-medium text-[#00205B]/85 min-w-0 truncate">
+                      <span className="font-medium text-[#0B1A5C]/85 min-w-0 truncate">
                         {row.criterion}
                       </span>
-                      <span className="font-mono font-bold text-[#00205B] tabular-nums shrink-0">
+                      <span className="font-mono font-bold text-[#0B1A5C] tabular-nums shrink-0">
                         {row.earned} / {row.max}
                       </span>
                     </div>
@@ -770,7 +770,7 @@ export function CertificateDisplay({
 
               <div className={compact ? 'space-y-2.5' : 'lg:col-span-5 space-y-4'}>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#003087] mb-1.5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#0B1A5C] mb-1.5">
                     Syllabus &amp; Learning Outcomes
                   </p>
                   <ol className="space-y-1.5">
@@ -781,9 +781,9 @@ export function CertificateDisplay({
                           key={outcome}
                           className={`flex items-start gap-2 ${
                             compact ? 'text-[11px]' : 'text-xs'
-                          } text-[#00205B]/80 leading-snug`}
+                          } text-[#0B1A5C]/80 leading-snug`}
                         >
-                          <span className="font-mono font-bold text-[#003087] shrink-0">
+                          <span className="font-mono font-bold text-[#0B1A5C] shrink-0">
                             0{idx + 1}.
                           </span>
                           <span>{outcome}</span>
@@ -794,13 +794,13 @@ export function CertificateDisplay({
 
                 {details.skills.length > 0 && (
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#003087] mb-1">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#0B1A5C] mb-1">
                       Skills covered
                     </p>
                     <p
                       className={`${
                         compact ? 'text-[11px]' : 'text-xs'
-                      } font-semibold text-[#00205B]/85 leading-relaxed`}
+                      } font-semibold text-[#0B1A5C]/85 leading-relaxed`}
                     >
                       {details.skills
                         .slice(0, compact ? 4 : 6)
@@ -813,18 +813,18 @@ export function CertificateDisplay({
 
             {/* Page 2 transcript footer */}
             <div
-              className={`border-t border-[#00205B]/12 flex flex-wrap items-center justify-between gap-4 ${
+              className={`border-t border-[#0B1A5C]/12 flex flex-wrap items-center justify-between gap-4 ${
                 compact ? 'pt-2.5' : 'pt-4'
               }`}
             >
-              <div className="text-[11px] text-[#00205B]/75 space-y-0.5">
+              <div className="text-[11px] text-[#0B1A5C]/75 space-y-0.5">
                 <p>
-                  <span className="font-bold text-[#00205B]">Apex Academy</span>
+                  <span className="font-bold text-[#0B1A5C]">NiZ Academy</span>
                   <span aria-hidden="true"> · </span>
                   <span>Issued {formattedIssueDate}</span>
                 </p>
                 {!compact && (
-                  <p className="font-mono text-[#003087]">
+                  <p className="font-mono text-[#0B1A5C]">
                     Check this ID: /verify?code={cert.verificationCode}
                   </p>
                 )}
@@ -833,7 +833,7 @@ export function CertificateDisplay({
                     href={cert.artifactUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#003087] hover:underline no-print"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0B1A5C] hover:underline no-print"
                   >
                     <span>View final project</span>
                     <ExternalLink className="w-3 h-3" />
@@ -843,18 +843,18 @@ export function CertificateDisplay({
 
               <div className="flex items-center gap-2.5 shrink-0">
                 <div
-                  className={`rounded-lg border border-[#00205B]/20 bg-[#F8FAFC] ${
+                  className={`rounded-lg border border-[#0B1A5C]/20 bg-[#FFFFFF] ${
                     compact ? 'px-2.5 py-1' : 'px-3 py-1.5'
                   }`}
                 >
-                  <div className="flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[#003087]">
-                    <ShieldCheck className="w-3 h-3 text-[#F2A900]" />
+                  <div className="flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[#0B1A5C]">
+                    <ShieldCheck className="w-3 h-3 text-[#2F5BFF]" />
                     <span>{promotional ? 'Sample Transcript' : 'Score transcript'}</span>
                   </div>
                   <p
                     className={`${
                       compact ? 'text-[10px]' : 'text-xs'
-                    } font-mono font-bold text-[#00205B] tabular-nums`}
+                    } font-mono font-bold text-[#0B1A5C] tabular-nums`}
                   >
                     {cert.verificationCode}
                   </p>
@@ -862,7 +862,7 @@ export function CertificateDisplay({
 
                 <ApexAcademicSealSvg
                   size={compact ? 44 : 56}
-                  topText="APEX ACADEMY"
+                  topText="NiZ ACADEMY"
                   bottomText="CHECKABLE ID"
                 />
               </div>

@@ -228,14 +228,14 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
   if (!data) {
     return (
       <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center shadow-sm">
-        <p className="text-sm text-[#475569]">Could not retrieve operations telemetry.</p>
+        <p className="text-sm text-[#46536A]">Could not retrieve operations telemetry.</p>
         <button
           type="button"
           onClick={() => {
             setLoading(true);
             void loadOperations();
           }}
-          className="tactile-press mt-4 px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer"
+          className="tactile-press mt-4 px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer"
         >
           Retry Health Check
         </button>
@@ -254,21 +254,21 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
           className={`rounded-xl px-4 py-3 text-xs font-semibold flex items-center justify-between gap-3 border ${
             notice.type === 'err'
               ? 'bg-red-50 border-red-200 text-red-800'
-              : 'bg-[#EFF6FF] border-[#0056D2]/25 text-[#0F172A]'
+              : 'bg-[#EEF2FF] border-[#2F5BFF]/25 text-[#0B0F14]'
           }`}
         >
           <div className="flex items-center gap-2">
             {notice.type === 'err' ? (
               <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 text-[#0056D2] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#2F5BFF] shrink-0" />
             )}
             <span>{notice.text}</span>
           </div>
           <button
             type="button"
             onClick={() => setNotice(null)}
-            className="text-[#475569] hover:text-[#0F172A] cursor-pointer whitespace-nowrap"
+            className="text-[#46536A] hover:text-[#0B0F14] cursor-pointer whitespace-nowrap"
           >
             Dismiss
           </button>
@@ -279,11 +279,11 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
       <section className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0056D2]">
-              <Database className="w-4 h-4 text-[#F2A900]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2F5BFF]">
+              <Database className="w-4 h-4 text-[#2F5BFF]" />
               <span>Live Database, Schema &amp; Security Guards</span>
             </div>
-            <h2 className="mt-1 text-xl font-extrabold text-[#0F172A]">
+            <h2 className="mt-1 text-xl font-extrabold text-[#0B0F14]">
               PostgreSQL Readiness &amp; Runtime Protections
             </h2>
           </div>
@@ -291,52 +291,52 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
             type="button"
             onClick={() => void loadOperations()}
             disabled={loading}
-            className="tactile-press inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 text-xs font-bold text-[#0F172A] whitespace-nowrap shrink-0 cursor-pointer"
+            className="tactile-press inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-slate-100 border border-slate-200 text-xs font-bold text-[#0B0F14] whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#0056D2] ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[#2F5BFF] ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh Telemetry</span>
           </button>
         </div>
 
         <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div>
-            <p className="text-xs text-[#5B6B82]">Live Database Status</p>
-            <p className="mt-1 text-base font-extrabold text-[#0F172A]">
+            <p className="text-xs text-[#5A6B84]">Live Database Status</p>
+            <p className="mt-1 text-base font-extrabold text-[#0B0F14]">
               {data.health.dbReachable
                 ? 'Connected (Live DB)'
                 : data.health.supabaseConfigured
                   ? 'Awaiting Service Key'
                   : 'Preview Memory Store'}
             </p>
-            <p className="mt-0.5 text-xs font-mono tabular-nums text-[#0056D2] font-semibold">
+            <p className="mt-0.5 text-xs font-mono tabular-nums text-[#2F5BFF] font-semibold">
               {data.health.dbLatencyMs !== null ? `${data.health.dbLatencyMs} ms latency` : 'Local mode'}
             </p>
           </div>
 
           <div>
-            <p className="text-xs text-[#5B6B82]">Schema Migration Version</p>
-            <p className="mt-1 text-base font-extrabold font-mono tabular-nums text-[#0F172A]">
+            <p className="text-xs text-[#5A6B84]">Schema Migration Version</p>
+            <p className="mt-1 text-base font-extrabold font-mono tabular-nums text-[#0B0F14]">
               {data.health.migrations.length > 0
                 ? `v${data.health.migrations[data.health.migrations.length - 1].version}`
                 : `Target v${data.health.targetMigration}`}
             </p>
-            <p className="mt-0.5 text-xs text-[#5B6B82]">Up &amp; Down SQL scripts ready</p>
+            <p className="mt-0.5 text-xs text-[#5A6B84]">Up &amp; Down SQL scripts ready</p>
           </div>
 
           <div>
-            <p className="text-xs text-[#5B6B82]">Webhook Auth Policy</p>
-            <p className="mt-1 text-base font-extrabold text-[#0F172A]">
+            <p className="text-xs text-[#5A6B84]">Webhook Auth Policy</p>
+            <p className="mt-1 text-base font-extrabold text-[#0B0F14]">
               {data.health.emailStatus.webhookSecretConfigured
                 ? 'Fail-Closed (HMAC + Replay)'
                 : 'Fail-Closed (Secret Unset)'}
             </p>
-            <p className="mt-0.5 text-xs text-[#5B6B82]">5-min timestamp replay guard</p>
+            <p className="mt-0.5 text-xs text-[#5A6B84]">5-min timestamp replay guard</p>
           </div>
 
           <div>
-            <p className="text-xs text-[#5B6B82]">CORS &amp; Rate Limits</p>
-            <p className="mt-1 text-base font-extrabold text-[#0F172A]">Origin Allowlist Active</p>
-            <p className="mt-0.5 text-xs text-[#5B6B82]">Sliding-window per-route caps</p>
+            <p className="text-xs text-[#5A6B84]">CORS &amp; Rate Limits</p>
+            <p className="mt-1 text-base font-extrabold text-[#0B0F14]">Origin Allowlist Active</p>
+            <p className="mt-0.5 text-xs text-[#5A6B84]">Sliding-window per-route caps</p>
           </div>
         </div>
       </section>
@@ -345,11 +345,11 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
       <AdminApiVolumeChart spend={data.spend} />
 
       {/* 3. Daily Spend Guard & Alert Thresholds */}
-      <section className="rounded-2xl bg-white text-[#00205B] border border-slate-200 overflow-hidden">
+      <section className="rounded-2xl bg-white text-[#0B1A5C] border border-slate-200 overflow-hidden">
         <div className="px-6 py-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#003087]">
-              <ShieldAlert className="w-4 h-4 text-[#F2A900]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B1A5C]">
+              <ShieldAlert className="w-4 h-4 text-[#2F5BFF]" />
               <span>Spend Guard &amp; Quota Alerts ({data.spend.usageDate})</span>
             </div>
             <h2 className="mt-1 text-lg font-extrabold">Daily Usage Caps &amp; Circuit Breakers</h2>
@@ -388,8 +388,8 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
                     data.spend.emailUtilizationPct >= 100
                       ? 'bg-[#DC2626]'
                       : data.spend.emailUtilizationPct >= data.spend.rules.warningThresholdPct
-                        ? 'bg-[#D97706]'
-                        : 'bg-[#003087]'
+                        ? 'bg-[#2F5BFF]'
+                        : 'bg-[#0B1A5C]'
                   }`}
                   style={{ width: `${data.spend.emailUtilizationPct}%` }}
                 />
@@ -406,7 +406,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
               </div>
               <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
                 <div
-                  className="h-full bg-[#003087] transition-all"
+                  className="h-full bg-[#0B1A5C] transition-all"
                   style={{ width: `${data.spend.apiUtilizationPct}%` }}
                 />
               </div>
@@ -414,7 +414,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
 
             {data.spend.alerts.length > 0 && (
               <div className="pt-3 border-t border-slate-200 space-y-2">
-                <p className="text-xs font-bold text-[#00205B]">Triggered Alerts</p>
+                <p className="text-xs font-bold text-[#0B1A5C]">Triggered Alerts</p>
                 {data.spend.alerts.slice(0, 4).map((alert) => (
                   <div
                     key={alert.id}
@@ -435,12 +435,12 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
           </div>
 
           <div className="lg:col-span-6 space-y-4 border-t lg:border-t-0 lg:border-l border-slate-200 pt-5 lg:pt-0 lg:pl-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#003087]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#0B1A5C]">
               Configure Alert Thresholds
             </p>
             <div className="grid sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-[11px] font-bold text-[#00205B]/75 mb-1">
+                <label className="block text-[11px] font-bold text-[#0B1A5C]/75 mb-1">
                   Daily Email Cap
                 </label>
                 <input
@@ -452,7 +452,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#00205B]/75 mb-1">
+                <label className="block text-[11px] font-bold text-[#0B1A5C]/75 mb-1">
                   Daily API Cap
                 </label>
                 <input
@@ -464,7 +464,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#00205B]/75 mb-1">
+                <label className="block text-[11px] font-bold text-[#0B1A5C]/75 mb-1">
                   Alert at (%)
                 </label>
                 <input
@@ -478,7 +478,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-xs font-semibold text-[#00205B] cursor-pointer">
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#0B1A5C] cursor-pointer">
               <input
                 type="checkbox"
                 checked={haltEmailsOnCap}
@@ -499,7 +499,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
                   haltEmailsOnCap,
                 })
               }
-              className="tactile-press px-5 py-2.5 rounded-full bg-[#F2A900] hover:bg-[#FFE264] text-[#00205B] text-xs font-extrabold cursor-pointer whitespace-nowrap"
+              className="tactile-press px-5 py-2.5 rounded-full bg-[#D4F53C] hover:bg-[#D4F53C] text-[#0B1A5C] text-xs font-extrabold cursor-pointer whitespace-nowrap"
             >
               {busyAction === 'update_spend_rules' ? 'Saving...' : 'Save Spend Guard Rules'}
             </button>
@@ -508,11 +508,11 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
       </section>
 
       {/* 3. Background Jobs Queue */}
-      <section className="rounded-2xl bg-white text-[#00205B] border border-slate-200 overflow-hidden">
+      <section className="rounded-2xl bg-white text-[#0B1A5C] border border-slate-200 overflow-hidden">
         <div className="px-6 py-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#003087]">
-              <Activity className="w-4 h-4 text-[#F2A900]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B1A5C]">
+              <Activity className="w-4 h-4 text-[#2F5BFF]" />
               <span>Async Background Jobs Queue</span>
             </div>
             <h2 className="mt-1 text-lg font-extrabold">
@@ -525,7 +525,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
               type="button"
               disabled={busyAction === 'enqueue_weekly_digest'}
               onClick={() => void runAction('enqueue_weekly_digest')}
-              className="tactile-press px-4 py-2 rounded-full border border-[#00205B] text-[#00205B] hover:bg-slate-50 text-xs font-bold cursor-pointer whitespace-nowrap"
+              className="tactile-press px-4 py-2 rounded-full border border-[#0B1A5C] text-[#0B1A5C] hover:bg-slate-50 text-xs font-bold cursor-pointer whitespace-nowrap"
             >
               Queue Weekly Digest
             </button>
@@ -533,7 +533,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
               type="button"
               disabled={busyAction === 'run_jobs'}
               onClick={() => void runAction('run_jobs')}
-              className="tactile-press inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#F2A900] hover:bg-[#FFE264] text-[#00205B] text-xs font-extrabold cursor-pointer whitespace-nowrap"
+              className="tactile-press inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#D4F53C] hover:bg-[#D4F53C] text-[#0B1A5C] text-xs font-extrabold cursor-pointer whitespace-nowrap"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
               <span>{busyAction === 'run_jobs' ? 'Processing...' : 'Process Pending Jobs'}</span>
@@ -542,13 +542,13 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
         </div>
 
         {data.jobs.length === 0 ? (
-          <div className="p-8 text-center text-xs text-[#00205B]/70">
+          <div className="p-8 text-center text-xs text-[#0B1A5C]/70">
             Background queue is clear. Certificate completions, weekly digests, and scheduled backups enqueue here automatically.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-[#00205B]/70 uppercase tracking-wider">
+              <thead className="bg-slate-50 text-[#0B1A5C]/70 uppercase tracking-wider">
                 <tr>
                   <th className="px-5 py-3 font-bold">Job Type</th>
                   <th className="px-5 py-3 font-bold">Status</th>
@@ -569,7 +569,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
                             ? 'text-[#15803D]'
                             : job.status === 'dead_letter'
                               ? 'text-[#DC2626]'
-                              : 'text-[#D97706]'
+                              : 'text-[#2F5BFF]'
                         }
                       >
                         {job.status.replace('_', ' ')}
@@ -578,10 +578,10 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
                     <td className="px-5 py-3 font-mono tabular-nums">
                       {job.attempts} / {job.maxAttempts}
                     </td>
-                    <td className="px-5 py-3 text-[#00205B]/70 max-w-xs truncate">
+                    <td className="px-5 py-3 text-[#0B1A5C]/70 max-w-xs truncate">
                       {job.lastError || '—'}
                     </td>
-                    <td className="px-5 py-3 font-mono tabular-nums text-[#00205B]/70">
+                    <td className="px-5 py-3 font-mono tabular-nums text-[#0B1A5C]/70">
                       {new Date(job.updatedAt).toLocaleString()}
                     </td>
                     <td className="px-5 py-3 text-right">
@@ -589,7 +589,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
                         <button
                           type="button"
                           onClick={() => void runAction('retry_job', { jobId: job.id })}
-                          className="text-[#003087] font-bold hover:underline cursor-pointer"
+                          className="text-[#0B1A5C] font-bold hover:underline cursor-pointer"
                         >
                           Retry Now
                         </button>
@@ -605,21 +605,21 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
 
       {/* 4. Structured Error Tracker & Inbound Webhook Audit */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <section className="rounded-2xl bg-white text-[#00205B] border border-slate-200 overflow-hidden">
+        <section className="rounded-2xl bg-white text-[#0B1A5C] border border-slate-200 overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
             <div>
               <h3 className="text-base font-extrabold">Error Tracking Log</h3>
-              <p className="text-xs text-[#00205B]/65">
+              <p className="text-xs text-[#0B1A5C]/65">
                 {unresolvedErrors.length} unresolved exceptions
               </p>
             </div>
-            <span className="text-xs font-mono tabular-nums text-[#003087]">
+            <span className="text-xs font-mono tabular-nums text-[#0B1A5C]">
               Sanitized &amp; Correlated
             </span>
           </div>
 
           {data.errors.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#00205B]/70">
+            <div className="p-8 text-center text-xs text-[#0B1A5C]/70">
               No server exceptions recorded in this session.
             </div>
           ) : (
@@ -634,23 +634,23 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
                             ? 'text-[#15803D]'
                             : err.severity === 'critical'
                               ? 'text-[#DC2626]'
-                              : 'text-[#D97706]'
+                              : 'text-[#2F5BFF]'
                         }`}
                       >
                         {err.resolved ? 'Resolved' : err.severity}
                       </span>
-                      <span className="font-mono text-[11px] text-[#00205B]/60">
+                      <span className="font-mono text-[11px] text-[#0B1A5C]/60">
                         {err.requestId}
                       </span>
                     </div>
-                    <p className="mt-1 font-bold text-[#00205B]">{err.route}</p>
-                    <p className="mt-0.5 text-[#00205B]/75 break-words">{err.errorMessage}</p>
+                    <p className="mt-1 font-bold text-[#0B1A5C]">{err.route}</p>
+                    <p className="mt-0.5 text-[#0B1A5C]/75 break-words">{err.errorMessage}</p>
                   </div>
                   {!err.resolved && (
                     <button
                       type="button"
                       onClick={() => void runAction('resolve_error', { errorId: err.id })}
-                      className="text-[11px] font-bold text-[#003087] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                      className="text-[11px] font-bold text-[#0B1A5C] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       Resolve
                     </button>
@@ -661,17 +661,17 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
           )}
         </section>
 
-        <section className="rounded-2xl bg-white text-[#00205B] border border-slate-200 overflow-hidden">
+        <section className="rounded-2xl bg-white text-[#0B1A5C] border border-slate-200 overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Webhook className="w-4 h-4 text-[#003087]" />
+              <Webhook className="w-4 h-4 text-[#0B1A5C]" />
               <h3 className="text-base font-extrabold">Verified Webhook Ledger</h3>
             </div>
-            <span className="text-xs text-[#00205B]/65">Replay-protected</span>
+            <span className="text-xs text-[#0B1A5C]/65">Replay-protected</span>
           </div>
 
           {data.webhooks.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#00205B]/70">
+            <div className="p-8 text-center text-xs text-[#0B1A5C]/70">
               No inbound provider webhooks received yet. Signed POSTs to /api/webhooks/notifications appear here.
             </div>
           ) : (
@@ -679,10 +679,10 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
               {data.webhooks.map((wh) => (
                 <div key={wh.id} className="p-4 flex items-center justify-between gap-3 text-xs">
                   <div className="min-w-0">
-                    <p className="font-bold text-[#00205B]">
+                    <p className="font-bold text-[#0B1A5C]">
                       {wh.provider} · {wh.eventType}
                     </p>
-                    <p className="mt-0.5 font-mono text-[11px] text-[#00205B]/65 truncate">
+                    <p className="mt-0.5 font-mono text-[11px] text-[#0B1A5C]/65 truncate">
                       {wh.providerEventId}
                     </p>
                   </div>
@@ -693,12 +693,12 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
                           ? 'text-[#15803D]'
                           : wh.status === 'rejected'
                             ? 'text-[#DC2626]'
-                            : 'text-[#D97706]'
+                            : 'text-[#2F5BFF]'
                       }`}
                     >
                       {wh.status}
                     </span>
-                    <p className="font-mono text-[11px] text-[#00205B]/60 tabular-nums">
+                    <p className="font-mono text-[11px] text-[#0B1A5C]/60 tabular-nums">
                       {new Date(wh.receivedAt).toLocaleTimeString()}
                     </p>
                   </div>
@@ -710,11 +710,11 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
       </div>
 
       {/* 5. Backups & Point-in-Time Rollback Manager */}
-      <section className="rounded-2xl bg-white text-[#00205B] border border-slate-200 overflow-hidden">
+      <section className="rounded-2xl bg-white text-[#0B1A5C] border border-slate-200 overflow-hidden">
         <div className="px-6 py-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#003087]">
-              <HardDrive className="w-4 h-4 text-[#F2A900]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B1A5C]">
+              <HardDrive className="w-4 h-4 text-[#2F5BFF]" />
               <span>Database Backups &amp; Reversible Rollback</span>
             </div>
             <h2 className="mt-1 text-lg font-extrabold">
@@ -729,13 +729,13 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
               onChange={(e) => setBackupLabel(e.target.value)}
               placeholder="Optional snapshot label..."
               aria-label="Backup snapshot label"
-              className="h-10 px-3.5 rounded-xl border border-slate-300 text-xs text-[#00205B] w-56"
+              className="h-10 px-3.5 rounded-xl border border-slate-300 text-xs text-[#0B1A5C] w-56"
             />
             <button
               type="button"
               disabled={busyAction === 'create_backup'}
               onClick={() => void runAction('create_backup', { label: backupLabel })}
-              className="tactile-press px-5 py-2.5 rounded-full bg-[#F2A900] hover:bg-[#FFE264] text-[#00205B] text-xs font-extrabold cursor-pointer whitespace-nowrap"
+              className="tactile-press px-5 py-2.5 rounded-full bg-[#D4F53C] hover:bg-[#D4F53C] text-[#0B1A5C] text-xs font-extrabold cursor-pointer whitespace-nowrap"
             >
               {busyAction === 'create_backup' ? 'Creating...' : 'Create Backup Snapshot'}
             </button>
@@ -743,13 +743,13 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
         </div>
 
         {data.backups.length === 0 ? (
-          <div className="p-8 text-center text-xs text-[#00205B]/70">
+          <div className="p-8 text-center text-xs text-[#0B1A5C]/70">
             No snapshots created yet. Click &ldquo;Create Backup Snapshot&rdquo; above before running migrations or bulk edits.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-[#00205B]/70 uppercase tracking-wider">
+              <thead className="bg-slate-50 text-[#0B1A5C]/70 uppercase tracking-wider">
                 <tr>
                   <th className="px-5 py-3 font-bold">Label</th>
                   <th className="px-5 py-3 font-bold">Schema</th>
@@ -761,13 +761,13 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
               <tbody className="divide-y divide-slate-200">
                 {data.backups.map((bak) => (
                   <tr key={bak.id} className="hover:bg-slate-50">
-                    <td className="px-5 py-3.5 font-bold text-[#00205B]">{bak.label}</td>
+                    <td className="px-5 py-3.5 font-bold text-[#0B1A5C]">{bak.label}</td>
                     <td className="px-5 py-3.5 font-mono tabular-nums">v{bak.schemaVersion}</td>
-                    <td className="px-5 py-3.5 font-mono tabular-nums text-[#00205B]/80">
+                    <td className="px-5 py-3.5 font-mono tabular-nums text-[#0B1A5C]/80">
                       {bak.rowCounts.enrollments} enr · {bak.rowCounts.milestones} mil ·{' '}
                       {bak.rowCounts.certificates} cert
                     </td>
-                    <td className="px-5 py-3.5 font-mono tabular-nums text-[#00205B]/70">
+                    <td className="px-5 py-3.5 font-mono tabular-nums text-[#0B1A5C]/70">
                       {new Date(bak.createdAt).toLocaleString()}
                     </td>
                     <td className="px-5 py-3.5 text-right">
@@ -776,7 +776,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
                           type="button"
                           onClick={() => void handleDownloadSnapshot(bak.id)}
                           disabled={busyAction === `download_${bak.id}`}
-                          className="inline-flex items-center gap-1 font-bold text-[#003087] hover:underline cursor-pointer whitespace-nowrap"
+                          className="inline-flex items-center gap-1 font-bold text-[#0B1A5C] hover:underline cursor-pointer whitespace-nowrap"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>Export JSON</span>
@@ -797,7 +797,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
                             <button
                               type="button"
                               onClick={() => setConfirmRollbackId(null)}
-                              className="text-[#00205B]/70 hover:underline cursor-pointer"
+                              className="text-[#0B1A5C]/70 hover:underline cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -806,7 +806,7 @@ export function AdminOperationsPanel({ bearerToken }: AdminOperationsPanelProps)
                           <button
                             type="button"
                             onClick={() => setConfirmRollbackId(bak.id)}
-                            className="inline-flex items-center gap-1 font-bold text-[#D97706] hover:underline cursor-pointer whitespace-nowrap"
+                            className="inline-flex items-center gap-1 font-bold text-[#2F5BFF] hover:underline cursor-pointer whitespace-nowrap"
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
                             <span>Rollback</span>

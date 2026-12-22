@@ -85,7 +85,7 @@ export function CourseHeroImagePreview({
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           data-testid="course-hero-image-trigger"
-          className="group relative block aspect-[4/3] w-full bg-[#0056D2] overflow-hidden cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE264] focus-visible:ring-inset"
+          className="group relative block aspect-[4/3] w-full bg-[#2F5BFF] overflow-hidden cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4F53C] focus-visible:ring-inset"
         >
           <CourseCoverImage
             src={src}
@@ -96,8 +96,8 @@ export function CourseHeroImagePreview({
             sizes="(max-width: 1024px) 100vw, 480px"
             priority
           />
-          <span className="z-30 absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/95 border border-slate-200 text-xs font-semibold text-[#0F172A] shadow-sm transition-transform duration-200 group-hover:scale-[1.03]">
-            <Maximize2 className="w-3.5 h-3.5 text-[#0056D2] shrink-0" />
+          <span className="z-30 absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/95 border border-slate-200 text-xs font-semibold text-[#0B0F14] shadow-sm transition-transform duration-200 group-hover:scale-[1.03]">
+            <Maximize2 className="w-3.5 h-3.5 text-[#2F5BFF] shrink-0" />
             <span>Expand Image</span>
             <span className="sr-only">— full-size cover preview for {courseTitle}</span>
           </span>
@@ -106,19 +106,19 @@ export function CourseHeroImagePreview({
         {outcome && (
           <div className="p-5 border-t border-slate-200 grid grid-cols-2 gap-4 bg-white">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#5B6B82]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#5A6B84]">
                 Target Career Role
               </p>
-              <p className="mt-1 text-sm font-bold text-[#0F172A] flex items-center gap-1.5">
-                <Briefcase className="w-3.5 h-3.5 text-[#0056D2] shrink-0" />
+              <p className="mt-1 text-sm font-bold text-[#0B0F14] flex items-center gap-1.5">
+                <Briefcase className="w-3.5 h-3.5 text-[#2F5BFF] shrink-0" />
                 <span>{outcome.roleTitle}</span>
               </p>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#475569]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#46536A]">
                 Suggested Pace
               </p>
-              <p className="mt-1 text-base font-extrabold text-[#0056D2] tabular-nums">
+              <p className="mt-1 text-base font-extrabold text-[#2F5BFF] tabular-nums">
                 {outcome.completionWeeks}
               </p>
             </div>
@@ -149,11 +149,11 @@ export function CourseHeroImagePreview({
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl rounded-2xl overflow-hidden border border-white/20 bg-[#00153D] shadow-2xl"
+              className="w-full max-w-4xl rounded-2xl overflow-hidden border border-white/20 bg-[#0B0F14] shadow-2xl"
             >
-              <div className="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-4 bg-[#00205B]">
+              <div className="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-4 bg-[#0B1A5C]">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[#FFE264] truncate">
+                  <p className="text-xs font-semibold text-[#D4F53C] truncate">
                     {courseTrack} · {courseLevel}
                   </p>
                   <h2
@@ -170,14 +170,14 @@ export function CourseHeroImagePreview({
                   onClick={handleClose}
                   aria-label="Close image preview"
                   data-testid="course-image-lightbox-close"
-                  className="tactile-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2A900]"
+                  className="tactile-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4F53C]"
                 >
                   <X className="w-4 h-4" />
                   <span>Close</span>
                 </button>
               </div>
 
-              <div className="relative w-full aspect-[4/3] max-h-[72dvh] bg-[#0056D2]">
+              <div className="relative w-full aspect-[4/3] max-h-[72dvh] bg-[#2F5BFF]">
                 <CourseCoverImage
                   src={src}
                   alt={alt}
@@ -189,14 +189,14 @@ export function CourseHeroImagePreview({
                 />
               </div>
 
-              <div className="px-5 py-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 bg-[#00205B]">
+              <div className="px-5 py-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 bg-[#0B1A5C]">
                 <p className="text-xs text-white/75">
                   Press <span className="font-mono text-white">Esc</span> or click outside to close preview
                 </p>
                 <Link
                   href={previewHref}
                   onClick={() => setIsOpen(false)}
-                  className="tactile-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F2A900] hover:bg-[#FFE264] text-[#00205B] text-xs font-bold whitespace-nowrap"
+                  className="tactile-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D4F53C] hover:bg-[#D4F53C] text-[#0B1A5C] text-xs font-bold whitespace-nowrap"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>Try Lesson 1 Free</span>

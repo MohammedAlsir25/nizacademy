@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE_DESCRIPTION,
     start_url: '/',
     display: 'standalone',
-    background_color: '#00205B',
-    theme_color: '#00205B',
+    background_color: '#0B1A5C',
+    theme_color: '#0B1A5C',
     icons: [
       {
         src: '/icon.svg',
@@ -22,7 +22,7 @@ export default function manifest(): MetadataRoute.Manifest {
         type: 'image/png',
       },
       {
-        src: '/brand/apex-academy-badge-midnight.svg',
+        src: '/icon.svg',
         sizes: '512x512',
         type: 'image/svg+xml',
       },

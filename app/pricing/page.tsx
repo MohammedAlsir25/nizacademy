@@ -6,16 +6,16 @@ import { PRICING_PLANS } from '@/lib/pricing';
 import BoxLoader from '@/components/ui/box-loader';
 
 const PRICING_DESCRIPTION =
-  'Apex Plus founding prices: 109 AED ($29) for 31 days or 549 AED ($149) for 366 days, all 14 courses. 7-day free trial, no card upfront, nothing auto-renews.';
+  'NiZ Plus founding prices: 109 AED ($29) for 31 days or 549 AED ($149) for 366 days, all 14 courses. 7-day free trial, no card upfront, nothing auto-renews.';
 
 export const metadata: Metadata = {
-  title: 'Apex Plus & Pricing',
+  title: 'NiZ Plus & Pricing',
   description: PRICING_DESCRIPTION,
   alternates: {
     canonical: '/pricing',
   },
   openGraph: {
-    title: 'Apex Plus & Pricing | Apex Academy',
+    title: 'NiZ Plus & Pricing | NiZ Academy',
     description: PRICING_DESCRIPTION,
     url: '/pricing',
     type: 'website',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Apex Plus & Pricing | Apex Academy',
+    title: 'NiZ Plus & Pricing | NiZ Academy',
     description: PRICING_DESCRIPTION,
     images: [SITE_OG_IMAGE.url],
   },
@@ -34,7 +34,7 @@ export default function PricingPage() {
   const offerCatalog = {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
-    name: 'Apex Academy plans',
+    name: 'NiZ Academy plans',
     url: `${baseUrl}/pricing`,
     itemListElement: Object.values(PRICING_PLANS)
       .filter((plan) => plan.publiclyAvailable !== false)
@@ -52,7 +52,7 @@ export default function PricingPage() {
   };
   return (
     <>
-      <h1 className="sr-only">Apex Academy pricing and Apex Plus plans</h1>
+      <h1 className="sr-only">NiZ Academy pricing and NiZ Plus plans</h1>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -68,7 +68,7 @@ export const INCLUDED_TEMPLATES: IncludedTemplate[] = [
       'A ready-made structure covering the problem, how you handled edge cases, your score and your skills — filled in during Lesson 12.',
     previewTitle: 'FINAL-PROJECT-CASE-STUDY.md',
     previewSnippet: `# Expense & Telemetry CLI — Production Case Study
-> Verified via Apex Academy · Pass mark: 80/100 or more
+> Verified via NiZ Academy · Pass mark: 80/100 or more
 
 ## 1. Architecture & System Overview
 Summarize how Lessons 1–11 come together into the finished project...
@@ -79,7 +79,7 @@ Summarize how Lessons 1–11 come together into the finished project...
 
 ## 3. Finished Work & Live Repository
 - Repository / Live Demo: https://github.com/...
-- Credential Lookup ID: APEX-2026-...`,
+- Credential Lookup ID: NIZ-2027-...`,
   },
   {
     id: 'rubric_preflight',
@@ -107,14 +107,14 @@ Pass mark: 80/100 or more to earn your verified certificate.`,
     description:
       'A ready-to-paste LinkedIn post and short summary with your score, your finished work, and your certificate check link.',
     previewTitle: 'EMPLOYER-PROOF-SCRIPT.txt',
-    previewSnippet: `I just finished my verified final project at Apex Academy:
+    previewSnippet: `I just finished my verified final project at NiZ Academy:
 "Production Expense Tracker CLI & Automated Test Suite" (SAMPLE score: 88/100).
 
 Instead of passive multiple-choice quizzes, I built the project lesson by
 lesson and it was assessed by a structured self-check against a published 100-point rubric.
 
 See the finished work and check the certificate here:
-https://apexacademy-app.vercel.app/verify?code=APEX-2026-PYTH-...`,
+https://nizacademy.com/verify?code=NIZ-2027-PYTH-...`,
   },
 ];
 
@@ -126,7 +126,7 @@ export const CAPSTONE_SHIP_GUARANTEE = {
   conditions: [
     'Try the free lessons first (Lesson 1 with no sign-up, Lessons 2–3 with a free account) so you can check the course fits you before paying.',
     'Complete all 12 lessons and submit your Lesson 12 final-project summary within 30 days of purchase.',
-    'If your score is below 80/100, email hello.apexacademyofficial@gmail.com with your course name and score; we reply by email with feedback on the missed criteria so you can revise and resubmit. No refund is included in this promise.',
+    'If your score is below 80/100, email hello@nizacademy.com with your course name and score; we reply by email with feedback on the missed criteria so you can revise and resubmit. No refund is included in this promise.',
   ],
 };
 
@@ -230,7 +230,7 @@ export function buildCapstoneReadmeMarkdown(input: {
   return `# ${input.capstoneTitle}
 
 > **Course:** ${input.courseTitle} (${input.track})  
-> **Program:** Apex Academy Project-Based Course${
+> **Program:** NiZ Academy Project-Based Course${
     input.rubricScore !== undefined ? `  \n> **Score:** ${input.rubricScore}/100` : ''
   }${
     input.verificationCode
@@ -261,7 +261,7 @@ ${rubricList}
 - **Live Repository / Demo URL:** ${input.artifactUrl?.trim() || 'https://github.com/your-handle/your-capstone-repo'}
 - **Public Verification Registry:** ${
     input.verificationCode
-      ? `Verify ID \`${input.verificationCode}\` in Apex Academy Certificates`
+      ? `Verify ID \`${input.verificationCode}\` in NiZ Academy Certificates`
       : 'Issued automatically upon passing the Module 12 scoring checklist (>= 80/100)'
   }
 `;
@@ -312,9 +312,9 @@ export function buildEmployerSharePost(input: {
   verifyUrl?: string;
 }): string {
   const verifyTarget =
-    input.verifyUrl || `https://apexacademy-app.vercel.app/verify?code=${encodeURIComponent(input.verificationCode)}`;
+    input.verifyUrl || `https://nizacademy.com/verify?code=${encodeURIComponent(input.verificationCode)}`;
 
-  return `I just finished my verified ${input.track} final project through Apex Academy:
+  return `I just finished my verified ${input.track} final project through NiZ Academy:
 
 Project: ${input.capstoneTitle}
 Course: ${input.courseTitle}

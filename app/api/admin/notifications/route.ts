@@ -37,7 +37,7 @@ function buildSamplePreviews(appUrl: string) {
       track: 'Software Engineering',
       capstoneTitle: 'Production CLI Telemetry & Expense Pipeline',
       rubricScore: 96,
-      verificationCode: 'APEX-2026-PY48K2',
+      verificationCode: 'NIZ-2027-PY48K2',
       appUrl,
     }),
     weekly_streak: renderWeeklyStreakEmail({

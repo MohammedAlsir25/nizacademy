@@ -173,42 +173,42 @@ export function CourseCatalog({
   return (
     <section
       id="catalog"
-      className={variant === 'featured' ? 'apex-section bg-[#F8FAFC]' : 'py-8 md:py-10 bg-[#F8FAFC]'}
+      className={variant === 'featured' ? 'apex-section bg-[#FFFFFF]' : 'py-8 md:py-10 bg-[#FFFFFF]'}
     >
       <div className="apex-container">
         {/* Catalog Header + Search & Saved Filter */}
         <ScrollReveal>
           <div className={`flex flex-col lg:flex-row lg:items-end justify-between gap-4 ${variant === 'featured' ? 'mb-6' : 'mb-5'}`}>
             <div>
-              <p className="text-xs font-semibold tracking-[0.06em] uppercase text-[#0056D2]">
+              <p className="text-xs font-semibold tracking-[0.06em] uppercase text-[#2F5BFF]">
                 {variant === 'featured'
                   ? '14 courses · 3 pathways'
                   : TAXONOMY_SUMMARY}
               </p>
               {variant === 'featured' ? (
-                <h2 className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-[#0F172A]">
+                <h2 className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-[#0B0F14]">
                   Explore Courses by Pathway
                 </h2>
               ) : (
-                <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-[#0F172A]">
+                <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-[#0B0F14]">
                   Explore Every Project-Based Course
                 </h1>
               )}
-              <p className="mt-2 max-w-2xl text-sm text-[#475569] leading-relaxed">
+              <p className="mt-2 max-w-2xl text-sm text-[#46536A] leading-relaxed">
                 {TAXONOMY_SUMMARY}. A pathway is a group of related courses;
                 completing every course in a pathway earns its diploma. {COURSE_FORMAT_NOTE}
               </p>
-              <p className="mt-2 max-w-2xl text-xs text-[#475569] leading-relaxed">
-                <strong className="text-[#0F172A]">Beginner:</strong>{' '}
+              <p className="mt-2 max-w-2xl text-xs text-[#46536A] leading-relaxed">
+                <strong className="text-[#0B0F14]">Beginner:</strong>{' '}
                 {LEVEL_DESCRIPTIONS.Beginner}{' '}
-                <strong className="text-[#0F172A]">Intermediate:</strong>{' '}
+                <strong className="text-[#0B0F14]">Intermediate:</strong>{' '}
                 {LEVEL_DESCRIPTIONS.Intermediate}
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <div className="relative flex-1 sm:flex-initial">
-                <Search className="w-4 h-4 text-[#5B6B82] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#5A6B84] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={searchQuery}
@@ -216,14 +216,14 @@ export function CourseCatalog({
                   placeholder="Search courses, skills, final projects..."
                   aria-label="Search courses"
                   data-testid="catalog-search-input"
-                  className="w-full sm:w-64 min-h-[44px] pl-10 pr-9 py-2 rounded-xl bg-white border border-slate-200 text-sm text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none focus:border-[#0056D2] transition-colors shadow-xs"
+                  className="w-full sm:w-64 min-h-[44px] pl-10 pr-9 py-2 rounded-xl bg-white border border-slate-200 text-sm text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none focus:border-[#2F5BFF] transition-colors shadow-xs"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear course search"
-                    className="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full hover:bg-slate-100 text-[#5B6B82] flex items-center justify-center cursor-pointer"
+                    className="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full hover:bg-slate-100 text-[#5A6B84] flex items-center justify-center cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -235,7 +235,7 @@ export function CourseCatalog({
                   value={selectedLevel}
                   onChange={(e) => setSelectedLevel(e.target.value as 'All' | SkillLevel)}
                   aria-label="Filter by skill level"
-                  className="tactile-press min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm text-[#0F172A] focus:outline-none focus:border-[#0056D2] cursor-pointer shadow-xs"
+                  className="tactile-press min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm text-[#0B0F14] focus:outline-none focus:border-[#2F5BFF] cursor-pointer shadow-xs"
                 >
                   <option value="All">All Levels</option>
                   <option value="Beginner">{LEVEL_SHORT_LABELS.Beginner}</option>
@@ -252,14 +252,14 @@ export function CourseCatalog({
                     data-testid="catalog-saved-filter"
                     className={`tactile-press min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors shadow-xs ${
                       savedOnly
-                        ? 'bg-[#FFFBEB] border-[#F2A900] text-[#92400E]'
-                        : 'bg-white border-slate-200 text-[#334155] hover:border-[#0056D2] hover:text-[#0056D2]'
+                        ? 'bg-[#FBFEEF] border-[#D4F53C] text-[#0B1A5C]'
+                        : 'bg-white border-slate-200 text-[#2A3444] hover:border-[#2F5BFF] hover:text-[#2F5BFF]'
                     }`}
                   >
                     <Bookmark
                       className={`w-3.5 h-3.5 ${
                         savedOnly || bookmarkedCourseIds.length > 0
-                          ? 'fill-[#D97706] text-[#D97706]'
+                          ? 'fill-[#2F5BFF] text-[#2F5BFF]'
                           : ''
                       }`}
                     />
@@ -273,7 +273,7 @@ export function CourseCatalog({
               {variant === 'featured' && (
                 <Link
                   href="/courses"
-                  className="tactile-press min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#0056D2] border border-slate-200 hover:border-[#0056D2] text-[#0F172A] hover:text-white text-xs font-bold whitespace-nowrap transition-colors shadow-xs"
+                  className="tactile-press min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#2F5BFF] border border-slate-200 hover:border-[#2F5BFF] text-[#0B0F14] hover:text-white text-xs font-bold whitespace-nowrap transition-colors shadow-xs"
                 >
                   <span>All {COURSE_CATALOG.length}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -288,20 +288,20 @@ export function CourseCatalog({
           <div className="flex items-center justify-between gap-3 mb-2.5">
             <AttentionPulse changeKey={`${selectedTrack}-${selectedLevel}-${searchQuery}-${filteredCourses.length}`}>
               <p
-                className="text-xs font-semibold text-[#475569] tabular-nums"
+                className="text-xs font-semibold text-[#46536A] tabular-nums"
                 data-testid="catalog-result-count"
               >
                 {isCuratedThreeMode ? (
                   <>
-                    <strong className="text-[#0F172A]">3</strong> curated picks in{' '}
-                    <strong className="text-[#0056D2]">{selectedTrack}</strong> ·{' '}
-                    <span className="font-normal text-[#5B6B82]">{JAM_CURATION_NOTE}</span>
+                    <strong className="text-[#0B0F14]">3</strong> curated picks in{' '}
+                    <strong className="text-[#2F5BFF]">{selectedTrack}</strong> ·{' '}
+                    <span className="font-normal text-[#5A6B84]">{JAM_CURATION_NOTE}</span>
                   </>
                 ) : (
                   <>
-                    Showing <strong className="text-[#0F172A]"><RollingNumber value={displayedCourses.length} /></strong>{' '}
+                    Showing <strong className="text-[#0B0F14]"><RollingNumber value={displayedCourses.length} /></strong>{' '}
                     {displayedCourses.length === 1 ? 'matching course' : 'matching courses'} across{' '}
-                    <strong className="text-[#0056D2]">{selectedTrack}</strong>
+                    <strong className="text-[#2F5BFF]">{selectedTrack}</strong>
                   </>
                 )}
               </p>
@@ -323,22 +323,22 @@ export function CourseCatalog({
                   data-testid={`track-shelf-card-${item.track}`}
                   className={`tactile-press relative h-full text-left rounded-2xl p-4 border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#EFF6FF] border-[#0056D2] shadow-xs'
-                      : 'bg-white border-slate-200 hover:border-[#0056D2]/50'
+                      ? 'bg-[#EEF2FF] border-[#2F5BFF] shadow-xs'
+                      : 'bg-white border-slate-200 hover:border-[#2F5BFF]/50'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px] font-bold tabular-nums">
-                    <span className={active ? 'text-[#0056D2]' : 'text-[#475569]'}>
+                    <span className={active ? 'text-[#2F5BFF]' : 'text-[#46536A]'}>
                       <RollingNumber value={item.count} /> Courses · {formatDuration(item.totalMinutes)}
                     </span>
-                    <span className="text-[#475569]">
+                    <span className="text-[#46536A]">
                       {item.totalLessons} Lessons
                     </span>
                   </div>
-                  <p className="mt-1.5 text-xs sm:text-[13px] font-extrabold text-[#0F172A] leading-snug">
+                  <p className="mt-1.5 text-xs sm:text-[13px] font-extrabold text-[#0B0F14] leading-snug">
                     {item.track}
                   </p>
-                  <p className="mt-1 text-[11px] text-[#5B6B82] leading-relaxed">
+                  <p className="mt-1 text-[11px] text-[#5A6B84] leading-relaxed">
                     {item.tagline}
                   </p>
                 </button>
@@ -366,15 +366,15 @@ export function CourseCatalog({
                 onClick={() => setSelectedTrack(track)}
                 className={`tactile-press relative min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer border transition-colors ${
                   active
-                    ? 'bg-[#0056D2] border-[#0056D2] text-white shadow-[0_6px_16px_rgba(0,86,210,0.2)]'
-                    : 'bg-white text-[#0F172A] hover:text-[#0056D2] border-slate-300 hover:border-[#0056D2]'
+                    ? 'bg-[#2F5BFF] border-[#2F5BFF] text-white shadow-[0_6px_16px_rgba(47,91,255,0.2)]'
+                    : 'bg-white text-[#0B0F14] hover:text-[#2F5BFF] border-slate-300 hover:border-[#2F5BFF]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId={`catalog-track-pill-${variant}`}
                     transition={SPRING_CRITICALLY_DAMPED}
-                    className="absolute inset-0 rounded-[11px] bg-[#0056D2]"
+                    className="absolute inset-0 rounded-[11px] bg-[#2F5BFF]"
                   />
                 )}
                 <span className="relative z-10">{track}</span>
@@ -390,13 +390,13 @@ export function CourseCatalog({
         {/* Responsive course grid: full card text at every width, no carousel truncation */}
         {displayedCourses.length === 0 ? (
           <div className="rounded-2xl bg-white border border-dashed border-slate-300 px-6 py-12 text-center shadow-sm">
-            <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#EFF6FF] text-[#0056D2]"><SearchX className="h-5 w-5" aria-hidden="true" /></span>
-            <p className="text-lg font-bold text-[#0F172A]">
+            <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#EEF2FF] text-[#2F5BFF]"><SearchX className="h-5 w-5" aria-hidden="true" /></span>
+            <p className="text-lg font-bold text-[#0B0F14]">
               {savedOnly && bookmarkedCourseIds.length === 0
                 ? 'No saved courses yet'
                 : 'No courses match your current filters'}
             </p>
-            <p className="mt-2 text-sm text-[#475569] max-w-md mx-auto">
+            <p className="mt-2 text-sm text-[#46536A] max-w-md mx-auto">
               {savedOnly && bookmarkedCourseIds.length === 0
                 ? 'Click the bookmark button on any course card to shortlist courses you want to revisit.'
                 : 'Clear your search query or switch back to All Pathways to view the full academy catalog.'}
@@ -409,7 +409,7 @@ export function CourseCatalog({
                 setSearchQuery('');
                 setSavedOnly(false);
               }}
-              className="tactile-press mt-6 min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-sm font-bold cursor-pointer"
+              className="tactile-press mt-6 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-sm font-bold cursor-pointer"
             >
               Reset Filters
             </button>
@@ -452,14 +452,14 @@ export function CourseCatalog({
                         }
                         router.push(`/courses/${course.slug}`);
                       }}
-                      className="h-full w-full flex flex-col justify-between rounded-2xl bg-white text-[#0F172A] border border-slate-200 overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.05)] hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(0,86,210,0.12)] hover:border-[#0056D2]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0056D2] transition-all cursor-pointer"
+                      className="h-full w-full flex flex-col justify-between rounded-2xl bg-white text-[#0B0F14] border border-slate-200 overflow-hidden shadow-[0_8px_24px_rgba(11,15,20,0.05)] hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(47,91,255,0.12)] hover:border-[#2F5BFF]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5BFF] transition-all cursor-pointer"
                     >
                       {/* Top Landscape Course Cover Link + Sibling Bookmark Button */}
-                      <div className="relative aspect-[4/3] shrink-0 w-full bg-[#0056D2] overflow-hidden">
+                      <div className="relative aspect-[4/3] shrink-0 w-full bg-[#2F5BFF] overflow-hidden">
                         <Link
                           href={`/courses/${course.slug}`}
                           data-testid={`course-card-image-link-${course.id}`}
-                          className="group/thumb relative block h-full w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE264] focus-visible:ring-inset"
+                          className="group/thumb relative block h-full w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4F53C] focus-visible:ring-inset"
                         >
                           <CourseCoverImage
                             src={thumb}
@@ -482,15 +482,15 @@ export function CourseCatalog({
                                 : `Save ${course.title} to bookmarks`
                             }
                             data-testid={`bookmark-course-${course.id}`}
-                            className={`tactile-press absolute top-2.5 right-2.5 z-30 w-11 h-11 rounded-full flex items-center justify-center border shadow-sm cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2A900] focus-visible:ring-offset-2 ${
+                            className={`tactile-press absolute top-2.5 right-2.5 z-30 w-11 h-11 rounded-full flex items-center justify-center border shadow-sm cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4F53C] focus-visible:ring-offset-2 ${
                               isBookmarked
-                                ? 'bg-[#FFFBEB] border-[#F2A900] text-[#92400E]'
-                                : 'bg-white/95 hover:bg-white border-slate-200 text-[#334155]'
+                                ? 'bg-[#FBFEEF] border-[#D4F53C] text-[#0B1A5C]'
+                                : 'bg-white/95 hover:bg-white border-slate-200 text-[#2A3444]'
                             }`}
                           >
                             <Bookmark
                               className={`w-4 h-4 ${
-                                isBookmarked ? 'fill-[#D97706] text-[#D97706]' : ''
+                                isBookmarked ? 'fill-[#2F5BFF] text-[#2F5BFF]' : ''
                               }`}
                             />
                           </button>
@@ -498,7 +498,7 @@ export function CourseCatalog({
 
                         {/* Daylight Frosted Glass Circular Progress Indicator */}
                         {enrollment && !certificate && (
-                          <div className="pointer-events-none absolute bottom-2.5 right-2.5 z-30 glass-daylight-chip text-[#0F172A] px-2.5 py-1 rounded-full flex items-center gap-2 shadow-sm">
+                          <div className="pointer-events-none absolute bottom-2.5 right-2.5 z-30 glass-daylight-chip text-[#0B0F14] px-2.5 py-1 rounded-full flex items-center gap-2 shadow-sm">
                             <svg
                               className="w-4 h-4 -rotate-90"
                               viewBox="0 0 36 36"
@@ -512,7 +512,7 @@ export function CourseCatalog({
                                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                               />
                               <path
-                                className="text-[#0056D2]"
+                                className="text-[#2F5BFF]"
                                 strokeDasharray={`${percentComplete}, 100`}
                                 strokeWidth="4"
                                 strokeLinecap="round"
@@ -521,7 +521,7 @@ export function CourseCatalog({
                                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                               />
                             </svg>
-                            <span className="text-[11px] font-extrabold tabular-nums text-[#0F172A]">
+                            <span className="text-[11px] font-extrabold tabular-nums text-[#0B0F14]">
                               {percentComplete}%
                             </span>
                           </div>
@@ -531,8 +531,8 @@ export function CourseCatalog({
                       {/* Metadata, Title & Primary CTA */}
                       <div className="flex-1 flex flex-col justify-between min-h-0">
                         <div className="p-3.5 min-w-0">
-                            <p className="text-[11px] font-semibold text-[#5B6B82] tabular-nums leading-relaxed">
-                              <span className="text-[#0056D2]">{course.level}</span>
+                            <p className="text-[11px] font-semibold text-[#5A6B84] tabular-nums leading-relaxed">
+                              <span className="text-[#2F5BFF]">{course.level}</span>
                               <span aria-hidden="true"> · </span>
                               <span>{formatDuration(courseDurationMinutes(course))}</span>
                               <span aria-hidden="true"> · </span>
@@ -540,33 +540,33 @@ export function CourseCatalog({
                             </p>
 
                             {variant === 'full' ? (
-                              <h2 className="mt-1 text-sm sm:text-[15px] font-extrabold tracking-[-0.015em] text-[#0F172A] leading-snug">
+                              <h2 className="mt-1 text-sm sm:text-[15px] font-extrabold tracking-[-0.015em] text-[#0B0F14] leading-snug">
                                 <Link
                                   href={`/courses/${course.slug}`}
-                                  className="tap-link hover:text-[#0056D2] transition-colors"
+                                  className="tap-link hover:text-[#2F5BFF] transition-colors"
                                 >
                                   {course.title}
                                 </Link>
                               </h2>
                             ) : (
-                              <h3 className="mt-1 text-sm sm:text-[15px] font-extrabold tracking-[-0.015em] text-[#0F172A] leading-snug">
+                              <h3 className="mt-1 text-sm sm:text-[15px] font-extrabold tracking-[-0.015em] text-[#0B0F14] leading-snug">
                                 <Link
                                   href={`/courses/${course.slug}`}
-                                  className="tap-link hover:text-[#0056D2] transition-colors"
+                                  className="tap-link hover:text-[#2F5BFF] transition-colors"
                                 >
                                   {course.title}
                                 </Link>
                               </h3>
                             )}
 
-                            <p className="mt-1.5 text-xs text-[#5B6B82] leading-relaxed">
+                            <p className="mt-1.5 text-xs text-[#5A6B84] leading-relaxed">
                               Final project:{' '}
-                              <span className="font-semibold text-[#334155]">
+                              <span className="font-semibold text-[#2A3444]">
                                 <InlineMarkdown text={course.capstoneTitle} />
                               </span>
                             </p>
-                            <p className="mt-1.5 text-xs text-[#5B6B82] leading-relaxed">
-                              <span className="font-semibold text-[#334155]">Skills: </span>
+                            <p className="mt-1.5 text-xs text-[#5A6B84] leading-relaxed">
+                              <span className="font-semibold text-[#2A3444]">Skills: </span>
                               {course.outcomes.slice(0, 2).map((skill, skillIdx) => (
                                 <span key={skill}>
                                   {skillIdx > 0 ? ' · ' : ''}
@@ -574,11 +574,11 @@ export function CourseCatalog({
                                 </span>
                               ))}
                             </p>
-                            <p className="mt-2 text-xs font-bold text-[#0F172A] tabular-nums">
+                            <p className="mt-2 text-xs font-bold text-[#0B0F14] tabular-nums">
                               {formatPlanPrice(PRICING_PLANS.single_course, 'AED')} (
                               {formatPlanPrice(PRICING_PLANS.single_course, 'USD')}) lifetime
-                              <span className="font-semibold text-[#5B6B82]">
-                                {' '}· or Apex Plus {formatPlanPrice(PRICING_PLANS.pro_monthly, 'AED')} (
+                              <span className="font-semibold text-[#5A6B84]">
+                                {' '}· or NiZ Plus {formatPlanPrice(PRICING_PLANS.pro_monthly, 'AED')} (
                                 {formatPlanPrice(PRICING_PLANS.pro_monthly, 'USD')}) / 31 days · Lesson 1 free
                               </span>
                             </p>
@@ -591,9 +591,9 @@ export function CourseCatalog({
                                 type="button"
                                 disabled={isLoading}
                                 onClick={() => onResumeCourse(course)}
-                                className="tactile-press min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#00205B] text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#003087] disabled:opacity-60"
+                                className="tactile-press min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#0B1A5C] text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#0B1A5C] disabled:opacity-60"
                               >
-                                {isLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <CheckCircle2 className="w-3.5 h-3.5 text-[#F2A900]" />}
+                                {isLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5BFF]" />}
                                 <span>{isLoading ? 'Opening...' : 'Certified'}</span>
                               </button>
                             ) : enrollment ? (
@@ -601,7 +601,7 @@ export function CourseCatalog({
                                 type="button"
                                 disabled={isLoading}
                                 onClick={() => onResumeCourse(course)}
-                                className="tactile-press squash-cta min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#F2A900] hover:bg-[#FFE264] text-[#00205B] text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                                className="tactile-press squash-cta min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#D4F53C] hover:bg-[#D4F53C] text-[#0B1A5C] text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
                               >
                                 {isLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />}
                                 <span>
@@ -616,7 +616,7 @@ export function CourseCatalog({
                                 type="button"
                                 disabled={isLoading}
                                 onClick={() => onPreviewCourse(course)}
-                                className="tactile-press squash-cta min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                                className="tactile-press squash-cta min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
                               >
                                 {isLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Play className="w-3 h-3 fill-current" />}
                                 <span>
@@ -639,14 +639,14 @@ export function CourseCatalog({
             {variant === 'featured' &&
               !isSearchingOrSaved &&
               filteredCourses.length > displayedCourses.length && (
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-[#475569] border-t border-slate-200 pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-[#46536A] border-t border-slate-200 pt-4">
                   <span className="tabular-nums">
                     Showing {displayedCourses.length} of {filteredCourses.length} courses in{' '}
-                    <strong className="text-[#0F172A] font-semibold">{selectedTrack}</strong>
+                    <strong className="text-[#0B0F14] font-semibold">{selectedTrack}</strong>
                   </span>
                   <Link
                     href={trackCatalogHref}
-                    className="tap-link items-center gap-1.5 font-bold text-[#0056D2] hover:text-[#0041A3]"
+                    className="tap-link items-center gap-1.5 font-bold text-[#2F5BFF] hover:text-[#0B1A5C]"
                   >
                     <span>View all {filteredCourses.length} courses in catalog</span>
                     <ArrowRight className="w-3.5 h-3.5" />

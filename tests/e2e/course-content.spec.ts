@@ -96,7 +96,7 @@ test.describe('Course content presentation (Section 4)', () => {
     await page.waitForLoadState('networkidle');
     const body = page.locator('body');
     await expect(body).toContainText('179 AED ($49) lifetime');
-    await expect(body).toContainText('Apex Plus 109 AED ($29) / 31 days');
+    await expect(body).toContainText('NiZ Plus 109 AED ($29) / 31 days');
     await expect(body).toContainText(
       'Beginner: No prior experience needed — Lesson 1 starts from zero.'
     );

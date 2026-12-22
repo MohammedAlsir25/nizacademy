@@ -18,7 +18,7 @@ export interface QaEntry {
   upvotes: number;
   createdAt: string;
   /** True for the built-in starter questions: illustrative samples written
-   * by Apex Academy, not posts from real learners. Samples never carry a
+   * by NiZ Academy, not posts from real learners. Samples never carry a
    * person-like name or a like count. */
   sample?: boolean;
 }

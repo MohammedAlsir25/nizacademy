@@ -1,4 +1,4 @@
--- Migration 0001 (DOWN): Rollback core Apex Academy schema objects safely
+-- Migration 0001 (DOWN): Rollback core NiZ Academy schema objects safely
 drop trigger if exists on_auth_user_created on auth.users;
 drop function if exists public.handle_new_user();
 drop function if exists public.verify_certificate_by_code(text);

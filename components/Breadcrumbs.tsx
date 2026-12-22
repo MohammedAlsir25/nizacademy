@@ -13,7 +13,7 @@ export interface Crumb {
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <nav aria-label="Breadcrumb" className="bg-white border-b border-slate-200 no-print">
-      <ol className="max-w-[1280px] mx-auto px-4 sm:px-6 py-1 flex flex-wrap items-center gap-x-1 text-xs text-[#475569]">
+      <ol className="max-w-[1280px] mx-auto px-4 sm:px-6 py-1 flex flex-wrap items-center gap-x-1 text-xs text-[#46536A]">
         {items.map((item, idx) => {
           const last = idx === items.length - 1;
           return (
@@ -24,14 +24,14 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
               {item.href && !last ? (
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center px-1 font-semibold hover:text-[#0056D2] rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0056D2]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center px-1 font-semibold hover:text-[#2F5BFF] rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
                 >
                   {item.label}
                 </Link>
               ) : (
                 <span
                   aria-current={last ? 'page' : undefined}
-                  className="inline-flex min-h-[44px] items-center px-1 font-bold text-[#0F172A] truncate max-w-[60vw]"
+                  className="inline-flex min-h-[44px] items-center px-1 font-bold text-[#0B0F14] truncate max-w-[60vw]"
                 >
                   {item.label}
                 </span>

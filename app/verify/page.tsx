@@ -4,14 +4,14 @@ import { SITE_OG_IMAGE } from '@/lib/seo';
 import { VerifyClient } from '@/components/VerifyClient';
 
 const DESCRIPTION =
-  'Check any Apex Academy certificate by its credential ID. Every issued certificate can be looked up here — no account needed.';
+  'Check any NiZ Academy certificate by its credential ID. Every issued certificate can be looked up here — no account needed.';
 
 export const metadata: Metadata = {
   title: 'Verify a Certificate',
   description: DESCRIPTION,
   alternates: { canonical: '/verify' },
   openGraph: {
-    title: 'Verify a Certificate | Apex Academy',
+    title: 'Verify a Certificate | NiZ Academy',
     description: DESCRIPTION,
     url: '/verify',
     type: 'website',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Verify a Certificate | Apex Academy',
+    title: 'Verify a Certificate | NiZ Academy',
     description: DESCRIPTION,
     images: [SITE_OG_IMAGE.url],
   },
@@ -33,7 +33,7 @@ export default async function VerifyPage({ searchParams }: VerifyPageProps) {
   const { code, id, verify } = await searchParams;
   return (
     <>
-      <h1 className="sr-only">Verify an Apex Academy certificate</h1>
+      <h1 className="sr-only">Verify an NiZ Academy certificate</h1>
       <VerifyClient initialCode={code ?? id ?? verify ?? null} />
     </>
   );

@@ -71,12 +71,12 @@ export function CourseBookmarkButton({
         data-testid={`course-page-bookmark-mobile-${courseId}`}
         className={`tactile-press min-h-[44px] min-w-[44px] px-3 rounded-full border inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
           isBookmarked
-            ? 'bg-[#FFFBEB] border-[#F2A900] text-[#00205B]'
-            : 'bg-[#F8FAFC] border-slate-300 text-[#334155]'
+            ? 'bg-[#FBFEEF] border-[#D4F53C] text-[#0B1A5C]'
+            : 'bg-[#FFFFFF] border-slate-300 text-[#2A3444]'
         }`}
       >
         <Bookmark
-          className={`w-4 h-4 ${isBookmarked ? 'fill-[#D97706] text-[#D97706]' : ''}`}
+          className={`w-4 h-4 ${isBookmarked ? 'fill-[#2F5BFF] text-[#2F5BFF]' : ''}`}
         />
       </button>
     );
@@ -95,13 +95,13 @@ export function CourseBookmarkButton({
       data-testid={`course-page-bookmark-${courseId}`}
       className={`tactile-press inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-full border font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap ${
         isBookmarked
-          ? 'bg-[#FFFBEB] border-[#F2A900] text-[#00205B]'
-          : 'bg-white hover:bg-[#F8FAFC] border-slate-300 text-[#0F172A]'
+          ? 'bg-[#FBFEEF] border-[#D4F53C] text-[#0B1A5C]'
+          : 'bg-white hover:bg-[#FFFFFF] border-slate-300 text-[#0B0F14]'
       }`}
     >
       <Bookmark
         className={`w-4 h-4 shrink-0 ${
-          isBookmarked ? 'fill-[#D97706] text-[#D97706]' : 'text-[#0056D2]'
+          isBookmarked ? 'fill-[#2F5BFF] text-[#2F5BFF]' : 'text-[#2F5BFF]'
         }`}
       />
       <span>{isBookmarked ? 'Saved' : 'Save Course'}</span>

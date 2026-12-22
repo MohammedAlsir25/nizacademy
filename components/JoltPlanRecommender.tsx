@@ -59,23 +59,23 @@ export function JoltPlanRecommender({
   return (
     <div
       data-testid="jolt-plan-recommender"
-      className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-[0_12px_32px_rgba(15,23,42,0.05)]"
+      className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-[0_12px_32px_rgba(11,15,20,0.05)]"
     >
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-slate-200">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#0056D2]">
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#2F5BFF]">
             Skip Guesswork · Narrow Your Choice in 3 Clicks
           </p>
-          <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0F172A] text-balance">
+          <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0B0F14] text-balance">
             Get one clear course and plan recommendation
           </h2>
-          <p className="mt-2 text-sm text-[#475569] leading-relaxed">
+          <p className="mt-2 text-sm text-[#46536A] leading-relaxed">
             Instead of comparing 14 courses and multiple plans on your own, answer three quick
             questions below. We will recommend the lowest-cost plan that matches your actual pace.
           </p>
         </div>
 
-        <p className="text-xs font-semibold text-[#5B6B82] font-mono tabular-nums shrink-0">
+        <p className="text-xs font-semibold text-[#5A6B84] font-mono tabular-nums shrink-0">
           3-Step Guide · Instant Match
         </p>
       </div>
@@ -85,8 +85,8 @@ export function JoltPlanRecommender({
         <div className="lg:col-span-7 min-w-0 space-y-6">
           {/* Question 1 */}
           <div>
-            <p className="text-xs font-extrabold text-[#0F172A] mb-2.5">
-              <span className="font-mono text-[#0056D2] mr-1.5 tabular-nums">01.</span>
+            <p className="text-xs font-extrabold text-[#0B0F14] mb-2.5">
+              <span className="font-mono text-[#2F5BFF] mr-1.5 tabular-nums">01.</span>
               What outcome matters most right now?
             </p>
             <div
@@ -106,12 +106,12 @@ export function JoltPlanRecommender({
                     data-testid={`jolt-goal-${opt.id}`}
                     className={`tactile-press text-left min-h-[44px] rounded-xl border p-3.5 transition-colors cursor-pointer ${
                       selected
-                        ? 'bg-[#EFF6FF] border-[#0056D2] text-[#0F172A]'
-                        : 'bg-[#F8FAFC] border-slate-200 hover:border-slate-300 text-[#334155]'
+                        ? 'bg-[#EEF2FF] border-[#2F5BFF] text-[#0B0F14]'
+                        : 'bg-[#FFFFFF] border-slate-200 hover:border-slate-300 text-[#2A3444]'
                     }`}
                   >
                     <p className="text-xs font-extrabold leading-snug">{opt.label}</p>
-                    <p className="mt-1 text-[11px] text-[#5B6B82] leading-relaxed">
+                    <p className="mt-1 text-[11px] text-[#5A6B84] leading-relaxed">
                       {opt.detail}
                     </p>
                   </button>
@@ -122,8 +122,8 @@ export function JoltPlanRecommender({
 
           {/* Question 2 */}
           <div>
-            <p className="text-xs font-extrabold text-[#0F172A] mb-2.5">
-              <span className="font-mono text-[#0056D2] mr-1.5 tabular-nums">02.</span>
+            <p className="text-xs font-extrabold text-[#0B0F14] mb-2.5">
+              <span className="font-mono text-[#2F5BFF] mr-1.5 tabular-nums">02.</span>
               Which discipline matches your target role?
             </p>
             <div
@@ -143,12 +143,12 @@ export function JoltPlanRecommender({
                     data-testid={`jolt-domain-${opt.id}`}
                     className={`tactile-press text-left min-h-[44px] rounded-xl border p-3.5 transition-colors cursor-pointer ${
                       selected
-                        ? 'bg-[#EFF6FF] border-[#0056D2] text-[#0F172A]'
-                        : 'bg-[#F8FAFC] border-slate-200 hover:border-slate-300 text-[#334155]'
+                        ? 'bg-[#EEF2FF] border-[#2F5BFF] text-[#0B0F14]'
+                        : 'bg-[#FFFFFF] border-slate-200 hover:border-slate-300 text-[#2A3444]'
                     }`}
                   >
                     <p className="text-xs font-extrabold leading-snug">{opt.label}</p>
-                    <p className="mt-1 text-[11px] text-[#5B6B82] leading-relaxed">
+                    <p className="mt-1 text-[11px] text-[#5A6B84] leading-relaxed">
                       {opt.detail}
                     </p>
                   </button>
@@ -159,8 +159,8 @@ export function JoltPlanRecommender({
 
           {/* Question 3 */}
           <div>
-            <p className="text-xs font-extrabold text-[#0F172A] mb-2.5">
-              <span className="font-mono text-[#0056D2] mr-1.5 tabular-nums">03.</span>
+            <p className="text-xs font-extrabold text-[#0B0F14] mb-2.5">
+              <span className="font-mono text-[#2F5BFF] mr-1.5 tabular-nums">03.</span>
               How much weekly study time can you realistically protect?
             </p>
             <div
@@ -180,12 +180,12 @@ export function JoltPlanRecommender({
                     data-testid={`jolt-hours-${opt.id}`}
                     className={`tactile-press text-left min-h-[44px] rounded-xl border p-3.5 transition-colors cursor-pointer ${
                       selected
-                        ? 'bg-[#EFF6FF] border-[#0056D2] text-[#0F172A]'
-                        : 'bg-[#F8FAFC] border-slate-200 hover:border-slate-300 text-[#334155]'
+                        ? 'bg-[#EEF2FF] border-[#2F5BFF] text-[#0B0F14]'
+                        : 'bg-[#FFFFFF] border-slate-200 hover:border-slate-300 text-[#2A3444]'
                     }`}
                   >
                     <p className="text-xs font-extrabold leading-snug">{opt.label}</p>
-                    <p className="mt-1 text-[11px] text-[#5B6B82] leading-relaxed">
+                    <p className="mt-1 text-[11px] text-[#5A6B84] leading-relaxed">
                       {opt.detail}
                     </p>
                   </button>
@@ -204,46 +204,46 @@ export function JoltPlanRecommender({
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
             transition={{ duration: 0.16, ease: AWSMD_EASE }}
             data-testid="jolt-recommendation-output"
-            className="lg:col-span-5 min-w-0 rounded-2xl bg-[#F8FAFC] border-2 border-[#0056D2] p-5 sm:p-6 space-y-4"
+            className="lg:col-span-5 min-w-0 rounded-2xl bg-[#FFFFFF] border-2 border-[#2F5BFF] p-5 sm:p-6 space-y-4"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.05em] text-[#0056D2]">
-                <Compass className="w-4 h-4 text-[#F2A900]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.05em] text-[#2F5BFF]">
+                <Compass className="w-4 h-4 text-[#2F5BFF]" />
                 <span>Recommended Path</span>
               </span>
-              <span className="text-xs font-bold text-[#0F172A] tabular-nums">
+              <span className="text-xs font-bold text-[#0B0F14] tabular-nums">
                 ~{recommendation.estimatedWeeks} weeks
               </span>
             </div>
 
             <div>
-              <p className="text-xs font-semibold text-[#5B6B82]">
+              <p className="text-xs font-semibold text-[#5A6B84]">
                 Best-fit plan · {formatPlanPrice(prescribedPlan, currency)}{' '}
                 {recommendation.recommendedSku === 'pro_annual'
                   ? 'one payment · 366 days'
                   : 'one payment · 31 days'}{' '}
                 · does not auto-renew
               </p>
-              <h3 className="mt-1 text-xl font-extrabold text-[#0F172A] leading-snug">
+              <h3 className="mt-1 text-xl font-extrabold text-[#0B0F14] leading-snug">
                 {prescribedPlan.name}
               </h3>
-              <p className="mt-2 text-xs text-[#475569] leading-relaxed">
+              <p className="mt-2 text-xs text-[#46536A] leading-relaxed">
                 {recommendation.honestRationale}
               </p>
             </div>
 
             <div className="pt-3 border-t border-slate-200 space-y-2 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[#5B6B82] font-medium">Recommended Course</span>
-                <span className="font-extrabold text-[#0F172A] text-right">
+                <span className="text-[#5A6B84] font-medium">Recommended Course</span>
+                <span className="font-extrabold text-[#0B0F14] text-right">
                   {recommendation.recommendedCourse.title}
                 </span>
               </div>
-              <div className="flex items-start gap-2 text-[#334155]">
-                <Clock className="w-3.5 h-3.5 text-[#0056D2] mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2 text-[#2A3444]">
+                <Clock className="w-3.5 h-3.5 text-[#2F5BFF] mt-0.5 shrink-0" />
                 <span>{recommendation.scopeSummary}</span>
               </div>
-              <div className="flex items-start gap-2 text-[#334155]">
+              <div className="flex items-start gap-2 text-[#2A3444]">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
                 <span>
                   Lesson 1 free, no sign-up · Lessons 2–3 free with an account · 7-day free trial (no card upfront, expires with no charge)
@@ -257,9 +257,9 @@ export function JoltPlanRecommender({
                   <Link
                     href={`/pricing?plan=${encodeURIComponent(recommendation.recommendedSku)}&course=${encodeURIComponent(recommendation.recommendedCourse.id)}#plan-spotlight`}
                     data-testid="jolt-recommender-pricing-link"
-                    className="tactile-press w-full min-h-[44px] py-2.5 px-4 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
+                    className="tactile-press w-full min-h-[44px] py-2.5 px-4 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#FFE264] shrink-0" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#D4F53C] shrink-0" />
                     <span className="truncate">See recommended plan</span>
                     <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </Link>
@@ -268,9 +268,9 @@ export function JoltPlanRecommender({
                     <button
                       type="button"
                       onClick={() => onPreviewCourse(recommendation.recommendedCourse)}
-                      className="tactile-press w-full min-h-[44px] py-2 px-4 rounded-full border border-slate-300 bg-white hover:border-[#0056D2] text-[#0F172A] text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      className="tactile-press w-full min-h-[44px] py-2 px-4 rounded-full border border-slate-300 bg-white hover:border-[#2F5BFF] text-[#0B0F14] text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                     >
-                      <Play className="w-3 h-3 fill-[#F2A900] text-[#F2A900] shrink-0" />
+                      <Play className="w-3 h-3 fill-[#D4F53C] text-[#2F5BFF] shrink-0" />
                       <span className="truncate">
                         Try {recommendation.recommendedCourse.title} Lesson 1 Free
                       </span>
@@ -278,9 +278,9 @@ export function JoltPlanRecommender({
                   ) : (
                     <Link
                       href={`/courses/${recommendation.recommendedCourse.slug}/lesson/1`}
-                      className="tactile-press w-full min-h-[44px] py-2 px-4 rounded-full border border-slate-300 bg-white hover:border-[#0056D2] text-[#0F172A] text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                      className="tactile-press w-full min-h-[44px] py-2 px-4 rounded-full border border-slate-300 bg-white hover:border-[#2F5BFF] text-[#0B0F14] text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                     >
-                      <Play className="w-3 h-3 fill-[#F2A900] text-[#F2A900] shrink-0" />
+                      <Play className="w-3 h-3 fill-[#D4F53C] text-[#2F5BFF] shrink-0" />
                       <span className="truncate">
                         Try {recommendation.recommendedCourse.title} Lesson 1 Free
                       </span>
@@ -297,16 +297,16 @@ export function JoltPlanRecommender({
                         recommendation.recommendedCourse.id
                       )
                     }
-                    className="tactile-press w-full min-h-[44px] py-2.5 px-4 rounded-full border border-slate-300 bg-white hover:border-[#0056D2] hover:text-[#0056D2] text-[#475569] text-xs font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                    className="tactile-press w-full min-h-[44px] py-2.5 px-4 rounded-full border border-slate-300 bg-white hover:border-[#2F5BFF] hover:text-[#2F5BFF] text-[#46536A] text-xs font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap"
                   >
                     <span className="truncate">View {prescribedPlan.name}</span>
                     <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </a>
                   <Link
                     href={`/courses/${recommendation.recommendedCourse.slug}/lesson/1`}
-                    className="tactile-press w-full min-h-[44px] py-2 px-4 rounded-full border border-slate-300 bg-white hover:border-[#0056D2] text-[#0F172A] text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                    className="tactile-press w-full min-h-[44px] py-2 px-4 rounded-full border border-slate-300 bg-white hover:border-[#2F5BFF] text-[#0B0F14] text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
-                    <Play className="w-3 h-3 fill-[#F2A900] text-[#F2A900] shrink-0" />
+                    <Play className="w-3 h-3 fill-[#D4F53C] text-[#2F5BFF] shrink-0" />
                     <span className="truncate">
                       Try {recommendation.recommendedCourse.title} Lesson 1 Free
                     </span>

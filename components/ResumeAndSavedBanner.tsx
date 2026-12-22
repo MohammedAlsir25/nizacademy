@@ -94,7 +94,7 @@ export function ResumeAndSavedBanner({
               <div
                 className={`${
                   bookmarkedCourses.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'
-                } rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-[0_6px_20px_rgba(15,23,42,0.04)]`}
+                } rounded-2xl bg-[#FFFFFF] border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-[0_6px_20px_rgba(11,15,20,0.04)]`}
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
@@ -107,7 +107,7 @@ export function ResumeAndSavedBanner({
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-[#0056D2]"
+                        className="text-[#2F5BFF]"
                         strokeDasharray={`${primaryResume.pct}, 100`}
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -116,22 +116,22 @@ export function ResumeAndSavedBanner({
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                     </svg>
-                    <span className="absolute text-xs font-extrabold tabular-nums text-[#0F172A]">
+                    <span className="absolute text-xs font-extrabold tabular-nums text-[#0B0F14]">
                       <RollingNumber value={primaryResume.pct} suffix="%" duration={0.5} />
                     </span>
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#0056D2] flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#F2A900] shrink-0" />
+                    <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#2F5BFF] flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-[#2F5BFF] shrink-0" />
                       <span>
                         {primaryResume.isCertified ? 'Completed Final project' : 'Continue Learning'}
                       </span>
                     </p>
-                    <h2 className="mt-1 text-base sm:text-lg font-extrabold text-[#0F172A] truncate">
+                    <h2 className="mt-1 text-base sm:text-lg font-extrabold text-[#0B0F14] truncate">
                       {primaryResume.course.title}
                     </h2>
-                    <p className="mt-0.5 text-xs text-[#475569] truncate tabular-nums">
+                    <p className="mt-0.5 text-xs text-[#46536A] truncate tabular-nums">
                       {primaryResume.completedCount}/{primaryResume.course.moduleCount} Lessons Verified
                       {primaryResume.nextModule
                         ? ` · Next: ${primaryResume.nextModule.number}. ${primaryResume.nextModule.title}`
@@ -139,14 +139,14 @@ export function ResumeAndSavedBanner({
                     </p>
                     <p
                       data-testid="banner-endowment-assets"
-                      className="mt-1.5 text-[11px] font-semibold text-[#0056D2] truncate tabular-nums"
+                      className="mt-1.5 text-[11px] font-semibold text-[#2F5BFF] truncate tabular-nums"
                     >
                       Your draft assets:{' '}
                       <RollingNumber value={endowment.completedLessons} duration={0.4} /> verified{' '}
                       {endowment.completedLessons === 1 ? 'lesson' : 'lessons'} ·{' '}
                       <RollingNumber value={endowment.savedCodeLines} duration={0.45} /> saved code{' '}
                       {endowment.savedCodeLines === 1 ? 'line' : 'lines'} · Certificate reserved for{' '}
-                      <span className="text-[#0F172A]">{endowment.recipientName}</span>
+                      <span className="text-[#0B0F14]">{endowment.recipientName}</span>
                     </p>
                   </div>
                 </div>
@@ -154,7 +154,7 @@ export function ResumeAndSavedBanner({
                 <div className="flex items-center gap-2.5 shrink-0">
                   <Link
                     href={`/courses/${primaryResume.course.slug}`}
-                    className="tactile-press min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-full border border-slate-200 bg-white hover:border-[#0056D2] text-xs font-bold text-[#334155] hover:text-[#0056D2] whitespace-nowrap transition-colors"
+                    className="tactile-press min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-full border border-slate-200 bg-white hover:border-[#2F5BFF] text-xs font-bold text-[#2A3444] hover:text-[#2F5BFF] whitespace-nowrap transition-colors"
                   >
                     Syllabus
                   </Link>
@@ -162,7 +162,7 @@ export function ResumeAndSavedBanner({
                     type="button"
                     disabled={loadingCourseId === primaryResume.course.id}
                     onClick={() => onResumeCourse(primaryResume.course)}
-                    className="squash-cta min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold whitespace-nowrap cursor-pointer shadow-[0_8px_22px_rgba(0,86,210,0.22)] disabled:opacity-60"
+                    className="squash-cta min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold whitespace-nowrap cursor-pointer shadow-[0_8px_22px_rgba(47,91,255,0.22)] disabled:opacity-60"
                   >
                     <span>
                       {loadingCourseId === primaryResume.course.id
@@ -181,12 +181,12 @@ export function ResumeAndSavedBanner({
               <div
                 className={`${
                   primaryResume ? 'lg:col-span-5' : 'lg:col-span-12'
-                } rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_6px_20px_rgba(15,23,42,0.04)]`}
+                } rounded-2xl bg-[#FFFFFF] border border-slate-200 p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_6px_20px_rgba(11,15,20,0.04)]`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <BookmarkCheck className="w-4 h-4 text-[#F2A900] shrink-0" />
-                    <h2 className="text-sm font-extrabold text-[#0F172A]">
+                    <BookmarkCheck className="w-4 h-4 text-[#2F5BFF] shrink-0" />
+                    <h2 className="text-sm font-extrabold text-[#0B0F14]">
                       Saved Courses ({bookmarkedCourseIds.length})
                     </h2>
                   </div>
@@ -195,7 +195,7 @@ export function ResumeAndSavedBanner({
                     <button
                       type="button"
                       onClick={onJumpToSavedCatalog}
-                      className="text-xs font-bold text-[#0056D2] hover:text-[#0041A3] cursor-pointer whitespace-nowrap"
+                      className="text-xs font-bold text-[#2F5BFF] hover:text-[#0B1A5C] cursor-pointer whitespace-nowrap"
                     >
                       Filter in Catalog →
                     </button>
@@ -220,11 +220,11 @@ export function ResumeAndSavedBanner({
                         <div className="min-w-0">
                           <Link
                             href={`/courses/${course.slug}`}
-                            className="text-xs font-extrabold text-[#0F172A] hover:text-[#0056D2] truncate block"
+                            className="text-xs font-extrabold text-[#0B0F14] hover:text-[#2F5BFF] truncate block"
                           >
                             {course.title}
                           </Link>
-                          <p className="text-[11px] text-[#5B6B82] truncate tabular-nums">
+                          <p className="text-[11px] text-[#5A6B84] truncate tabular-nums">
                             {course.level} · {formatDuration(courseDurationMinutes(course))} · {course.moduleCount} Lessons
                           </p>
                         </div>
@@ -234,9 +234,9 @@ export function ResumeAndSavedBanner({
                             type="button"
                             onClick={() => onToggleBookmark(course.id)}
                             aria-label={`Remove ${course.title} from saved courses`}
-                            className="w-9 h-9 rounded-lg border border-slate-200 hover:border-slate-300 bg-[#F8FAFC] text-[#B45309] flex items-center justify-center cursor-pointer"
+                            className="w-9 h-9 rounded-lg border border-slate-200 hover:border-slate-300 bg-[#FFFFFF] text-[#0B1A5C] flex items-center justify-center cursor-pointer"
                           >
-                            <Bookmark className="w-3.5 h-3.5 fill-[#D97706] text-[#D97706]" />
+                            <Bookmark className="w-3.5 h-3.5 fill-[#2F5BFF] text-[#2F5BFF]" />
                           </button>
 
                           <button
@@ -245,7 +245,7 @@ export function ResumeAndSavedBanner({
                             onClick={() =>
                               isEnrolled ? onResumeCourse(course) : onPreviewCourse(course)
                             }
-                            className="tactile-press min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-[11px] font-bold whitespace-nowrap cursor-pointer disabled:opacity-60"
+                            className="tactile-press min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-[11px] font-bold whitespace-nowrap cursor-pointer disabled:opacity-60"
                           >
                             <Play className="w-3 h-3 fill-current" />
                             <span>

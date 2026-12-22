@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
   if (!actor) {
     return jsonWithCors(
       request,
-      { error: 'Please sign in or create a free account to start your 7-day Apex Plus trial.' },
+      { error: 'Please sign in or create a free account to start your 7-day NiZ Plus trial.' },
       { status: 401 }
     );
   }
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
     return createSafeErrorResponse({
       route: '/api/billing/trial',
       error: err,
-      publicMessage: 'Unable to activate your 7-day Apex Plus trial right now.',
+      publicMessage: 'Unable to activate your 7-day NiZ Plus trial right now.',
       actorHint: actor.userId,
     });
   }

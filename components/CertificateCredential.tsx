@@ -54,7 +54,7 @@ function drawWhiteParchmentSealOnCanvas(
   ctx.fillStyle = '#FFFFFF';
   ctx.fill();
   ctx.lineWidth = withGuillocheTicks ? 2.5 : 2.5;
-  ctx.strokeStyle = withGuillocheTicks ? '#F2A900' : 'rgba(0,32,91,0.85)';
+  ctx.strokeStyle = withGuillocheTicks ? '#D4F53C' : 'rgba(11,26,92,0.85)';
   ctx.stroke();
 
   // Inner brushed gold / navy architectural ring
@@ -63,11 +63,11 @@ function drawWhiteParchmentSealOnCanvas(
   ctx.fillStyle = '#FFFFFF';
   ctx.fill();
   ctx.lineWidth = withGuillocheTicks ? 1.5 : 3;
-  ctx.strokeStyle = withGuillocheTicks ? 'rgba(0,32,91,0.32)' : '#F2A900';
+  ctx.strokeStyle = withGuillocheTicks ? 'rgba(11,26,92,0.32)' : '#D4F53C';
   ctx.stroke();
 
   if (withGuillocheTicks) {
-    ctx.strokeStyle = '#F2A900';
+    ctx.strokeStyle = '#D4F53C';
     ctx.lineWidth = 1.6;
     ctx.lineCap = 'round';
     for (let deg = 0; deg < 360; deg += 30) {
@@ -84,25 +84,25 @@ function drawWhiteParchmentSealOnCanvas(
   // Core subtle slate medallion circle
   ctx.beginPath();
   ctx.arc(cx, cy, radius - 22, 0, Math.PI * 2);
-  ctx.fillStyle = '#F8FAFC';
+  ctx.fillStyle = '#FFFFFF';
   ctx.fill();
   ctx.lineWidth = 1.5;
-  ctx.strokeStyle = 'rgba(0,32,91,0.25)';
+  ctx.strokeStyle = 'rgba(11,26,92,0.25)';
   ctx.stroke();
 
   // Geometric Navy & Gold Apex Emblem
-  ctx.fillStyle = '#00205B';
+  ctx.fillStyle = '#0B1A5C';
   ctx.fillRect(cx - 14, cy - 14, 28, 8);
   ctx.fillRect(cx - 14, cy - 14, 8, 28);
   ctx.fillRect(cx - 14, cy + 6, 17, 8);
-  ctx.fillStyle = '#F2A900';
+  ctx.fillStyle = '#D4F53C';
   ctx.fillRect(cx + 6, cy + 6, 8, 8);
 
-  ctx.fillStyle = '#00205B';
+  ctx.fillStyle = '#0B1A5C';
   ctx.font = '700 9px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(topLabel, cx, cy - radius + 19);
-  ctx.fillStyle = '#003087';
+  ctx.fillStyle = '#0B1A5C';
   ctx.fillText(bottomLabel, cx, cy + radius - 12);
   ctx.restore();
 }
@@ -132,11 +132,11 @@ export function downloadCertificatePng(
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   // Subtle architectural outer hairline + inset brushed-gold rule
-  ctx.strokeStyle = 'rgba(0,32,91,0.18)';
+  ctx.strokeStyle = 'rgba(11,26,92,0.18)';
   ctx.lineWidth = 3;
   ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
 
-  ctx.strokeStyle = 'rgba(242,169,0,0.45)';
+  ctx.strokeStyle = 'rgba(212,245,60,0.45)';
   ctx.lineWidth = 2;
   ctx.strokeRect(34, 34, canvas.width - 68, canvas.height - 68);
 
@@ -144,30 +144,30 @@ export function downloadCertificatePng(
   const ribbonX = 64;
   const ribbonW = 160;
   const ribbonGrad = ctx.createLinearGradient(ribbonX, 24, ribbonX, canvas.height - 24);
-  ribbonGrad.addColorStop(0, '#F6F8FC');
+  ribbonGrad.addColorStop(0, '#F5F8FF');
   ribbonGrad.addColorStop(0.5, '#E8EEF6');
-  ribbonGrad.addColorStop(1, '#F6F8FC');
+  ribbonGrad.addColorStop(1, '#F5F8FF');
   ctx.fillStyle = ribbonGrad;
   ctx.fillRect(ribbonX, 24, ribbonW, canvas.height - 48);
 
   // Navy outer rail + subtle inset shadow hairline
-  ctx.fillStyle = '#00205B';
+  ctx.fillStyle = '#0B1A5C';
   ctx.fillRect(ribbonX, 24, 4, canvas.height - 48);
-  ctx.fillStyle = 'rgba(0,32,91,0.08)';
+  ctx.fillStyle = 'rgba(11,26,92,0.08)';
   ctx.fillRect(ribbonX + 4, 24, 3, canvas.height - 48);
 
   // Gold inner edge rail + subtle inset glow hairline
-  ctx.fillStyle = 'rgba(242,169,0,0.18)';
+  ctx.fillStyle = 'rgba(212,245,60,0.18)';
   ctx.fillRect(ribbonX + ribbonW - 6, 24, 3, canvas.height - 48);
-  ctx.fillStyle = '#F2A900';
+  ctx.fillStyle = '#D4F53C';
   ctx.fillRect(ribbonX + ribbonW - 3, 24, 3, canvas.height - 48);
 
-  ctx.fillStyle = '#003087';
+  ctx.fillStyle = '#0B1A5C';
   ctx.font = '700 16px monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('APEX · 26', ribbonX + ribbonW / 2, 92);
+  ctx.fillText('NiZ · 27', ribbonX + ribbonW / 2, 92);
 
-  ctx.fillStyle = 'rgba(0,32,91,0.75)';
+  ctx.fillStyle = 'rgba(11,26,92,0.75)';
   ctx.font = '700 15px sans-serif';
   ctx.fillText(
     page === 'transcript' ? 'PAGE 02' : isDiploma ? 'DIPLOMA' : 'COURSE',
@@ -193,33 +193,33 @@ export function downloadCertificatePng(
     );
 
     // Top Header Bar
-    ctx.fillStyle = '#F2A900';
+    ctx.fillStyle = '#D4F53C';
     ctx.fillRect(contentX, 88, 28, 8);
     ctx.fillRect(contentX, 88, 9, 34);
     ctx.fillRect(contentX, 113, 18, 9);
     ctx.fillRect(contentX + 21, 113, 8, 9);
 
-    ctx.fillStyle = '#00205B';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = 'italic 800 32px sans-serif';
-    ctx.fillText('APEX', contentX + 44, 114);
+    ctx.fillText('NiZ', contentX + 44, 114);
     ctx.font = '700 13px sans-serif';
     ctx.fillText('ACADEMY', contentX + 44, 130);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#003087';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 18px sans-serif';
     ctx.fillText(
       isDiploma ? 'PATHWAY DIPLOMA' : 'FINAL PROJECT CERTIFICATE',
       contentRight,
       106
     );
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = '#46536A';
     ctx.font = '600 17px monospace';
     ctx.fillText(`ID: ${cert.verificationCode}`, contentRight, 132);
     ctx.textAlign = 'left';
 
     // Hairline divider
-    ctx.strokeStyle = 'rgba(0,32,91,0.12)';
+    ctx.strokeStyle = 'rgba(11,26,92,0.12)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(contentX, 168);
@@ -227,15 +227,15 @@ export function downloadCertificatePng(
     ctx.stroke();
 
     // Main Dedication
-    ctx.fillStyle = '#003087';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 18px sans-serif';
     ctx.fillText('THIS CERTIFIES THAT', contentX, 250);
 
-    ctx.fillStyle = '#00205B';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = 'italic 700 72px Georgia, serif';
     ctx.fillText(cert.learnerName, contentX, 336, contentW);
 
-    ctx.fillStyle = '#334155';
+    ctx.fillStyle = '#2A3444';
     ctx.font = '400 25px sans-serif';
     ctx.fillText(
       isDiploma
@@ -246,20 +246,20 @@ export function downloadCertificatePng(
       contentW
     );
 
-    ctx.fillStyle = '#00205B';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '800 40px sans-serif';
     ctx.fillText(cert.courseTitle, contentX, 476, contentW);
 
-    ctx.fillStyle = '#003087';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '600 24px sans-serif';
     ctx.fillText(`Final project: ${cert.capstoneTitle}`, contentX, 526, contentW);
 
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = '#46536A';
     ctx.font = '400 21px sans-serif';
     ctx.fillText(cert.capstoneSummary.slice(0, 128), contentX, 578, contentW);
 
     // Unboxed metadata line
-    ctx.fillStyle = '#00205B';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 20px sans-serif';
     ctx.fillText(
       `Completed ${formattedDate}   ·   ${details.durationLabel} of lessons   ·   Score ${cert.rubricScore} / 100`,
@@ -269,7 +269,7 @@ export function downloadCertificatePng(
     );
 
     if (details.skills.length > 0) {
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#46536A';
       ctx.font = '600 17px sans-serif';
       ctx.fillText(
         `SKILLS COVERED:  ${details.skills.slice(0, 4).join('  ·  ')}`,
@@ -280,7 +280,7 @@ export function downloadCertificatePng(
     }
 
     // Bottom Divider
-    ctx.strokeStyle = 'rgba(0,32,91,0.12)';
+    ctx.strokeStyle = 'rgba(11,26,92,0.12)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(contentX, 785);
@@ -288,10 +288,10 @@ export function downloadCertificatePng(
     ctx.stroke();
 
     // Footer Left: Issuer
-    ctx.fillStyle = '#00205B';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '800 24px sans-serif';
-    ctx.fillText('Apex Academy', contentX, 896);
-    ctx.fillStyle = '#475569';
+    ctx.fillText('NiZ Academy', contentX, 896);
+    ctx.fillStyle = '#46536A';
     ctx.font = '600 17px sans-serif';
     ctx.fillText('Certificate issuer', contentX, 928);
 
@@ -301,19 +301,19 @@ export function downloadCertificatePng(
     const stampX = sealCenterX - 78 - stampWidth;
 
     drawCanvasRoundedRect(ctx, stampX, 848, stampWidth, 110, 12);
-    ctx.fillStyle = '#F8FAFC';
+    ctx.fillStyle = '#FFFFFF';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(0,32,91,0.22)';
+    ctx.strokeStyle = 'rgba(11,26,92,0.22)';
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = '#003087';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 14px sans-serif';
     ctx.fillText('CERTIFICATE ID LOOKUP', stampX + 24, 882);
-    ctx.fillStyle = '#00205B';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 17px monospace';
     ctx.fillText(`ID: ${cert.verificationCode}`, stampX + 24, 912);
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = '#46536A';
     ctx.font = '500 15px sans-serif';
     ctx.fillText(`Issued ${formattedDate}`, stampX + 24, 940);
 
@@ -322,7 +322,7 @@ export function downloadCertificatePng(
       sealCenterX,
       903,
       62,
-      'APEX ACADEMY',
+      'NiZ ACADEMY',
       isDiploma ? 'PATHWAY RECORD' : 'CHECKABLE ID'
     );
   } else {
@@ -333,7 +333,7 @@ export function downloadCertificatePng(
     ctx.arc(dialCx, dialCy, 56, 0, Math.PI * 2);
     ctx.fillStyle = '#FFFFFF';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(0,32,91,0.2)';
+    ctx.strokeStyle = 'rgba(11,26,92,0.2)';
     ctx.lineWidth = 6;
     ctx.stroke();
 
@@ -346,28 +346,28 @@ export function downloadCertificatePng(
       -Math.PI / 2,
       -Math.PI / 2 + (Math.PI * 2 * Math.min(100, cert.rubricScore)) / 100
     );
-    ctx.strokeStyle = '#F2A900';
+    ctx.strokeStyle = '#D4F53C';
     ctx.lineWidth = 6;
     ctx.lineCap = 'round';
     ctx.stroke();
     ctx.restore();
 
-    ctx.fillStyle = '#00205B';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '800 30px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(`${cert.rubricScore}%`, dialCx, dialCy + 8);
-    ctx.fillStyle = '#003087';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 11px sans-serif';
     ctx.fillText('SCORE', dialCx, dialCy + 28);
     ctx.textAlign = 'left';
 
-    ctx.fillStyle = '#003087';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 16px sans-serif';
     ctx.fillText('SCORE & SYLLABUS TRANSCRIPT', contentX, 96);
-    ctx.fillStyle = '#00205B';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '800 34px sans-serif';
     ctx.fillText(`${cert.learnerName} · ${cert.courseTitle}`, contentX, 140, 880);
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = '#46536A';
     ctx.font = '600 16px monospace';
     ctx.fillText(
       `ID: ${cert.verificationCode}  ·  ${details.durationLabel}  ·  ${details.moduleCount} Lessons`,
@@ -376,15 +376,15 @@ export function downloadCertificatePng(
     );
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#00205B';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '800 38px sans-serif';
     ctx.fillText(`${cert.rubricScore} / 100`, contentRight, 134);
-    ctx.fillStyle = '#003087';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 15px sans-serif';
     ctx.fillText('OVERALL SCORE (PASS >= 80)', contentRight, 162);
     ctx.textAlign = 'left';
 
-    ctx.strokeStyle = 'rgba(0,32,91,0.14)';
+    ctx.strokeStyle = 'rgba(11,26,92,0.14)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(contentX, 206);
@@ -392,26 +392,26 @@ export function downloadCertificatePng(
     ctx.stroke();
 
     // Left Column: Scoring checklist Breakdown
-    ctx.fillStyle = '#003087';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 16px sans-serif';
     ctx.fillText('FINAL PROJECT SCORE BREAKDOWN', contentX, 258);
-    ctx.fillStyle = '#00205B';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 22px sans-serif';
     ctx.fillText(cert.capstoneTitle, contentX, 294, 580);
 
     let ry = 354;
     details.rubricRows.forEach((row) => {
-      ctx.fillStyle = '#1E293B';
+      ctx.fillStyle = '#141B26';
       ctx.font = '600 19px sans-serif';
       ctx.fillText(row.criterion, contentX, ry, 470);
 
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#00205B';
+      ctx.fillStyle = '#0B1A5C';
       ctx.font = '700 19px monospace';
       ctx.fillText(`${row.earned} / ${row.max}`, contentX + 580, ry);
       ctx.textAlign = 'left';
 
-      ctx.strokeStyle = 'rgba(0,32,91,0.1)';
+      ctx.strokeStyle = 'rgba(11,26,92,0.1)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(contentX, ry + 18);
@@ -423,42 +423,42 @@ export function downloadCertificatePng(
     // Right Column: Syllabus & skills covered
     const rightColX = contentX + 640;
     const rightColW = contentRight - rightColX;
-    ctx.fillStyle = '#003087';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 16px sans-serif';
     ctx.fillText('SYLLABUS & LEARNING OUTCOMES', rightColX, 258);
 
     let sy = 304;
     details.syllabusOutcomes.slice(0, 4).forEach((outcome, index) => {
-      ctx.fillStyle = '#00205B';
+      ctx.fillStyle = '#0B1A5C';
       ctx.font = '700 17px monospace';
       ctx.fillText(`0${index + 1}.`, rightColX, sy);
-      ctx.fillStyle = '#334155';
+      ctx.fillStyle = '#2A3444';
       ctx.font = '500 18px sans-serif';
       ctx.fillText(outcome.slice(0, 56), rightColX + 42, sy, rightColW - 42);
       sy += 48;
     });
 
     if (details.skills.length > 0) {
-      ctx.fillStyle = '#003087';
+      ctx.fillStyle = '#0B1A5C';
       ctx.font = '700 16px sans-serif';
       ctx.fillText('SKILLS COVERED', rightColX, 550);
-      ctx.fillStyle = '#00205B';
+      ctx.fillStyle = '#0B1A5C';
       ctx.font = '600 18px sans-serif';
       ctx.fillText(details.skills.slice(0, 4).join('  ·  '), rightColX, 588, rightColW);
     }
 
     // Footer with certificate ID mark (no QR)
-    ctx.strokeStyle = 'rgba(0,32,91,0.14)';
+    ctx.strokeStyle = 'rgba(11,26,92,0.14)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(contentX, 858);
     ctx.lineTo(contentRight, 858);
     ctx.stroke();
 
-    ctx.fillStyle = '#00205B';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 19px sans-serif';
-    ctx.fillText('Apex Academy', contentX, 922);
-    ctx.fillStyle = '#475569';
+    ctx.fillText('NiZ Academy', contentX, 922);
+    ctx.fillStyle = '#46536A';
     ctx.font = '500 17px sans-serif';
     ctx.fillText(
       `Issued ${formattedDate} · Public Lookup: /verify?code=${cert.verificationCode}`,
@@ -471,16 +471,16 @@ export function downloadCertificatePng(
     const tStampX = tSealX - 68 - tStampW;
 
     drawCanvasRoundedRect(ctx, tStampX, 886, tStampW, 92, 10);
-    ctx.fillStyle = '#F8FAFC';
+    ctx.fillStyle = '#FFFFFF';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(0,32,91,0.22)';
+    ctx.strokeStyle = 'rgba(11,26,92,0.22)';
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = '#003087';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 13px sans-serif';
     ctx.fillText('SCORE TRANSCRIPT', tStampX + 20, 920);
-    ctx.fillStyle = '#00205B';
+    ctx.fillStyle = '#0B1A5C';
     ctx.font = '700 16px monospace';
     ctx.fillText(cert.verificationCode, tStampX + 20, 952);
 
@@ -489,7 +489,7 @@ export function downloadCertificatePng(
       tSealX,
       932,
       54,
-      'APEX ACADEMY',
+      'NiZ ACADEMY',
       'CHECKABLE ID'
     );
   }
@@ -520,7 +520,7 @@ export function CertificateCard({
   const siteOrigin = useSyncExternalStore(
     subscribeNoop,
     () => window.location.origin,
-    () => 'https://apexacademy-app.vercel.app'
+    () => 'https://nizacademy.com'
   );
 
   const handleCopyVerifyLink = async () => {
@@ -547,7 +547,7 @@ export function CertificateCard({
     isDiploma
       ? `${cert.track} Pathway Diploma`
       : `${cert.courseTitle} — ${cert.capstoneTitle}`
-  )}&organizationName=${encodeURIComponent('Apex Academy')}&issueYear=${issueYear}&issueMonth=${issueMonth}&certUrl=${encodeURIComponent(
+  )}&organizationName=${encodeURIComponent('NiZ Academy')}&issueYear=${issueYear}&issueMonth=${issueMonth}&certUrl=${encodeURIComponent(
     verifyUrl
   )}&certId=${encodeURIComponent(cert.verificationCode)}`;
 
@@ -558,7 +558,7 @@ export function CertificateCard({
         <div
           role="group"
           aria-label="Certificate page view"
-          className="inline-flex items-center p-1 rounded-xl bg-[#00153D] border border-white/15 self-start"
+          className="inline-flex items-center p-1 rounded-xl bg-[#0B0F14] border border-white/15 self-start"
         >
           {(
             [
@@ -575,14 +575,14 @@ export function CertificateCard({
                 aria-pressed={active}
                 onClick={() => setActivePage(tab.id)}
                 className={`tactile-press relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
-                  active ? 'text-[#00205B]' : 'text-white/75 hover:text-white'
+                  active ? 'text-[#0B1A5C]' : 'text-white/75 hover:text-white'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId={`cert-page-tab-${cert.courseId}`}
                     transition={SPRING_CRITICALLY_DAMPED}
-                    className="absolute inset-0 rounded-lg bg-[#F2A900]"
+                    className="absolute inset-0 rounded-lg bg-[#D4F53C]"
                   />
                 )}
                 <Icon className="relative z-10 w-3.5 h-3.5" />
@@ -606,11 +606,11 @@ export function CertificateCard({
           <button
             type="button"
             onClick={handleCopyVerifyLink}
-            className="tactile-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#00153D] border border-white/20 hover:border-[#F2A900] text-xs font-bold text-white cursor-pointer"
+            className="tactile-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0B0F14] border border-white/20 hover:border-[#D4F53C] text-xs font-bold text-white cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#F2A900]" />
+                <Check className="w-3.5 h-3.5 text-[#2F5BFF]" />
                 <span>Verification Link Copied</span>
               </>
             ) : (
@@ -624,7 +624,7 @@ export function CertificateCard({
           <button
             type="button"
             onClick={() => downloadCertificatePng(cert, isDiploma, activePage)}
-            className="tactile-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#003087] hover:bg-[#307FE2] text-xs font-bold text-white cursor-pointer"
+            className="tactile-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0B1A5C] hover:bg-[#2F5BFF] text-xs font-bold text-white cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>
@@ -637,7 +637,7 @@ export function CertificateCard({
           <button
             type="button"
             onClick={() => window.print()}
-            className="tactile-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F2A900] hover:bg-[#FFE264] text-[#00205B] text-xs font-bold cursor-pointer"
+            className="tactile-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D4F53C] hover:bg-[#D4F53C] text-[#0B1A5C] text-xs font-bold cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print / Save 2-Page PDF</span>

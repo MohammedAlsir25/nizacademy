@@ -54,7 +54,7 @@ test.describe('Section 3: UX / navigation', () => {
         const header = page.locator('header').first();
         await expect(header).toBeVisible();
         await expect(
-          header.getByRole('link', { name: 'Apex Academy Home' })
+          header.getByRole('link', { name: 'NiZ Academy Home' })
         ).toBeVisible();
 
         if (width >= 768) {

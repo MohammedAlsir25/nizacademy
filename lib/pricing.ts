@@ -81,7 +81,7 @@ export const APEX_PLUS_TRIAL_DAYS = 7;
  * Founding prices apply to the first 100 paying students or until
  * 31 March 2027, whichever comes first. Founding students keep their
  * founding price on renewal for 12 months. After the founding period the
- * standard Apex Plus price is $49 / 179 AED Monthly and $299 / 1,099 AED
+ * standard NiZ Plus price is $49 / 179 AED Monthly and $299 / 1,099 AED
  * Annual — stated plainly, never as a fake strikethrough value stack.
  */
 export function foundingTerms(currency: BillingCurrency): string {
@@ -89,7 +89,7 @@ export function foundingTerms(currency: BillingCurrency): string {
     currency === 'AED'
       ? '179 AED for 31 days or 1,099 AED for 366 days'
       : '$49 for 31 days or $299 for 366 days';
-  return `Founding Cohort price: applies to the first 100 paying students or until 31 March 2027, whichever comes first. Founding students keep their founding price on renewal for 12 months. After the founding period, Apex Plus rises to the standard price of ${standard}.`;
+  return `Founding Cohort price: applies to the first 100 paying students or until 31 March 2027, whichever comes first. Founding students keep their founding price on renewal for 12 months. After the founding period, NiZ Plus rises to the standard price of ${standard}.`;
 }
 export const FOUNDING_SHORT =
   'Founding Cohort price — first 100 paying students or until 31 March 2027, whichever comes first. Founding renewal price honoured for 12 months.';
@@ -97,11 +97,11 @@ export const FOUNDING_SHORT =
 /**
  * Canonical free-tier wording (clarity pass): use verbatim wherever the free
  * lessons are mentioned, so the offer never reads as "3 lessons free, no
- * sign-up" or "everything after Lesson 3 needs Apex Plus" (a single-course
+ * sign-up" or "everything after Lesson 3 needs NiZ Plus" (a single-course
  * purchase also unlocks Lessons 4-12).
  */
 export const FREE_TIER_SUMMARY =
-  'Lesson 1 is free with no sign-up, Lessons 2–3 are free with a free account, and Lessons 4–12 are paid (Apex Plus or a single-course purchase).';
+  'Lesson 1 is free with no sign-up, Lessons 2–3 are free with a free account, and Lessons 4–12 are paid (NiZ Plus or a single-course purchase).';
 export const FREE_TIER_SHORT =
   'Lesson 1 free, no sign-up · Lessons 2–3 free with an account · Lessons 4–12 paid';
 
@@ -150,7 +150,7 @@ export const TRACK_BUNDLES: Array<{
 export const PRICING_PLANS: Record<PlanSkuId, PricingPlanSpec> = {
   pro_monthly: {
     id: 'pro_monthly',
-    name: 'Apex Plus Monthly',
+    name: 'NiZ Plus Monthly',
     tagline: 'All 14 project-based courses (168 lessons), portfolio templates, and unlimited verified certificates.',
     audience: 'learner',
     billingMode: 'one_time',
@@ -174,7 +174,7 @@ export const PRICING_PLANS: Record<PlanSkuId, PricingPlanSpec> = {
   },
   pro_annual: {
     id: 'pro_annual',
-    name: 'Apex Plus Annual',
+    name: 'NiZ Plus Annual',
     tagline: 'All 14 project-based courses across every career pathway, for 366 days.',
     audience: 'learner',
     billingMode: 'one_time',
@@ -306,7 +306,7 @@ export const PRICING_PLANS: Record<PlanSkuId, PricingPlanSpec> = {
     features: [
       'Certificate ID lookup is free for anyone at /verify — no pass needed to check an ID',
       'Email us a candidate\'s certificate ID and we will confirm what the record shows',
-      'A direct email channel for certificate questions: hello.apexacademyofficial@gmail.com',
+      'A direct email channel for certificate questions: hello@nizacademy.com',
       'For hiring teams who want help checking certificate records by email',
     ],
   },

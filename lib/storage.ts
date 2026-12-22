@@ -556,7 +556,7 @@ export async function syncStateFromSupabase(): Promise<AcademyState> {
       nextCerts[cRow.course_id] = {
         courseId: cRow.course_id,
         courseTitle: cRow.course_title ?? cRow.capstone_title,
-        track: cRow.track ?? 'Apex Academy Track',
+        track: cRow.track ?? 'NiZ Academy Track',
         verificationCode: cRow.verification_code,
         learnerName: cRow.learner_name,
         capstoneTitle: cRow.capstone_title,
@@ -818,7 +818,7 @@ export async function activateSevenDayTrial(params?: {
       error?: string;
     };
     if (!res.ok || !data.ok || !data.entitlement) {
-      return { ok: false, error: data.error || 'Unable to start 7-day Apex Plus trial.' };
+      return { ok: false, error: data.error || 'Unable to start 7-day NiZ Plus trial.' };
     }
     return {
       ok: true,
@@ -826,7 +826,7 @@ export async function activateSevenDayTrial(params?: {
       entitlement: data.entitlement,
     };
   } catch {
-    return { ok: false, error: 'Network error while activating 7-day Apex Plus trial.' };
+    return { ok: false, error: 'Network error while activating 7-day NiZ Plus trial.' };
   }
 }
 

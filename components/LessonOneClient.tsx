@@ -223,7 +223,7 @@ export function LessonOneClient({ slug }: { slug: string }) {
   const isAuthenticated = Boolean(state.profile.userId);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#0B0F14] overflow-x-clip">
       <Header
         enrolledCount={Object.keys(state.enrollments).length}
         isAuthenticated={isAuthenticated}
@@ -344,9 +344,9 @@ export function LessonOneClient({ slug }: { slug: string }) {
           />
         ) : (
           <div className="mx-auto max-w-xl px-6 py-24 text-center">
-            <p className="text-sm text-[#475569]">
+            <p className="text-sm text-[#46536A]">
               This lesson could not be loaded.{' '}
-              <Link href="/courses" className="font-bold text-[#0056D2] hover:underline">
+              <Link href="/courses" className="font-bold text-[#2F5BFF] hover:underline">
                 Browse all courses
               </Link>
             </p>

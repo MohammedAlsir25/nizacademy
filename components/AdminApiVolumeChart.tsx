@@ -45,43 +45,43 @@ function ApiVolumeTooltip({ active, payload }: CustomTooltipProps) {
     point.totalApiCalls >= point.dailyApiCap
       ? 'text-[#DC2626]'
       : point.totalApiCalls >= point.warningThreshold
-        ? 'text-[#D97706]'
+        ? 'text-[#2F5BFF]'
         : 'text-[#15803D]';
 
   return (
-    <div className="bg-white text-[#00205B] border border-slate-200 rounded-xl p-3.5 shadow-lg text-xs min-w-[220px]">
+    <div className="bg-white text-[#0B1A5C] border border-slate-200 rounded-xl p-3.5 shadow-lg text-xs min-w-[220px]">
       <div className="flex items-center justify-between gap-4 pb-2 border-b border-slate-200">
-        <span className="font-bold text-[#00205B]">{point.date}</span>
+        <span className="font-bold text-[#0B1A5C]">{point.date}</span>
         <span className={`font-bold ${statusColorClass}`}>{statusText}</span>
       </div>
 
       <div className="mt-2.5 space-y-1.5">
         <div className="flex items-center justify-between gap-4">
-          <span className="text-[#00205B]/70">API Writes</span>
+          <span className="text-[#0B1A5C]/70">API Writes</span>
           <span className="font-mono font-bold tabular-nums">
             {point.apiWrites.toLocaleString()}
           </span>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <span className="text-[#00205B]/70">Webhook Events</span>
+          <span className="text-[#0B1A5C]/70">Webhook Events</span>
           <span className="font-mono font-bold tabular-nums">
             {point.webhookEvents.toLocaleString()}
           </span>
         </div>
         <div className="flex items-center justify-between gap-4 pt-1.5 border-t border-slate-100">
-          <span className="font-bold text-[#00205B]">Total API Calls</span>
-          <span className="font-mono font-extrabold tabular-nums text-[#003087]">
+          <span className="font-bold text-[#0B1A5C]">Total API Calls</span>
+          <span className="font-mono font-extrabold tabular-nums text-[#0B1A5C]">
             {point.totalApiCalls.toLocaleString()}
           </span>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <span className="text-[#00205B]/70">DAILY_API_CALL_CAP</span>
+          <span className="text-[#0B1A5C]/70">DAILY_API_CALL_CAP</span>
           <span className="font-mono font-bold tabular-nums text-[#DC2626]">
             {point.dailyApiCap.toLocaleString()}
           </span>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <span className="text-[#00205B]/70">Cap Utilization</span>
+          <span className="text-[#0B1A5C]/70">Cap Utilization</span>
           <span className="font-mono font-bold tabular-nums">{point.utilizationPct}%</span>
         </div>
       </div>
@@ -147,22 +147,22 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
     <section
       aria-label="Daily API Call Volume Monitor"
       data-testid="admin-api-volume-widget"
-      className="rounded-2xl bg-white text-[#00205B] border border-slate-200 overflow-hidden"
+      className="rounded-2xl bg-white text-[#0B1A5C] border border-slate-200 overflow-hidden"
     >
       {/* Header Row */}
       <div className="px-6 py-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0056D2]">
-            <Activity className="w-4 h-4 text-[#F2A900] shrink-0" />
+          <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2F5BFF]">
+            <Activity className="w-4 h-4 text-[#2F5BFF] shrink-0" />
             <span>API Throughput &amp; Rate Limit Thresholds</span>
             <span className="text-slate-300" aria-hidden="true">
               ·
             </span>
-            <span className="font-mono text-[#5B6B82] normal-case">
+            <span className="font-mono text-[#5A6B84] normal-case">
               DAILY_API_CALL_CAP={spend.envDailyApiCap.toLocaleString()}
             </span>
           </div>
-          <h2 className="mt-1 text-lg font-extrabold text-[#0F172A]">
+          <h2 className="mt-1 text-lg font-extrabold text-[#0B0F14]">
             Daily API Call Volume vs. Cap Threshold
           </h2>
         </div>
@@ -181,8 +181,8 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
                 onClick={() => setWindowRange(days)}
                 className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   windowRange === days
-                    ? 'bg-[#0056D2] text-white shadow-sm'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    ? 'bg-[#2F5BFF] text-white shadow-sm'
+                    : 'text-[#46536A] hover:text-[#0B0F14]'
                 }`}
               >
                 {days}D
@@ -200,8 +200,8 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
               onClick={() => setScaleMode('cap')}
               className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 scaleMode === 'cap'
-                  ? 'bg-[#0056D2] text-white shadow-sm'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'bg-[#2F5BFF] text-white shadow-sm'
+                  : 'text-[#46536A] hover:text-[#0B0F14]'
               }`}
             >
               Cap Scale
@@ -211,8 +211,8 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
               onClick={() => setScaleMode('activity')}
               className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 scaleMode === 'activity'
-                  ? 'bg-[#0056D2] text-white shadow-sm'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'bg-[#2F5BFF] text-white shadow-sm'
+                  : 'text-[#46536A] hover:text-[#0B0F14]'
               }`}
             >
               Zoom Activity
@@ -224,7 +224,7 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
               thresholdState === 'exceeded'
                 ? 'bg-red-50 border-red-200 text-[#DC2626]'
                 : thresholdState === 'warning'
-                  ? 'bg-amber-50 border-amber-200 text-[#D97706]'
+                  ? 'bg-amber-50 border-amber-200 text-[#2F5BFF]'
                   : 'bg-emerald-50 border-emerald-200 text-[#15803D]'
             }`}
           >
@@ -249,43 +249,43 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
       {/* Tabular Summary Strip (Single-Elevation Hairline Grid) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border-b border-slate-200 bg-slate-50/60">
         <div className="px-6 py-4">
-          <p className="text-xs font-medium text-[#00205B]/65">Today&apos;s API Calls</p>
-          <p className="mt-1 text-2xl font-extrabold font-mono tabular-nums text-[#00205B]">
+          <p className="text-xs font-medium text-[#0B1A5C]/65">Today&apos;s API Calls</p>
+          <p className="mt-1 text-2xl font-extrabold font-mono tabular-nums text-[#0B1A5C]">
             {todayCalls.toLocaleString()}
           </p>
-          <p className="mt-0.5 text-[11px] font-mono tabular-nums text-[#00205B]/65">
+          <p className="mt-0.5 text-[11px] font-mono tabular-nums text-[#0B1A5C]/65">
             {todayPct}% of daily limit
           </p>
         </div>
 
         <div className="px-6 py-4">
-          <p className="text-xs font-medium text-[#00205B]/65">Active Cap (DAILY_API_CALL_CAP)</p>
+          <p className="text-xs font-medium text-[#0B1A5C]/65">Active Cap (DAILY_API_CALL_CAP)</p>
           <p className="mt-1 text-2xl font-extrabold font-mono tabular-nums text-[#DC2626]">
             {activeCap.toLocaleString()}
           </p>
-          <p className="mt-0.5 text-[11px] font-mono tabular-nums text-[#00205B]/65">
+          <p className="mt-0.5 text-[11px] font-mono tabular-nums text-[#0B1A5C]/65">
             Warn at {warningThreshold.toLocaleString()} ({warningPct}%)
           </p>
         </div>
 
         <div className="px-6 py-4">
-          <p className="text-xs font-medium text-[#00205B]/65">
+          <p className="text-xs font-medium text-[#0B1A5C]/65">
             Peak Day ({windowRange}D Window)
           </p>
-          <p className="mt-1 text-2xl font-extrabold font-mono tabular-nums text-[#003087]">
+          <p className="mt-1 text-2xl font-extrabold font-mono tabular-nums text-[#0B1A5C]">
             {peakCalls.toLocaleString()}
           </p>
-          <p className="mt-0.5 text-[11px] font-mono tabular-nums text-[#00205B]/65">
+          <p className="mt-0.5 text-[11px] font-mono tabular-nums text-[#0B1A5C]/65">
             {totalWindowCalls.toLocaleString()} total in {windowRange}d
           </p>
         </div>
 
         <div className="px-6 py-4">
-          <p className="text-xs font-medium text-[#00205B]/65">Remaining Headroom Today</p>
+          <p className="text-xs font-medium text-[#0B1A5C]/65">Remaining Headroom Today</p>
           <p className="mt-1 text-2xl font-extrabold font-mono tabular-nums text-[#15803D]">
             {remainingHeadroom.toLocaleString()}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#00205B]/65">
+          <p className="mt-0.5 text-[11px] text-[#0B1A5C]/65">
             Includes writes &amp; webhooks
           </p>
         </div>
@@ -300,11 +300,11 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
               margin={{ top: 18, right: 20, left: 4, bottom: 4 }}
               barCategoryGap="24%"
             >
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#DFE6F2" />
               <XAxis
                 dataKey="label"
-                tick={{ fill: '#334155', fontSize: 11, fontFamily: 'monospace' }}
-                axisLine={{ stroke: '#CBD5E1' }}
+                tick={{ fill: '#2A3444', fontSize: 11, fontFamily: 'monospace' }}
+                axisLine={{ stroke: '#C9D2E0' }}
                 tickLine={false}
               />
               <YAxis
@@ -312,7 +312,7 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
                 allowDecimals={false}
                 width={54}
                 tickFormatter={(val: number) => val.toLocaleString()}
-                tick={{ fill: '#334155', fontSize: 11, fontFamily: 'monospace' }}
+                tick={{ fill: '#2A3444', fontSize: 11, fontFamily: 'monospace' }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -325,12 +325,12 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
                 <>
                   <ReferenceLine
                     y={warningThreshold}
-                    stroke="#D97706"
+                    stroke="#2F5BFF"
                     strokeDasharray="4 4"
                     label={{
                       value: `Warning (${warningPct}%): ${warningThreshold.toLocaleString()}`,
                       position: 'insideTopRight',
-                      fill: '#B45309',
+                      fill: '#0B1A5C',
                       fontSize: 11,
                       fontWeight: 700,
                     }}
@@ -363,8 +363,8 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
                     entry.totalApiCalls >= entry.dailyApiCap
                       ? '#DC2626'
                       : entry.totalApiCalls >= entry.warningThreshold
-                        ? '#D97706'
-                        : '#003087';
+                        ? '#2F5BFF'
+                        : '#0B1A5C';
                   return <Cell key={entry.date} fill={barFill} />;
                 })}
               </Bar>
@@ -373,7 +373,7 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
                 dataKey="webhookEvents"
                 name="Webhook Events"
                 stackId="api"
-                fill="#F2A900"
+                fill="#D4F53C"
                 radius={[4, 4, 0, 0]}
                 maxBarSize={42}
               />
@@ -382,18 +382,18 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
         </div>
 
         {/* Clean Unboxed Legend & Empty-Traffic Explanatory Note */}
-        <div className="mt-4 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#00205B]/75">
+        <div className="mt-4 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#0B1A5C]/75">
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="w-2.5 h-2.5 rounded-xs bg-[#003087]" aria-hidden="true" />
+              <span className="w-2.5 h-2.5 rounded-xs bg-[#0B1A5C]" aria-hidden="true" />
               <span>API Writes (Nominal)</span>
             </span>
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="w-2.5 h-2.5 rounded-xs bg-[#F2A900]" aria-hidden="true" />
+              <span className="w-2.5 h-2.5 rounded-xs bg-[#D4F53C]" aria-hidden="true" />
               <span>Inbound Webhooks</span>
             </span>
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="w-3 border-t-2 border-dashed border-[#D97706]" aria-hidden="true" />
+              <span className="w-3 border-t-2 border-dashed border-[#2F5BFF]" aria-hidden="true" />
               <span>Warning Threshold ({warningPct}%)</span>
             </span>
             <span className="inline-flex items-center gap-1.5 font-medium">
@@ -402,7 +402,7 @@ export function AdminApiVolumeChart({ spend }: AdminApiVolumeChartProps) {
             </span>
           </div>
 
-          <p className="text-[11px] text-[#00205B]/65">
+          <p className="text-[11px] text-[#0B1A5C]/65">
             {totalWindowCalls === 0
               ? 'No API writes recorded in this window yet; learner writes and webhook deliveries update this chart live.'
               : scaleMode === 'cap'

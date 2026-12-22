@@ -483,7 +483,7 @@ export function CoursesDirectoryClient({
     };
 
     return (
-      <div className="min-h-screen flex flex-col bg-[#F8FAFC] overflow-x-clip">
+      <div className="min-h-screen flex flex-col bg-[#FFFFFF] overflow-x-clip">
         <Header
           onNavigate={handleNavigate}
           onOpenAccount={() => setAccountOpen(true)}
@@ -557,7 +557,7 @@ export function CoursesDirectoryClient({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F1F5F9] text-[#0F172A] overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#EEF2F9] text-[#0B0F14] overflow-x-clip">
       <motion.div
         animate={
           accountOpen && !prefersReducedMotion
@@ -565,7 +565,7 @@ export function CoursesDirectoryClient({
             : { scale: 1, borderRadius: '0px' }
         }
         transition={SPRING_CRITICALLY_DAMPED}
-        className="min-h-screen flex flex-col bg-[#F8FAFC] origin-top overflow-x-clip"
+        className="min-h-screen flex flex-col bg-[#FFFFFF] origin-top overflow-x-clip"
       >
         <Header
           activeView="home"
@@ -582,16 +582,16 @@ export function CoursesDirectoryClient({
             <div className="max-w-[1200px] mx-auto px-5 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
               <Link
                 href="/"
-                className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-[#475569] hover:text-[#0F172A]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-[#46536A] hover:text-[#0B0F14]"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back to Home</span>
               </Link>
               <Link
                 href="/pricing"
-                className="inline-flex min-h-[44px] items-center font-bold text-[#0056D2] hover:text-[#0041A3]"
+                className="inline-flex min-h-[44px] items-center font-bold text-[#2F5BFF] hover:text-[#0B1A5C]"
               >
-                Start 7-day free trial on Apex Plus →
+                Start 7-day free trial on NiZ Plus →
               </Link>
             </div>
           </div>

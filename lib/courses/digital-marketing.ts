@@ -9,9 +9,9 @@ export const DIGITAL_MARKETING_COURSE: Course = {
   subtitle:
     'Start from full-funnel customer journeys and value propositions, then master search intent SEO, landing page CRO, CTR/CPC/CPA unit economics, ROAS & CAC payback calculators, clean UTM builders, paid bid ceilings, and lifecycle automation.',
   instructor: {
-    name: 'Apex Academic Board',
+    name: 'NiZ Academy',
     role: 'Curriculum Review Council',
-    organization: 'Apex Academy',
+    organization: 'NiZ Academy',
   },
   thumbnailKey: 'ux-product',
   primaryMode: 'sandbox',

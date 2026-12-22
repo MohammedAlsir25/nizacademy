@@ -5,8 +5,8 @@ import BoxLoader from '@/components/ui/box-loader';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
-  title: 'Reset Password — Apex Academy',
-  description: 'Request a secure password reset link for your Apex Academy account.',
+  title: 'Reset Password — NiZ Academy',
+  description: 'Request a secure password reset link for your NiZ Academy account.',
 };
 
 export default function ForgotPasswordPage() {

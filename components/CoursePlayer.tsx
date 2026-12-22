@@ -158,7 +158,7 @@ interface AchievementEvent {
   subtitle?: string;
 }
 
-const BRAND_CONFETTI_COLORS = ['#F2A900', '#FFE264', '#FFFFFF', '#307FE2'];
+const BRAND_CONFETTI_COLORS = ['#D4F53C', '#D4F53C', '#FFFFFF', '#2F5BFF'];
 
 const ONBOARDING_STORAGE_KEY = 'apex_workspace_onboarding_v1';
 const ONBOARDING_CHANGE_EVENT = 'apex-workspace-onboarding-change';
@@ -1065,14 +1065,14 @@ function ModuleWorkspace({
           isCapstone: false,
           rubricScore: totalScore,
           subtitle:
-            'Final project passed! A paid plan (Verified Certificate Pass or Apex Plus) issues your verified certificate.',
+            'Final project passed! A paid plan (Verified Certificate Pass or NiZ Plus) issues your verified certificate.',
         });
         return;
       }
 
       const code =
         certificate?.verificationCode ??
-        `APEX-2026-${course.id.slice(0, 4).toUpperCase()}-${String(
+        `NIZ-2027-${course.id.slice(0, 4).toUpperCase()}-${String(
           1000 + ((totalScore * 37 + capstoneTitle.length * 101) % 9000)
         )}`;
 
@@ -1089,9 +1089,9 @@ function ModuleWorkspace({
         rubricScore: totalScore,
         rubricBreakdown: breakdown,
         skillsVerified: COURSE_SKILLS_VERIFIED[course.id] ?? course.outcomes,
-        instructorName: 'Apex Academy',
-        instructorRole: 'Apex Academy',
-        instructorOrg: 'Apex Academy',
+        instructorName: 'NiZ Academy',
+        instructorRole: 'NiZ Academy',
+        instructorOrg: 'NiZ Academy',
         issuedAt: new Date().toISOString(),
       });
 
@@ -1254,15 +1254,15 @@ function ModuleWorkspace({
   ]);
 
   return (
-    <div className="flex-1 min-w-0 bg-[#F8FAFC] px-4 sm:px-6 pt-4 sm:pt-8 pb-28 md:pb-8">
+    <div className="flex-1 min-w-0 bg-[#FFFFFF] px-4 sm:px-6 pt-4 sm:pt-8 pb-28 md:pb-8">
       <div className="max-w-[960px] mx-auto w-full space-y-6 sm:space-y-8">
         {/* STAGE 1: LESSON HANDBOOK & STUDY COMPANION (Read Above) */}
         <section
           aria-label="Lesson Reading & Study Guide"
-          className="rounded-2xl bg-white text-[#0F172A] border border-slate-200 shadow-sm p-4 sm:p-8"
+          className="rounded-2xl bg-white text-[#0B0F14] border border-slate-200 shadow-sm p-4 sm:p-8"
         >
           <div className="flex items-center justify-between gap-3 pb-4 border-b border-slate-200">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0056D2]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#2F5BFF]">
               {activeModule.mode === 'sandbox' && activeModule.runtime === 'sql' ? (
                 <Database className="w-4 h-4" />
               ) : activeModule.mode === 'sandbox' ? (
@@ -1276,12 +1276,12 @@ function ModuleWorkspace({
                 Lesson {activeModule.number} · {activeModule.scaffoldingStage}
               </span>
             </div>
-            <span className="text-xs font-medium text-[#5B6B82] tabular-nums">
+            <span className="text-xs font-medium text-[#5A6B84] tabular-nums">
               {activeModule.durationMinutes} min
             </span>
           </div>
 
-          <h2 className="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+          <h2 className="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B0F14]">
             {activeModule.title}
           </h2>
 
@@ -1298,11 +1298,11 @@ function ModuleWorkspace({
               onClick={() => setStudyTab('handbook')}
               className={`min-h-[44px] min-w-0 px-2 sm:px-3 py-2 rounded-xl border text-left flex items-center gap-1.5 sm:gap-2 transition-colors cursor-pointer ${
                 studyTab === 'handbook'
-                  ? 'bg-[#EFF6FF] border-[#0056D2] text-[#0F172A]'
-                  : 'bg-[#F8FAFC] border-slate-200 text-[#475569] hover:border-[#0056D2]/40'
+                  ? 'bg-[#EEF2FF] border-[#2F5BFF] text-[#0B0F14]'
+                  : 'bg-[#FFFFFF] border-slate-200 text-[#46536A] hover:border-[#2F5BFF]/40'
               }`}
             >
-              <span className="w-5 h-5 rounded-full bg-[#0056D2] text-white text-[11px] font-bold flex items-center justify-center shrink-0 tabular-nums">
+              <span className="w-5 h-5 rounded-full bg-[#2F5BFF] text-white text-[11px] font-bold flex items-center justify-center shrink-0 tabular-nums">
                 1
               </span>
               <span className="text-[11px] sm:text-xs font-bold truncate">Handbook</span>
@@ -1316,14 +1316,14 @@ function ModuleWorkspace({
                 savedModule?.quizPassed
                   ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
                   : studyTab === 'quiz'
-                    ? 'bg-[#EFF6FF] border-[#0056D2] text-[#0F172A]'
-                    : 'bg-[#F8FAFC] border-slate-200 text-[#475569] hover:border-[#0056D2]/40'
+                    ? 'bg-[#EEF2FF] border-[#2F5BFF] text-[#0B0F14]'
+                    : 'bg-[#FFFFFF] border-slate-200 text-[#46536A] hover:border-[#2F5BFF]/40'
               }`}
             >
               {savedModule?.quizPassed ? (
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               ) : (
-                <span className="w-5 h-5 rounded-full bg-slate-200 text-[#0F172A] text-[11px] font-bold flex items-center justify-center shrink-0 tabular-nums">
+                <span className="w-5 h-5 rounded-full bg-slate-200 text-[#0B0F14] text-[11px] font-bold flex items-center justify-center shrink-0 tabular-nums">
                   2
                 </span>
               )}
@@ -1338,13 +1338,13 @@ function ModuleWorkspace({
               className={`min-h-[44px] min-w-0 px-2 sm:px-3 py-2 rounded-xl border text-left flex items-center gap-1.5 sm:gap-2 transition-colors cursor-pointer ${
                 savedModule?.completed
                   ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
-                  : 'bg-[#F8FAFC] border-slate-200 text-[#475569] hover:border-[#0056D2]/40'
+                  : 'bg-[#FFFFFF] border-slate-200 text-[#46536A] hover:border-[#2F5BFF]/40'
               }`}
             >
               {savedModule?.completed ? (
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               ) : (
-                <span className="w-5 h-5 rounded-full bg-slate-200 text-[#0F172A] text-[11px] font-bold flex items-center justify-center shrink-0 tabular-nums">
+                <span className="w-5 h-5 rounded-full bg-slate-200 text-[#0B0F14] text-[11px] font-bold flex items-center justify-center shrink-0 tabular-nums">
                   3
                 </span>
               )}
@@ -1355,15 +1355,15 @@ function ModuleWorkspace({
           </div>
 
           {/* Study Companion Navigation Tabs */}
-          <div role="group" aria-label="Study companion" className="mt-3 flex w-full sm:inline-flex sm:w-auto gap-1 p-1 rounded-xl bg-[#F1F5F9] border border-slate-200">
+          <div role="group" aria-label="Study companion" className="mt-3 flex w-full sm:inline-flex sm:w-auto gap-1 p-1 rounded-xl bg-[#EEF2F9] border border-slate-200">
             <button
               type="button"
               aria-pressed={studyTab === 'handbook'}
               onClick={() => setStudyTab('handbook')}
               className={`relative flex-1 sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 min-h-[44px] min-w-0 px-1.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                 studyTab === 'handbook'
-                  ? 'text-[#0056D2]'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'text-[#2F5BFF]'
+                  : 'text-[#46536A] hover:text-[#0B0F14]'
               }`}
             >
               {studyTab === 'handbook' && (
@@ -1382,8 +1382,8 @@ function ModuleWorkspace({
               onClick={() => setStudyTab('quiz')}
               className={`relative flex-1 sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 min-h-[44px] min-w-0 px-1.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                 studyTab === 'quiz'
-                  ? 'text-[#0056D2]'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'text-[#2F5BFF]'
+                  : 'text-[#46536A] hover:text-[#0B0F14]'
               }`}
             >
               {studyTab === 'quiz' && (
@@ -1394,7 +1394,7 @@ function ModuleWorkspace({
                 />
               )}
               {savedModule?.quizPassed ? (
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#F2A900] relative z-10" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5BFF] relative z-10" />
               ) : (
                 <HelpCircle className="w-3.5 h-3.5 max-[400px]:hidden shrink-0 relative z-10" />
               )}
@@ -1406,8 +1406,8 @@ function ModuleWorkspace({
               onClick={() => setStudyTab('notes')}
               className={`relative flex-1 sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 min-h-[44px] min-w-0 px-1.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                 studyTab === 'notes'
-                  ? 'text-[#0056D2]'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'text-[#2F5BFF]'
+                  : 'text-[#46536A] hover:text-[#0B0F14]'
               }`}
             >
               {studyTab === 'notes' && (
@@ -1426,8 +1426,8 @@ function ModuleWorkspace({
               onClick={() => setStudyTab('qa')}
               className={`relative flex-1 sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 min-h-[44px] min-w-0 px-1.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                 studyTab === 'qa'
-                  ? 'text-[#0056D2]'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'text-[#2F5BFF]'
+                  : 'text-[#46536A] hover:text-[#0B0F14]'
               }`}
             >
               {studyTab === 'qa' && (
@@ -1448,12 +1448,12 @@ function ModuleWorkspace({
               {handbook ? (
                 <>
                   {/* Puzzle Piece Strip */}
-                  <div className="rounded-2xl bg-[#EFF6FF] border border-[#0056D2]/15 p-4 space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#0056D2]">
-                      <Puzzle className="w-4 h-4 text-[#F2A900] shrink-0" />
+                  <div className="rounded-2xl bg-[#EEF2FF] border border-[#2F5BFF]/15 p-4 space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#2F5BFF]">
+                      <Puzzle className="w-4 h-4 text-[#2F5BFF] shrink-0" />
                       <span>{renderInlineFormattedText(handbook.puzzlePiece, 'light')}</span>
                     </div>
-                    <p className="text-sm text-[#334155] leading-relaxed">
+                    <p className="text-sm text-[#2A3444] leading-relaxed">
                       {renderInlineFormattedText(activeModule.lessonSummary, 'light')}
                     </p>
                   </div>
@@ -1464,11 +1464,11 @@ function ModuleWorkspace({
                   {/* Theory Section Group */}
                   <div className="space-y-4 pt-1">
                     <div className="flex items-center justify-between gap-2 px-1">
-                      <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-[#0056D2]">
-                        <BookOpen className="w-3.5 h-3.5 text-[#0056D2]" />
+                      <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-[#2F5BFF]">
+                        <BookOpen className="w-3.5 h-3.5 text-[#2F5BFF]" />
                         <span>Theory &amp; Core Concepts</span>
                       </span>
-                      <span className="text-[11px] font-semibold text-[#5B6B82] tabular-nums">
+                      <span className="text-[11px] font-semibold text-[#5A6B84] tabular-nums">
                         {handbook.sections.length} Reading Cards
                       </span>
                     </div>
@@ -1486,13 +1486,13 @@ function ModuleWorkspace({
                   </div>
 
                   {/* Live Runnable Example (Warm Sun Marigold Card + Academic Cobalt Frame) */}
-                  <div className="rounded-2xl bg-[#FEFCE8] text-[#0F172A] p-5 sm:p-6 space-y-3 border-2 border-[#0056D2]/30">
+                  <div className="rounded-2xl bg-[#FBFEEF] text-[#0B0F14] p-5 sm:p-6 space-y-3 border-2 border-[#2F5BFF]/30">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#0056D2]">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#2F5BFF]">
                           Walkthrough Example
                         </p>
-                        <h3 className="text-sm font-extrabold text-[#0F172A] mt-0.5">
+                        <h3 className="text-sm font-extrabold text-[#0B0F14] mt-0.5">
                           {renderInlineFormattedText(handbook.liveExample.title, 'light')}
                         </h3>
                       </div>
@@ -1501,7 +1501,7 @@ function ModuleWorkspace({
                         <button
                           type="button"
                           onClick={handleLoadExampleIntoWorkspace}
-                          className="inline-flex items-center gap-1.5 min-h-[44px] max-w-full px-3.5 py-1.5 rounded-full bg-[#F2A900] hover:bg-[#FBBF24] text-[#0F172A] text-xs font-bold text-left transition-colors cursor-pointer shadow-xs"
+                          className="inline-flex items-center gap-1.5 min-h-[44px] max-w-full px-3.5 py-1.5 rounded-full bg-[#D4F53C] hover:bg-[#D4F53C] text-[#0B0F14] text-xs font-bold text-left transition-colors cursor-pointer shadow-xs"
                         >
                           {loadedExampleBanner ? (
                             <>
@@ -1518,19 +1518,19 @@ function ModuleWorkspace({
                       )}
                     </div>
 
-                    <p className="text-xs text-[#334155] leading-relaxed">
+                    <p className="text-xs text-[#2A3444] leading-relaxed">
                       {renderInlineFormattedText(handbook.liveExample.description, 'dark')}
                     </p>
 
-                    <pre tabIndex={0} role="region" aria-label="Code example" className="rounded-xl bg-[#FFFDF7] border border-[#0056D2]/25 p-3.5 font-mono text-xs text-[#0F172A] overflow-x-auto whitespace-pre-wrap break-words leading-relaxed">
+                    <pre tabIndex={0} role="region" aria-label="Code example" className="rounded-xl bg-[#FFFFFF] border border-[#2F5BFF]/25 p-3.5 font-mono text-xs text-[#0B0F14] overflow-x-auto whitespace-pre-wrap break-words leading-relaxed">
                       {handbook.liveExample.code}
                     </pre>
 
-                    <div className="rounded-xl bg-[#FEF3C7] border border-[#F2A900]/60 p-3 space-y-1">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#92400E]">
+                    <div className="rounded-xl bg-[#F2FBD2] border border-[#D4F53C]/60 p-3 space-y-1">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#0B1A5C]">
                         Expected Output
                       </p>
-                      <pre className="font-mono text-xs text-[#0F172A] whitespace-pre-wrap">
+                      <pre className="font-mono text-xs text-[#0B0F14] whitespace-pre-wrap">
                         {handbook.liveExample.expectedOutput}
                       </pre>
                     </div>
@@ -1538,8 +1538,8 @@ function ModuleWorkspace({
 
                   {/* Wrong vs Right Beginner Mistake Comparison */}
                   <div className="rounded-2xl border border-amber-200 bg-amber-50/75 p-4 sm:p-5 space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#0F172A]">
-                      <AlertTriangle className="w-4 h-4 text-[#F2A900] shrink-0" />
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#0B0F14]">
+                      <AlertTriangle className="w-4 h-4 text-[#2F5BFF] shrink-0" />
                       <span>Common Beginner Mistake: {renderInlineFormattedText(handbook.commonMistake.title, 'light')}</span>
                     </div>
 
@@ -1563,7 +1563,7 @@ function ModuleWorkspace({
                       </div>
                     </div>
 
-                    <p className="text-xs text-[#334155] leading-relaxed">
+                    <p className="text-xs text-[#2A3444] leading-relaxed">
                       {renderInlineFormattedText(handbook.commonMistake.whyItHappens, 'light')}
                     </p>
                   </div>
@@ -1584,11 +1584,11 @@ function ModuleWorkspace({
                   />
                 </>
               ) : (
-                <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200 text-[#0F172A] p-5 space-y-3">
-                  <h3 className="text-base font-extrabold text-[#0F172A]">
+                <div className="rounded-2xl bg-[#FFFFFF] border border-slate-200 text-[#0B0F14] p-5 space-y-3">
+                  <h3 className="text-base font-extrabold text-[#0B0F14]">
                     {activeModule.title}
                   </h3>
-                  <p className="text-xs text-[#475569] leading-relaxed">
+                  <p className="text-xs text-[#46536A] leading-relaxed">
                     {renderInlineFormattedText(activeModule.lessonSummary, 'light')}
                   </p>
                 </div>
@@ -1599,16 +1599,16 @@ function ModuleWorkspace({
                 <button
                   type="button"
                   onClick={handleDownloadCheatSheet}
-                  className="tactile-press inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full border border-slate-300 hover:border-[#0056D2] bg-white text-xs font-bold text-center leading-snug text-[#0F172A] transition-colors cursor-pointer"
+                  className="tactile-press inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full border border-slate-300 hover:border-[#2F5BFF] bg-white text-xs font-bold text-center leading-snug text-[#0B0F14] transition-colors cursor-pointer"
                 >
-                  <Download className="w-4 h-4 text-[#0056D2]" />
+                  <Download className="w-4 h-4 text-[#2F5BFF]" />
                   <span>Download Cheat Sheet (.md)</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleJumpToPractice}
-                  className="tactile-press squash-cta inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold text-center leading-snug shadow-sm cursor-pointer"
+                  className="tactile-press squash-cta inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold text-center leading-snug shadow-sm cursor-pointer"
                 >
                   <span>
                     {activeModule.mode === 'sandbox'
@@ -1626,8 +1626,8 @@ function ModuleWorkspace({
           {/* TAB 2: QUICK KNOWLEDGE CHECK */}
           {studyTab === 'quiz' && (
             <div className="mt-6 space-y-4">
-              <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5 space-y-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0056D2]">
+              <div className="rounded-2xl bg-[#FFFFFF] border border-slate-200 p-5 space-y-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#2F5BFF]">
                   Quick Concept Check
                   {studyPack.knowledgeChecks.length > 1
                     ? ` · ${studyPack.knowledgeChecks.length} questions, all must be correct`
@@ -1636,13 +1636,13 @@ function ModuleWorkspace({
                 {savedModule?.completed &&
                   !savedModule?.quizPassed &&
                   activeIndex < course.modules.length - 1 && (
-                    <p className="text-xs font-semibold text-[#0F172A] bg-[#FEF3C7] border border-[#F2A900]/45 rounded-lg px-3 py-2">
+                    <p className="text-xs font-semibold text-[#0B0F14] bg-[#F2FBD2] border border-[#D4F53C]/45 rounded-lg px-3 py-2">
                       Lesson work verified! Answer this quick check to unlock the next lesson.
                     </p>
                   )}
                 {studyPack.knowledgeChecks.map((check, qIdx) => (
                   <div key={check.question} className="space-y-2.5">
-                    <p className="text-sm font-bold text-[#0F172A] leading-snug">
+                    <p className="text-sm font-bold text-[#0B0F14] leading-snug">
                       {studyPack.knowledgeChecks.length > 1 ? `${qIdx + 1}. ` : ''}
                       {renderInlineFormattedText(check.question, 'light')}
                     </p>
@@ -1672,8 +1672,8 @@ function ModuleWorkspace({
                                 : quizSubmitted && selected && !isCorrect
                                   ? 'bg-red-50 border-red-400 text-red-950'
                                   : selected
-                                    ? 'bg-[#0056D2] border-[#0056D2] text-white'
-                                    : 'bg-white border-slate-200 text-[#0F172A] hover:border-[#0056D2]'
+                                    ? 'bg-[#2F5BFF] border-[#2F5BFF] text-white'
+                                    : 'bg-white border-slate-200 text-[#0B0F14] hover:border-[#2F5BFF]'
                             }`}
                           >
                             {renderInlineFormattedText(opt, 'light')}
@@ -1700,7 +1700,7 @@ function ModuleWorkspace({
                   type="button"
                   disabled={selectedQuizOptions.some((opt) => opt === null)}
                   onClick={handleCheckQuiz}
-                  className="tactile-press min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold disabled:opacity-40 cursor-pointer shadow-sm"
+                  className="tactile-press min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold disabled:opacity-40 cursor-pointer shadow-sm"
                 >
                   Check Answer{studyPack.knowledgeChecks.length > 1 ? 's' : ''}
                 </button>
@@ -1722,7 +1722,7 @@ function ModuleWorkspace({
                             initial={{ rotate: -20, scale: 0.5 }}
                             animate={{ rotate: [0, 12, -8, 0], scale: [0.7, 1.18, 1] }}
                             transition={{ duration: 0.45 }}
-                            className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#F2A900] text-[#0F172A]"
+                            className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#D4F53C] text-[#0B0F14]"
                           >
                             <Sparkles className="w-3.5 h-3.5" />
                           </motion.span>
@@ -1744,7 +1744,7 @@ function ModuleWorkspace({
           {studyTab === 'notes' && (
             <div className="mt-6 space-y-4">
               <form onSubmit={handleAddNote} className="space-y-2.5">
-                <div className="flex items-center justify-between text-[11px] font-semibold text-[#0056D2]">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-[#2F5BFF]">
                   <span>Lesson {activeModule.number} Notes</span>
                   <span>Saved automatically</span>
                 </div>
@@ -1753,18 +1753,18 @@ function ModuleWorkspace({
                   value={noteInput}
                   onChange={(e) => setNoteInput(e.target.value)}
                   placeholder="Write down a takeaway, command syntax, or reminder..."
-                  className="w-full rounded-xl bg-[#F8FAFC] border border-slate-300 p-3 text-xs text-[#0F172A] focus:outline-none focus:border-[#0056D2]"
+                  className="w-full rounded-xl bg-[#FFFFFF] border border-slate-300 p-3 text-xs text-[#0B0F14] focus:outline-none focus:border-[#2F5BFF]"
                 />
                 <button
                   type="submit"
-                  className="tactile-press px-4 py-2 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer"
+                  className="tactile-press px-4 py-2 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer"
                 >
                   Save Lesson Note
                 </button>
               </form>
 
               {notes.length === 0 ? (
-                <p className="text-xs text-[#5B6B82] pt-2">
+                <p className="text-xs text-[#5A6B84] pt-2">
                   No notes yet for Lesson {activeModule.number}.
                 </p>
               ) : (
@@ -1772,10 +1772,10 @@ function ModuleWorkspace({
                   {notes.map((n) => (
                     <div
                       key={n.id}
-                      className="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3 text-xs space-y-1.5"
+                      className="rounded-xl bg-[#FFFFFF] border border-slate-200 p-3 text-xs space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono font-bold text-[#0056D2]">
+                        <span className="font-mono font-bold text-[#2F5BFF]">
                           {n.timestampLabel}
                         </span>
                         <button
@@ -1787,7 +1787,7 @@ function ModuleWorkspace({
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
-                      <p className="text-[#334155] leading-relaxed">{n.text}</p>
+                      <p className="text-[#2A3444] leading-relaxed">{n.text}</p>
                     </div>
                   ))}
                 </div>
@@ -1804,19 +1804,19 @@ function ModuleWorkspace({
                   value={qaInput}
                   onChange={(e) => setQaInput(e.target.value)}
                   placeholder="Ask a question about this lesson..."
-                  className="flex-1 min-w-0 rounded-xl bg-[#F8FAFC] border border-slate-300 px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#0056D2]"
+                  className="flex-1 min-w-0 rounded-xl bg-[#FFFFFF] border border-slate-300 px-3 py-2 text-xs text-[#0B0F14] focus:outline-none focus:border-[#2F5BFF]"
                 />
                 <button
                   type="submit"
-                  className="tactile-press px-4 py-2 rounded-xl bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold shrink-0 cursor-pointer"
+                  className="tactile-press px-4 py-2 rounded-xl bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold shrink-0 cursor-pointer"
                 >
                   Post
                 </button>
               </form>
 
-              <p className="text-[11px] text-[#5B6B82] leading-relaxed">
+              <p className="text-[11px] text-[#5A6B84] leading-relaxed">
                 Questions you post are saved in your account. The two sample
-                questions below are written by Apex Academy to show the kind
+                questions below are written by NiZ Academy to show the kind
                 of thing learners ask — they are not posts from real
                 learners, and they have no like counts.
               </p>
@@ -1825,23 +1825,23 @@ function ModuleWorkspace({
                 {combinedQa.map((q) => (
                   <div
                     key={q.id}
-                    className="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 text-xs space-y-2"
+                    className="rounded-xl bg-[#FFFFFF] border border-slate-200 p-3.5 text-xs space-y-2"
                   >
-                    <div className="flex items-center justify-between gap-2 text-[11px] text-[#5B6B82]">
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-[#5A6B84]">
                       {q.sample ? (
-                        <span className="inline-flex items-center rounded-full bg-[#FFFBEB] border border-[#F2A900]/60 px-2 py-0.5 font-extrabold uppercase tracking-[0.04em] text-[#92400E]">
+                        <span className="inline-flex items-center rounded-full bg-[#FBFEEF] border border-[#D4F53C]/60 px-2 py-0.5 font-extrabold uppercase tracking-[0.04em] text-[#0B1A5C]">
                           Sample question — not a real learner
                         </span>
                       ) : (
                         <>
-                          <span className="font-bold text-[#0F172A]">
+                          <span className="font-bold text-[#0B0F14]">
                             {q.author} · {q.role}
                           </span>
                           <button
                             type="button"
                             onClick={() => onUpvoteQaPost(activeModule.id, q)}
                             aria-label={`Mark question helpful (${q.upvotes} so far)`}
-                            className="inline-flex items-center gap-1 font-bold text-[#0056D2] hover:text-[#0041A3] cursor-pointer tabular-nums"
+                            className="inline-flex items-center gap-1 font-bold text-[#2F5BFF] hover:text-[#0B1A5C] cursor-pointer tabular-nums"
                           >
                             <ThumbsUp className="w-3 h-3" />
                             <span>{q.upvotes}</span>
@@ -1849,13 +1849,13 @@ function ModuleWorkspace({
                         </>
                       )}
                     </div>
-                    <p className="font-semibold text-[#0F172A]">
+                    <p className="font-semibold text-[#0B0F14]">
                       {renderInlineFormattedText(q.question, 'light')}
                     </p>
                     {q.reply && (
-                      <p className="text-[#475569] leading-relaxed pt-1 border-t border-slate-200">
+                      <p className="text-[#46536A] leading-relaxed pt-1 border-t border-slate-200">
                         {q.sample && (
-                          <strong className="text-[#0F172A]">Sample answer: </strong>
+                          <strong className="text-[#0B0F14]">Sample answer: </strong>
                         )}
                         {renderInlineFormattedText(q.reply, 'light')}
                       </p>
@@ -1884,9 +1884,9 @@ function ModuleWorkspace({
                     disabled={revealedHints >= studyPack.hints.length}
                     onClick={handleRevealHint}
                     title="Reveal Next Hint (Alt+H)"
-                    className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg bg-[#EFF6FF] border border-[#0056D2]/25 hover:border-[#0056D2] text-xs font-bold text-[#0056D2] disabled:opacity-45 cursor-pointer whitespace-nowrap"
+                    className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg bg-[#EEF2FF] border border-[#2F5BFF]/25 hover:border-[#2F5BFF] text-xs font-bold text-[#2F5BFF] disabled:opacity-45 cursor-pointer whitespace-nowrap"
                   >
-                    <Lightbulb className="w-3.5 h-3.5 text-[#F2A900]" />
+                    <Lightbulb className="w-3.5 h-3.5 text-[#2F5BFF]" />
                     <span>
                       {revealedHints >= studyPack.hints.length
                         ? `All Hints (${studyPack.hints.length}/${studyPack.hints.length})`
@@ -1902,8 +1902,8 @@ function ModuleWorkspace({
                     data-testid="toggle-scratchpad-btn"
                     className={`tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg border text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                       scratchpadOpen
-                        ? 'bg-[#0056D2] border-[#0056D2] text-white shadow-xs'
-                        : 'bg-[#F8FAFC] border-slate-200 hover:border-[#0056D2]/45 text-[#0F172A]'
+                        ? 'bg-[#2F5BFF] border-[#2F5BFF] text-white shadow-xs'
+                        : 'bg-[#FFFFFF] border-slate-200 hover:border-[#2F5BFF]/45 text-[#0B0F14]'
                     }`}
                   >
                     <FlaskConical className="w-3.5 h-3.5 shrink-0" />
@@ -1917,32 +1917,32 @@ function ModuleWorkspace({
                     aria-expanded={shortcutsModalOpen}
                     title="Keyboard Shortcuts (? or Ctrl+K)"
                     data-testid="open-shortcuts-modal-btn"
-                    className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-[#0056D2]/45 text-xs font-semibold text-[#334155] hover:text-[#0F172A] cursor-pointer whitespace-nowrap"
+                    className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg bg-[#FFFFFF] border border-slate-200 hover:border-[#2F5BFF]/45 text-xs font-semibold text-[#2A3444] hover:text-[#0B0F14] cursor-pointer whitespace-nowrap"
                   >
-                    <Keyboard className="w-3.5 h-3.5 text-[#0056D2] shrink-0" />
+                    <Keyboard className="w-3.5 h-3.5 text-[#2F5BFF] shrink-0" />
                     <span className="hidden sm:inline">Shortcuts</span>
-                    <kbd className="rounded bg-white border border-slate-300 px-1.5 py-0.5 font-mono text-[10px] text-[#0F172A]">
+                    <kbd className="rounded bg-white border border-slate-300 px-1.5 py-0.5 font-mono text-[10px] text-[#0B0F14]">
                       ?
                     </kbd>
                   </button>
                 </div>
 
                 {savedModule?.completed && (
-                  <div className="inline-flex items-center min-h-[44px] p-1 rounded-lg bg-[#F1F5F9] border border-slate-200">
+                  <div className="inline-flex items-center min-h-[44px] p-1 rounded-lg bg-[#EEF2F9] border border-slate-200">
                     <button
                       type="button"
                       onClick={() => setWorkspaceView('work')}
                       className={`relative inline-flex items-center min-h-[36px] px-3 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer ${
                         workspaceView === 'work'
                           ? 'text-white'
-                          : 'text-[#475569] hover:text-[#0F172A]'
+                          : 'text-[#46536A] hover:text-[#0B0F14]'
                       }`}
                     >
                       {workspaceView === 'work' && (
                         <motion.span
                           layoutId="workspace-view-pill"
                           transition={SPRING_CRITICALLY_DAMPED}
-                          className="absolute inset-0 rounded-md bg-[#0056D2] shadow-xs"
+                          className="absolute inset-0 rounded-md bg-[#2F5BFF] shadow-xs"
                         />
                       )}
                       <span className="relative z-10">Your Work</span>
@@ -1953,14 +1953,14 @@ function ModuleWorkspace({
                       className={`relative inline-flex items-center min-h-[36px] px-3 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer ${
                         workspaceView === 'solution'
                           ? 'text-white'
-                          : 'text-[#475569] hover:text-[#0F172A]'
+                          : 'text-[#46536A] hover:text-[#0B0F14]'
                       }`}
                     >
                       {workspaceView === 'solution' && (
                         <motion.span
                           layoutId="workspace-view-pill"
                           transition={SPRING_CRITICALLY_DAMPED}
-                          className="absolute inset-0 rounded-md bg-[#0056D2] shadow-xs"
+                          className="absolute inset-0 rounded-md bg-[#2F5BFF] shadow-xs"
                         />
                       )}
                       <span className="relative z-10">Reference Solution</span>
@@ -1973,16 +1973,16 @@ function ModuleWorkspace({
               {scratchpadOpen && (
                 <div
                   data-testid="workspace-scratchpad-drawer"
-                  className="rounded-xl bg-[#FFFBEB] border-2 border-[#0056D2]/35 p-4 sm:p-5 text-[#0F172A] space-y-3"
+                  className="rounded-xl bg-[#FBFEEF] border-2 border-[#2F5BFF]/35 p-4 sm:p-5 text-[#0B0F14] space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <FlaskConical className="w-4 h-4 text-[#0056D2] shrink-0" />
+                      <FlaskConical className="w-4 h-4 text-[#2F5BFF] shrink-0" />
                       <div>
-                        <h4 className="text-xs font-extrabold text-[#0F172A]">
+                        <h4 className="text-xs font-extrabold text-[#0B0F14]">
                           Isolated Experiment Scratchpad ({activeModule.runtime?.toUpperCase() ?? 'JS'})
                         </h4>
-                        <p className="text-[11px] text-[#475569]">
+                        <p className="text-[11px] text-[#46536A]">
                           Test ideas freely without modifying your solution or test results.
                         </p>
                       </div>
@@ -1998,9 +1998,9 @@ function ModuleWorkspace({
                             setScratchCopied(true);
                             window.setTimeout(() => setScratchCopied(false), 1800);
                           }}
-                          className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg bg-white border border-[#0056D2]/25 hover:border-[#0056D2] text-xs font-semibold text-[#0F172A] cursor-pointer whitespace-nowrap"
+                          className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg bg-white border border-[#2F5BFF]/25 hover:border-[#2F5BFF] text-xs font-semibold text-[#0B0F14] cursor-pointer whitespace-nowrap"
                         >
-                          <Copy className="w-3.5 h-3.5 text-[#0056D2]" />
+                          <Copy className="w-3.5 h-3.5 text-[#2F5BFF]" />
                           <span>{scratchCopied ? 'Copied to Editor' : 'Copy to Editor'}</span>
                         </button>
                       )}
@@ -2029,7 +2029,7 @@ function ModuleWorkspace({
                               rubricSubmission: savedModule?.rubricSubmission,
                             });
                           }}
-                          className="tactile-press inline-flex items-center gap-1 min-h-[44px] px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-xs font-semibold text-[#475569] hover:text-[#0F172A] cursor-pointer whitespace-nowrap"
+                          className="tactile-press inline-flex items-center gap-1 min-h-[44px] px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-xs font-semibold text-[#46536A] hover:text-[#0B0F14] cursor-pointer whitespace-nowrap"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>Clear</span>
@@ -2039,7 +2039,7 @@ function ModuleWorkspace({
                         type="button"
                         disabled={isRunningScratchpad}
                         onClick={() => void handleRunScratchpad()}
-                        className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full bg-[#F2A900] hover:bg-[#FBBF24] text-[#0F172A] text-xs font-bold cursor-pointer whitespace-nowrap disabled:opacity-60 shadow-xs"
+                        className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full bg-[#D4F53C] hover:bg-[#D4F53C] text-[#0B0F14] text-xs font-bold cursor-pointer whitespace-nowrap disabled:opacity-60 shadow-xs"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>{isRunningScratchpad ? 'Running...' : 'Run Scratch'}</span>
@@ -2081,7 +2081,7 @@ function ModuleWorkspace({
                           : '// Test snippets safely with console.log(...)...'
                     }
                     spellCheck={false}
-                    className="w-full rounded-xl bg-[#FFFDF7] border border-[#0056D2]/25 focus:border-[#0056D2] focus:ring-2 focus:ring-[#F2A900]/35 p-3 font-mono text-xs text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none leading-relaxed"
+                    className="w-full rounded-xl bg-[#FFFFFF] border border-[#2F5BFF]/25 focus:border-[#2F5BFF] focus:ring-2 focus:ring-[#D4F53C]/35 p-3 font-mono text-xs text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none leading-relaxed"
                   />
 
                   {scratchpadError && (
@@ -2091,10 +2091,10 @@ function ModuleWorkspace({
                   )}
 
                   {scratchpadSqlPreview && (
-                    <div className="rounded-lg bg-white border border-[#0056D2]/25 p-3 overflow-x-auto">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#0056D2] mb-1.5">
+                    <div className="rounded-lg bg-white border border-[#2F5BFF]/25 p-3 overflow-x-auto">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#2F5BFF] mb-1.5">
                         <span>Scratchpad Query Result</span>
-                        <span className="tabular-nums text-[#5B6B82]">
+                        <span className="tabular-nums text-[#5A6B84]">
                           {scratchpadSqlPreview.rows.length} rows
                           {scratchpadDurationMs !== null ? ` · ${scratchpadDurationMs}ms` : ''}
                         </span>
@@ -2102,7 +2102,7 @@ function ModuleWorkspace({
                       {scratchpadSqlPreview.rows.length > 0 && (
                         <table className="w-full text-left border-collapse font-mono text-xs">
                           <thead>
-                            <tr className="border-b border-[#0056D2]/20 bg-[#FEF3C7]/60 text-[#0F172A]">
+                            <tr className="border-b border-[#2F5BFF]/20 bg-[#F2FBD2]/60 text-[#0B0F14]">
                               {scratchpadSqlPreview.columns.map((col) => (
                                 <th key={col} className="py-1.5 px-2 font-bold">
                                   {col}
@@ -2110,7 +2110,7 @@ function ModuleWorkspace({
                               ))}
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-200 text-[#0F172A]">
+                          <tbody className="divide-y divide-slate-200 text-[#0B0F14]">
                             {scratchpadSqlPreview.rows.slice(0, 6).map((row, idx) => (
                               <tr key={idx}>
                                 {scratchpadSqlPreview.columns.map((col) => (
@@ -2127,34 +2127,34 @@ function ModuleWorkspace({
                   )}
 
                   {scratchpadPromptPreview && (
-                    <div className="rounded-lg bg-white border border-[#0056D2]/25 p-3 space-y-2">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#0056D2]">
+                    <div className="rounded-lg bg-white border border-[#2F5BFF]/25 p-3 space-y-2">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#2F5BFF]">
                         <span>Scratchpad Prompt Preview</span>
-                        <span className="tabular-nums font-mono text-[#5B6B82]">
+                        <span className="tabular-nums font-mono text-[#5A6B84]">
                           ~{scratchpadPromptPreview.estimatedTokens} tokens
                           {scratchpadDurationMs !== null ? ` · ${scratchpadDurationMs}ms` : ''}
                         </span>
                       </div>
                       {scratchpadPromptPreview.renderedPrompts.slice(0, 2).map((rp) => (
-                        <div key={rp.label} className="rounded bg-[#FEFCE8] border border-[#F2A900]/45 p-2 text-[11px]">
-                          <p className="font-bold text-[#92400E]">{rp.label}</p>
-                          <p className="font-mono text-[#0F172A] mt-0.5">{rp.simulatedOutput}</p>
+                        <div key={rp.label} className="rounded bg-[#FBFEEF] border border-[#D4F53C]/45 p-2 text-[11px]">
+                          <p className="font-bold text-[#0B1A5C]">{rp.label}</p>
+                          <p className="font-mono text-[#0B0F14] mt-0.5">{rp.simulatedOutput}</p>
                         </div>
                       ))}
                     </div>
                   )}
 
                   {scratchpadLogs.length > 0 && (
-                    <div className="rounded-lg bg-white border border-[#0056D2]/25 p-3 space-y-1">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#0056D2]">
+                    <div className="rounded-lg bg-white border border-[#2F5BFF]/25 p-3 space-y-1">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#2F5BFF]">
                         <span>Scratchpad Stdout</span>
                         {scratchpadDurationMs !== null && (
-                          <span className="font-mono text-[#5B6B82] tabular-nums">
+                          <span className="font-mono text-[#5A6B84] tabular-nums">
                             {scratchpadDurationMs}ms
                           </span>
                         )}
                       </div>
-                      <div className="font-mono text-xs text-[#0F172A] space-y-0.5 max-h-24 overflow-y-auto">
+                      <div className="font-mono text-xs text-[#0B0F14] space-y-0.5 max-h-24 overflow-y-auto">
                         {scratchpadLogs.map((line, i) => (
                           <div key={`${i}-${line}`}>&gt; {line}</div>
                         ))}
@@ -2166,13 +2166,13 @@ function ModuleWorkspace({
 
               {/* Revealed Progressive Hints Drawer */}
               {revealedHints > 0 && (
-                <div className="rounded-xl bg-[#FFFBEB] border border-[#F2A900]/45 p-4 space-y-2">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">
+                <div className="rounded-xl bg-[#FBFEEF] border border-[#D4F53C]/45 p-4 space-y-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#0B1A5C]">
                     Progressive Hints
                   </p>
                   {studyPack.hints.slice(0, revealedHints).map((hint, idx) => (
-                    <p key={hint} className="text-xs text-[#334155] leading-relaxed">
-                      <strong className="text-[#0F172A]">Hint {idx + 1}:</strong>{' '}
+                    <p key={hint} className="text-xs text-[#2A3444] leading-relaxed">
+                      <strong className="text-[#0B0F14]">Hint {idx + 1}:</strong>{' '}
                       {renderInlineFormattedText(hint, 'light')}
                     </p>
                   ))}
@@ -2183,10 +2183,10 @@ function ModuleWorkspace({
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#0056D2]">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#2F5BFF]">
                         {getRuntimeLabel(activeModule)}
                       </p>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] mt-0.5">
+                      <h3 className="text-lg sm:text-xl font-extrabold text-[#0B0F14] mt-0.5">
                         {renderInlineFormattedText(activeModule.deliverableTitle, 'light')}
                       </h3>
                     </div>
@@ -2196,9 +2196,9 @@ function ModuleWorkspace({
                         type="button"
                         onClick={handleResetStarter}
                         title="Reset Starter Code (Ctrl+Shift+R)"
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg bg-[#F1F5F9] hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-[#0F172A] cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg bg-[#EEF2F9] hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-[#0B0F14] cursor-pointer whitespace-nowrap"
                       >
-                        <RotateCcw className="w-3.5 h-3.5 text-[#0056D2]" />
+                        <RotateCcw className="w-3.5 h-3.5 text-[#2F5BFF]" />
                         <span>Reset Starter</span>
                       </button>
                     )}
@@ -2236,20 +2236,20 @@ function ModuleWorkspace({
 
             {/* Unlocked Staff Reference Solution Walkthrough (Warm Sun Marigold + Academic Cobalt Frame) */}
             {workspaceView === 'solution' && savedModule?.completed ? (
-              <div className="bg-[#FEFCE8] border-t-2 border-[#0056D2]/25 p-6 sm:p-8 flex flex-col space-y-4 text-[#0F172A]">
+              <div className="bg-[#FBFEEF] border-t-2 border-[#2F5BFF]/25 p-6 sm:p-8 flex flex-col space-y-4 text-[#0B0F14]">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#0056D2]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#2F5BFF]">
                     Verified Reference Solution
                   </p>
-                  <h3 className="text-base font-extrabold text-[#0F172A] mt-0.5">
+                  <h3 className="text-base font-extrabold text-[#0B0F14] mt-0.5">
                     Staff Exemplar — {activeModule.title}
                   </h3>
-                  <p className="mt-1 text-xs text-[#475569] leading-relaxed">
+                  <p className="mt-1 text-xs text-[#46536A] leading-relaxed">
                     Compare your verified implementation against the staff reference pattern below.
                   </p>
                 </div>
 
-                <pre tabIndex={0} role="region" aria-label="Expected output" className="rounded-xl bg-[#FFFDF7] border border-[#0056D2]/30 p-4 font-mono text-xs sm:text-sm text-[#0F172A] overflow-x-auto whitespace-pre-wrap leading-relaxed">
+                <pre tabIndex={0} role="region" aria-label="Expected output" className="rounded-xl bg-[#FFFFFF] border border-[#2F5BFF]/30 p-4 font-mono text-xs sm:text-sm text-[#0B0F14] overflow-x-auto whitespace-pre-wrap leading-relaxed">
                   {studyPack.referenceSolution}
                 </pre>
               </div>
@@ -2257,7 +2257,7 @@ function ModuleWorkspace({
               <>
                 {/* MODE 1: MULTI-RUNTIME CODE SANDBOX (Sun Marigold Stage + Academic Cobalt Frame) */}
                 {activeModule.mode === 'sandbox' && (
-                  <div className="bg-[#FEFCE8] border-t-2 border-[#0056D2]/25 p-4 sm:p-7 space-y-4 text-[#0F172A]">
+                  <div className="bg-[#FBFEEF] border-t-2 border-[#2F5BFF]/25 p-4 sm:p-7 space-y-4 text-[#0B0F14]">
                     {/* Multi-File Explorer Strip */}
                     <div className="flex flex-wrap items-center gap-1.5 pb-1">
                       {inspectableFiles.map((file) => {
@@ -2269,21 +2269,21 @@ function ModuleWorkspace({
                             onClick={() => setSelectedFileTab(file.filename)}
                             className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
                               isSelected
-                                ? 'border-[#0056D2] text-[#0F172A]'
-                                : 'bg-white border-[#0056D2]/20 text-[#334155] hover:border-[#0056D2] hover:text-[#0F172A]'
+                                ? 'border-[#2F5BFF] text-[#0B0F14]'
+                                : 'bg-white border-[#2F5BFF]/20 text-[#2A3444] hover:border-[#2F5BFF] hover:text-[#0B0F14]'
                             }`}
                           >
                             {isSelected && (
                               <motion.span
                                 layoutId="sandbox-file-explorer-pill"
                                 transition={SPRING_CRITICALLY_DAMPED}
-                                className="absolute inset-0 rounded-lg bg-[#F2A900] shadow-2xs"
+                                className="absolute inset-0 rounded-lg bg-[#D4F53C] shadow-2xs"
                               />
                             )}
-                            <FileCode2 className="w-3.5 h-3.5 text-[#0056D2] relative z-10" />
+                            <FileCode2 className="w-3.5 h-3.5 text-[#2F5BFF] relative z-10" />
                             <span className="relative z-10">{file.filename}</span>
                             {file.readOnly && (
-                              <span className="text-[10px] text-[#5B6B82] relative z-10">(read-only)</span>
+                              <span className="text-[10px] text-[#5A6B84] relative z-10">(read-only)</span>
                             )}
                           </button>
                         );
@@ -2293,7 +2293,7 @@ function ModuleWorkspace({
                     {/* Active Editor OR Read-Only Fixture Viewer */}
                     <div className="flex flex-col space-y-2.5">
                       {activeInspectFile?.readOnly ? (
-                        <pre tabIndex={0} role="region" aria-label="Read-only file contents" className="w-full min-h-[260px] rounded-xl bg-white border border-[#0056D2]/25 p-4 font-mono text-xs text-[#0F172A] overflow-auto whitespace-pre-wrap leading-relaxed">
+                        <pre tabIndex={0} role="region" aria-label="Read-only file contents" className="w-full min-h-[260px] rounded-xl bg-white border border-[#2F5BFF]/25 p-4 font-mono text-xs text-[#0B0F14] overflow-auto whitespace-pre-wrap leading-relaxed">
                           {activeInspectFile.content}
                         </pre>
                       ) : (
@@ -2303,8 +2303,8 @@ function ModuleWorkspace({
                             sandboxSuccessKey > 0 && editorAllPassed
                               ? {
                                   boxShadow: [
-                                    '0 0 0 0 rgba(242, 169, 0, 0.7)',
-                                    '0 0 0 8px rgba(242, 169, 0, 0)',
+                                    '0 0 0 0 rgba(212,245,60, 0.7)',
+                                    '0 0 0 8px rgba(212,245,60, 0)',
                                   ],
                                 }
                               : { boxShadow: '0 0 0 0 rgba(0, 0, 0, 0)' }
@@ -2348,10 +2348,10 @@ function ModuleWorkspace({
                             }}
                             spellCheck={false}
                             rows={12}
-                            className={`w-full min-h-[260px] rounded-xl bg-[#FFFDF7] border-2 p-4 font-mono text-xs sm:text-sm text-[#0F172A] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#F2A900]/40 transition-colors ${
+                            className={`w-full min-h-[260px] rounded-xl bg-[#FFFFFF] border-2 p-4 font-mono text-xs sm:text-sm text-[#0B0F14] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#D4F53C]/40 transition-colors ${
                               editorAllPassed
-                                ? 'border-[#F2A900] focus:border-[#0056D2]'
-                                : 'border-[#0056D2]/30 focus:border-[#0056D2]'
+                                ? 'border-[#D4F53C] focus:border-[#2F5BFF]'
+                                : 'border-[#2F5BFF]/30 focus:border-[#2F5BFF]'
                             }`}
                           />
                         </motion.div>
@@ -2363,14 +2363,14 @@ function ModuleWorkspace({
                           initial={{ opacity: 0, y: 6, scale: 0.96 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                          className="rounded-xl bg-[#FEF3C7] border-2 border-[#0056D2] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#0F172A]"
+                          className="rounded-xl bg-[#F2FBD2] border-2 border-[#2F5BFF] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#0B0F14]"
                         >
                           <div className="flex items-center gap-2.5 font-bold">
                             <motion.span
                               initial={{ rotate: -20, scale: 0.5 }}
                               animate={{ rotate: [0, 14, -8, 0], scale: [0.7, 1.2, 1] }}
                               transition={{ duration: 0.45 }}
-                              className="w-6 h-6 rounded-lg bg-[#F2A900] text-[#0F172A] flex items-center justify-center shrink-0"
+                              className="w-6 h-6 rounded-lg bg-[#D4F53C] text-[#0B0F14] flex items-center justify-center shrink-0"
                             >
                               <Sparkles className="w-3.5 h-3.5" />
                             </motion.span>
@@ -2385,7 +2385,7 @@ function ModuleWorkspace({
                                 setStudyTab('quiz');
                                 window.scrollTo({ top: 0, behavior: 'smooth' });
                               }}
-                              className="inline-flex items-center min-h-[44px] px-3.5 py-1 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white font-extrabold text-[11px] whitespace-nowrap cursor-pointer"
+                              className="inline-flex items-center min-h-[44px] px-3.5 py-1 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white font-extrabold text-[11px] whitespace-nowrap cursor-pointer"
                             >
                               Take Quiz →
                             </button>
@@ -2395,7 +2395,7 @@ function ModuleWorkspace({
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                      <span className="text-xs font-medium text-[#475569]">
+                      <span className="text-xs font-medium text-[#46536A]">
                         {savedModule?.completed
                           ? 'Checks passed — reference solution unlocked above'
                           : activeModule.runtime === 'sql'
@@ -2412,13 +2412,13 @@ function ModuleWorkspace({
                         disabled={isRunningSandbox}
                         onClick={() => void handleRunSandbox()}
                         title="Run and check (Shift+Enter or Ctrl/Cmd+Enter)"
-                        className="tactile-press squash-cta inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#F2A900] hover:bg-[#FBBF24] text-[#0F172A] text-xs font-bold transition-colors disabled:opacity-60 cursor-pointer whitespace-nowrap shadow-sm border border-[#0056D2]/20"
+                        className="tactile-press squash-cta inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#D4F53C] hover:bg-[#D4F53C] text-[#0B0F14] text-xs font-bold transition-colors disabled:opacity-60 cursor-pointer whitespace-nowrap shadow-sm border border-[#2F5BFF]/20"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>
                           {isRunningSandbox ? 'Running checks...' : 'Run and check'}
                         </span>
-                        <kbd className="hidden sm:inline-block rounded bg-[#0F172A]/10 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-[#0F172A]">
+                        <kbd className="hidden sm:inline-block rounded bg-[#0B0F14]/10 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-[#0B0F14]">
                           ⇧↵
                         </kbd>
                       </button>
@@ -2443,21 +2443,21 @@ function ModuleWorkspace({
 
                     {/* SQL Live Relational Result Grid */}
                     {sqlPreview && (
-                      <div className="rounded-xl bg-white border border-[#0056D2]/25 p-3.5 space-y-2 overflow-x-auto">
-                        <div className="flex items-center justify-between text-[11px] font-bold text-[#0056D2]">
+                      <div className="rounded-xl bg-white border border-[#2F5BFF]/25 p-3.5 space-y-2 overflow-x-auto">
+                        <div className="flex items-center justify-between text-[11px] font-bold text-[#2F5BFF]">
                           <span>Query Result Grid</span>
-                          <span className="tabular-nums text-[#5B6B82]">
+                          <span className="tabular-nums text-[#5A6B84]">
                             {sqlPreview.rows.length} rows
                           </span>
                         </div>
                         {sqlPreview.rows.length === 0 ? (
-                          <p className="text-xs text-[#5B6B82] font-mono">
+                          <p className="text-xs text-[#5A6B84] font-mono">
                             (0 rows returned)
                           </p>
                         ) : (
                           <table className="w-full text-left border-collapse font-mono text-xs">
                             <thead>
-                              <tr className="border-b border-[#0056D2]/20 bg-[#FEF3C7]/60 text-[#0F172A]">
+                              <tr className="border-b border-[#2F5BFF]/20 bg-[#F2FBD2]/60 text-[#0B0F14]">
                                 {sqlPreview.columns.map((col) => (
                                   <th key={col} className="py-1.5 px-2.5 font-bold">
                                     {col}
@@ -2465,7 +2465,7 @@ function ModuleWorkspace({
                                 ))}
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-200 text-[#0F172A]">
+                            <tbody className="divide-y divide-slate-200 text-[#0B0F14]">
                               {sqlPreview.rows.slice(0, 10).map((row, rIdx) => (
                                 <tr key={rIdx}>
                                   {sqlPreview.columns.map((col) => (
@@ -2485,10 +2485,10 @@ function ModuleWorkspace({
 
                     {/* Prompt Execution Preview */}
                     {promptPreview && (
-                      <div className="rounded-xl bg-white border border-[#0056D2]/25 p-3.5 space-y-2.5">
-                        <div className="flex items-center justify-between text-[11px] font-bold text-[#0056D2]">
+                      <div className="rounded-xl bg-white border border-[#2F5BFF]/25 p-3.5 space-y-2.5">
+                        <div className="flex items-center justify-between text-[11px] font-bold text-[#2F5BFF]">
                           <span>Prompt Fixture Evaluation Preview</span>
-                          <span className="tabular-nums font-mono text-[#5B6B82]">
+                          <span className="tabular-nums font-mono text-[#5A6B84]">
                             ~{promptPreview.estimatedTokens} tokens
                           </span>
                         </div>
@@ -2496,10 +2496,10 @@ function ModuleWorkspace({
                           {promptPreview.renderedPrompts.map((rp) => (
                             <div
                               key={rp.label}
-                              className="rounded-lg bg-[#FFFBEB] border border-[#F2A900]/50 p-2.5 text-xs space-y-1"
+                              className="rounded-lg bg-[#FBFEEF] border border-[#D4F53C]/50 p-2.5 text-xs space-y-1"
                             >
-                              <p className="font-bold text-[#92400E]">{rp.label}</p>
-                              <pre className="font-mono text-[11px] text-[#0F172A] whitespace-pre-wrap">
+                              <p className="font-bold text-[#0B1A5C]">{rp.label}</p>
+                              <pre className="font-mono text-[11px] text-[#0B0F14] whitespace-pre-wrap">
                                 {rp.simulatedOutput}
                               </pre>
                             </div>
@@ -2510,12 +2510,12 @@ function ModuleWorkspace({
 
                     {/* Live Console / Stdout Output */}
                     {sandboxLogs.length > 0 && (
-                      <div className="rounded-xl bg-white border border-[#0056D2]/25 p-3.5 space-y-1.5">
-                        <div className="flex items-center gap-2 text-[11px] font-bold text-[#0056D2]">
+                      <div className="rounded-xl bg-white border border-[#2F5BFF]/25 p-3.5 space-y-1.5">
+                        <div className="flex items-center gap-2 text-[11px] font-bold text-[#2F5BFF]">
                           <Terminal className="w-3.5 h-3.5" />
                           <span>Live Console Output</span>
                         </div>
-                        <div className="font-mono text-xs text-[#0F172A] space-y-1 max-h-28 overflow-y-auto">
+                        <div className="font-mono text-xs text-[#0B0F14] space-y-1 max-h-28 overflow-y-auto">
                           {sandboxLogs.map((line, i) => (
                             <div key={`${i}-${line}`} className="truncate">
                               &gt; {line}
@@ -2538,18 +2538,18 @@ function ModuleWorkspace({
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.22 }}
                         className={`rounded-xl bg-white border-2 p-4 space-y-2.5 ${
-                          editorAllPassed ? 'border-[#F2A900]' : 'border-[#0056D2]/30'
+                          editorAllPassed ? 'border-[#D4F53C]' : 'border-[#2F5BFF]/30'
                         }`}
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#0F172A]">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#0B0F14]">
                           <span>Automated Unit Test Results</span>
                           <div className="flex items-center gap-3 tabular-nums">
                             {sandboxDurationMs !== null && (
-                              <span className="font-mono text-[11px] font-semibold text-[#5B6B82]">
+                              <span className="font-mono text-[11px] font-semibold text-[#5A6B84]">
                                 Executed in {sandboxDurationMs}ms
                               </span>
                             )}
-                            <span className="text-[#0056D2]">
+                            <span className="text-[#2F5BFF]">
                               {sandboxResults.filter((r) => r.passed).length}/
                               {sandboxResults.length} Passed
                             </span>
@@ -2571,33 +2571,33 @@ function ModuleWorkspace({
                                 transition={{ type: 'spring', stiffness: 460, damping: 18, delay: idx * 0.05 }}
                                 className="mt-0.5 shrink-0"
                               >
-                                <CheckCircle2 className="w-4 h-4 text-[#F2A900]" />
+                                <CheckCircle2 className="w-4 h-4 text-[#2F5BFF]" />
                               </motion.span>
                             ) : (
                               <AlertCircle className="w-4 h-4 text-red-600 mt-0.5 shrink-0" />
                             )}
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center justify-between gap-2">
-                                <p className="font-semibold text-[#0F172A]">
+                                <p className="font-semibold text-[#0B0F14]">
                                   {res.passed ? 'PASS' : 'FAIL'} — {res.label}
                                 </p>
                                 {res.durationMs !== undefined && (
-                                  <span className="font-mono text-[10px] text-[#5B6B82] tabular-nums shrink-0">
+                                  <span className="font-mono text-[10px] text-[#5A6B84] tabular-nums shrink-0">
                                     {res.durationMs}ms
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[#475569] mt-0.5">
+                              <p className="text-[#46536A] mt-0.5">
                                 Expected: {res.expectedDescription}
                                 {res.error ? ` (Error: ${res.error})` : ''}
                               </p>
                               {!res.passed && res.actualValue !== undefined && (
                                 <div className="mt-1.5 rounded-lg bg-red-50/75 border border-red-300 px-2.5 py-1.5 font-mono text-[11px] space-y-0.5">
                                   <p className="text-emerald-800">
-                                    <span className="text-[#475569]">Expected:</span> {res.expectedDescription}
+                                    <span className="text-[#46536A]">Expected:</span> {res.expectedDescription}
                                   </p>
                                   <p className="text-red-700 break-all">
-                                    <span className="text-[#475569]">Received:</span> {res.actualValue}
+                                    <span className="text-[#46536A]">Received:</span> {res.actualValue}
                                   </p>
                                 </div>
                               )}
@@ -2623,11 +2623,11 @@ function ModuleWorkspace({
                           return (
                             <div
                               role="status"
-                              className="mt-3 rounded-xl bg-[#FFFBEB] border border-[#0056D2]/30 p-3.5 text-xs space-y-2 text-[#0F172A]"
+                              className="mt-3 rounded-xl bg-[#FBFEEF] border border-[#2F5BFF]/30 p-3.5 text-xs space-y-2 text-[#0B0F14]"
                             >
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="inline-flex items-center gap-1.5 font-extrabold text-[#0056D2]">
-                                  <Lightbulb className="w-4 h-4 text-[#F2A900] shrink-0" />
+                                <span className="inline-flex items-center gap-1.5 font-extrabold text-[#2F5BFF]">
+                                  <Lightbulb className="w-4 h-4 text-[#2F5BFF] shrink-0" />
                                   <span>
                                     Why {failedTests.length} check{failedTests.length === 1 ? '' : 's'} failed &amp; Next Hint
                                   </span>
@@ -2636,29 +2636,29 @@ function ModuleWorkspace({
                                   <button
                                     type="button"
                                     onClick={handleRevealHint}
-                                    className="tactile-press min-h-[44px] px-3 py-1.5 rounded-lg bg-[#F2A900] hover:bg-[#FBBF24] text-[#0F172A] text-[11px] font-extrabold cursor-pointer whitespace-nowrap"
+                                    className="tactile-press min-h-[44px] px-3 py-1.5 rounded-lg bg-[#D4F53C] hover:bg-[#D4F53C] text-[#0B0F14] text-[11px] font-extrabold cursor-pointer whitespace-nowrap"
                                   >
                                     Reveal Hint #{nextHintIndex + 1}
                                   </button>
                                 )}
                               </div>
-                              <p className="text-[#334155] leading-relaxed">
-                                Focus on <strong className="text-[#0F172A]">{firstFailure.label}</strong>: verify your implementation satisfies{' '}
-                                <span className="font-semibold text-[#0056D2]">{firstFailure.expectedDescription}</span>.
+                              <p className="text-[#2A3444] leading-relaxed">
+                                Focus on <strong className="text-[#0B0F14]">{firstFailure.label}</strong>: verify your implementation satisfies{' '}
+                                <span className="font-semibold text-[#2F5BFF]">{firstFailure.expectedDescription}</span>.
                                 {firstFailure.actualValue !== undefined
                                   ? ` Your code currently produced ${firstFailure.actualValue}.`
                                   : ''}
                                 {firstFailure.error ? ` Runtime reported: ${firstFailure.error}.` : ''}
                               </p>
                               {shownHint && revealedHints > 0 && (
-                                <p className="text-[#334155] leading-relaxed pt-1 border-t border-[#F2A900]/30">
-                                  <strong className="text-[#92400E]">Hint {revealedHints}:</strong>{' '}
+                                <p className="text-[#2A3444] leading-relaxed pt-1 border-t border-[#D4F53C]/30">
+                                  <strong className="text-[#0B1A5C]">Hint {revealedHints}:</strong>{' '}
                                   {renderInlineFormattedText(shownHint, 'dark')}
                                 </p>
                               )}
                               {handbook?.commonMistake && (
-                                <p className="text-[11px] text-[#475569]">
-                                  Watch out for: <span className="text-[#0F172A] font-semibold">{handbook.commonMistake.title}</span>
+                                <p className="text-[11px] text-[#46536A]">
+                                  Watch out for: <span className="text-[#0B0F14] font-semibold">{handbook.commonMistake.title}</span>
                                 </p>
                               )}
                             </div>
@@ -2673,7 +2673,7 @@ function ModuleWorkspace({
                 {activeModule.mode === 'deliverable' && (
                   <form
                     onSubmit={handleVerifyDeliverable}
-                    className="p-6 sm:p-8 bg-white text-[#0F172A] space-y-5"
+                    className="p-6 sm:p-8 bg-white text-[#0B0F14] space-y-5"
                   >
                     <div className="space-y-5">
                       {(activeModule.deliverableFields ?? []).map((field) => {
@@ -2686,7 +2686,7 @@ function ModuleWorkspace({
                             <div className="flex items-center justify-between gap-2">
                               <label
                                 htmlFor={`field-${field.id}`}
-                                className="block text-xs font-bold text-[#0F172A]"
+                                className="block text-xs font-bold text-[#0B0F14]"
                               >
                                 {renderInlineFormattedText(field.label, 'light')}
                               </label>
@@ -2695,9 +2695,9 @@ function ModuleWorkspace({
                                   initial={{ scale: 0.6, opacity: 0 }}
                                   animate={{ scale: 1, opacity: 1 }}
                                   transition={{ type: 'spring', stiffness: 460, damping: 20 }}
-                                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0056D2]"
+                                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2F5BFF]"
                                 >
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-[#F2A900]" />
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5BFF]" />
                                   <span>Looks good</span>
                                 </motion.span>
                               )}
@@ -2715,10 +2715,10 @@ function ModuleWorkspace({
                                   }))
                                 }
                                 placeholder={field.placeholder}
-                                className={`w-full rounded-xl bg-[#F8FAFC] border px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none transition-colors ${
+                                className={`w-full rounded-xl bg-[#FFFFFF] border px-3.5 py-2.5 text-sm text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none transition-colors ${
                                   liveValid
-                                    ? 'border-[#0056D2]/60 focus:border-[#0056D2]'
-                                    : 'border-slate-300 focus:border-[#0056D2]'
+                                    ? 'border-[#2F5BFF]/60 focus:border-[#2F5BFF]'
+                                    : 'border-slate-300 focus:border-[#2F5BFF]'
                                 }`}
                               />
                             ) : field.type === 'select' ? (
@@ -2731,10 +2731,10 @@ function ModuleWorkspace({
                                     [field.id]: e.target.value,
                                   }))
                                 }
-                                className={`w-full rounded-xl bg-[#F8FAFC] border px-3.5 py-2.5 text-sm text-[#0F172A] focus:outline-none transition-colors ${
+                                className={`w-full rounded-xl bg-[#FFFFFF] border px-3.5 py-2.5 text-sm text-[#0B0F14] focus:outline-none transition-colors ${
                                   liveValid
-                                    ? 'border-[#0056D2]/60 focus:border-[#0056D2]'
-                                    : 'border-slate-300 focus:border-[#0056D2]'
+                                    ? 'border-[#2F5BFF]/60 focus:border-[#2F5BFF]'
+                                    : 'border-slate-300 focus:border-[#2F5BFF]'
                                 }`}
                               >
                                 <option value="">{field.placeholder}</option>
@@ -2757,15 +2757,15 @@ function ModuleWorkspace({
                                   }))
                                 }
                                 placeholder={field.placeholder}
-                                className={`w-full rounded-xl bg-[#F8FAFC] border px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none transition-colors ${
+                                className={`w-full rounded-xl bg-[#FFFFFF] border px-3.5 py-2.5 text-sm text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none transition-colors ${
                                   liveValid
-                                    ? 'border-[#0056D2]/60 focus:border-[#0056D2]'
-                                    : 'border-slate-300 focus:border-[#0056D2]'
+                                    ? 'border-[#2F5BFF]/60 focus:border-[#2F5BFF]'
+                                    : 'border-slate-300 focus:border-[#2F5BFF]'
                                 }`}
                               />
                             )}
 
-                            <p className="text-[11px] text-[#5B6B82]">{renderInlineFormattedText(field.helperText, 'light')}</p>
+                            <p className="text-[11px] text-[#5A6B84]">{renderInlineFormattedText(field.helperText, 'light')}</p>
                             {error && (
                               <p className="flex items-center gap-1.5 text-xs text-red-600 font-medium">
                                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
@@ -2781,16 +2781,16 @@ function ModuleWorkspace({
                           initial={{ opacity: 0, scale: 0.96, y: 6 }}
                           animate={{ opacity: 1, scale: 1, y: 0 }}
                           transition={SPRING_SNAPPY}
-                          className="rounded-xl bg-[#EFF6FF] border border-[#0056D2]/30 p-4 flex items-center gap-2.5 text-xs font-semibold text-[#0F172A]"
+                          className="rounded-xl bg-[#EEF2FF] border border-[#2F5BFF]/30 p-4 flex items-center gap-2.5 text-xs font-semibold text-[#0B0F14]"
                         >
-                          <CheckCircle2 className="w-4 h-4 text-[#0056D2] shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-[#2F5BFF] shrink-0" />
                           <span>{deliverableNotice}</span>
                         </motion.div>
                       )}
                     </div>
 
                     <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-                      <span className="text-xs text-[#5B6B82]">
+                      <span className="text-xs text-[#5A6B84]">
                         {savedModule?.completed
                           ? 'Finished work verified — Reference Solution unlocked above'
                           : 'Meets the requirements to unlock the next lesson'}
@@ -2798,7 +2798,7 @@ function ModuleWorkspace({
 
                       <button
                         type="submit"
-                        className="tactile-press squash-cta min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold transition-colors cursor-pointer shadow-sm"
+                        className="tactile-press squash-cta min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold transition-colors cursor-pointer shadow-sm"
                       >
                         Verify Finished work
                       </button>
@@ -2810,11 +2810,11 @@ function ModuleWorkspace({
                 {activeModule.mode === 'rubric' && (
                   <form
                     onSubmit={handleEvaluateRubric}
-                    className="p-6 sm:p-8 bg-white text-[#0F172A] space-y-5"
+                    className="p-6 sm:p-8 bg-white text-[#0B0F14] space-y-5"
                   >
                     <div className="space-y-4">
                       <div className="space-y-1.5">
-                        <label htmlFor="capstone-title" className="block text-xs font-bold text-[#0F172A]">
+                        <label htmlFor="capstone-title" className="block text-xs font-bold text-[#0B0F14]">
                           Final-project title
                         </label>
                         <input
@@ -2823,13 +2823,13 @@ function ModuleWorkspace({
                           required
                           value={capstoneTitle}
                           onChange={(e) => setCapstoneTitle(e.target.value)}
-                          className="w-full rounded-xl bg-[#F8FAFC] border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:outline-none focus:border-[#0056D2]"
+                          className="w-full rounded-xl bg-[#FFFFFF] border border-slate-300 px-3.5 py-2.5 text-sm text-[#0B0F14] focus:outline-none focus:border-[#2F5BFF]"
                         />
                       </div>
 
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
-                          <label htmlFor="capstone-summary" className="block text-xs font-bold text-[#0F172A]">
+                          <label htmlFor="capstone-summary" className="block text-xs font-bold text-[#0B0F14]">
                             {isSqlCapstone
                               ? 'Brief with reconciliation (300–500 words)'
                               : 'Architecture & Implementation Brief (min 20 words covering key concepts)'}
@@ -2840,7 +2840,7 @@ function ModuleWorkspace({
                             return (
                               <span
                                 className={`inline-flex items-center gap-1 text-[11px] font-bold tabular-nums ${
-                                  meetsWords ? 'text-[#0056D2]' : 'text-[#5B6B82]'
+                                  meetsWords ? 'text-[#2F5BFF]' : 'text-[#5A6B84]'
                                 }`}
                               >
                                 {meetsWords && (
@@ -2849,7 +2849,7 @@ function ModuleWorkspace({
                                     animate={{ scale: 1, opacity: 1 }}
                                     transition={{ type: 'spring', stiffness: 450, damping: 18 }}
                                   >
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-[#F2A900]" />
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5BFF]" />
                                   </motion.span>
                                 )}
                                 <span>{isSqlCapstone ? `${words}/300–500 words` : `${words}/20+ words`}</span>
@@ -2868,16 +2868,16 @@ function ModuleWorkspace({
                               ? 'Cover the retention audit (name C3/C8 and C7), WHERE vs HAVING and the refunded $500, CTE fan-out prevention with the A6 and tie-breaker decisions, and reconcile $2,500 + $450 + $210 = $3,160...'
                               : 'Explain how the pieces from Lessons 1–11 work together, how you handled edge cases, and what the result does...'
                           }
-                          className={`w-full rounded-xl bg-[#F8FAFC] border px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none transition-colors ${
+                          className={`w-full rounded-xl bg-[#FFFFFF] border px-3.5 py-2.5 text-sm text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none transition-colors ${
                             capstoneSummary.trim().split(/\s+/).filter(Boolean).length >= 20
-                              ? 'border-[#0056D2]/60 focus:border-[#0056D2]'
-                              : 'border-slate-300 focus:border-[#0056D2]'
+                              ? 'border-[#2F5BFF]/60 focus:border-[#2F5BFF]'
+                              : 'border-slate-300 focus:border-[#2F5BFF]'
                           }`}
                         />
                       </div>
 
                       <div className="space-y-1.5">
-                        <label htmlFor="capstone-url" className="block text-xs font-bold text-[#0F172A]">
+                        <label htmlFor="capstone-url" className="block text-xs font-bold text-[#0B0F14]">
                           Repository or Live Case Study URL (Optional)
                         </label>
                         <input
@@ -2886,11 +2886,11 @@ function ModuleWorkspace({
                           value={artifactUrl}
                           onChange={(e) => setArtifactUrl(e.target.value)}
                           placeholder="https://github.com/your-handle/final-project"
-                          className="w-full rounded-xl bg-[#F8FAFC] border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none focus:border-[#0056D2]"
+                          className="w-full rounded-xl bg-[#FFFFFF] border border-slate-300 px-3.5 py-2.5 text-sm text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none focus:border-[#2F5BFF]"
                         />
                       </div>
 
-                      <div className="rounded-xl bg-[#FFFBEB] border border-[#F2A900]/50 p-4 text-xs text-[#92400E]">
+                      <div className="rounded-xl bg-[#FBFEEF] border border-[#D4F53C]/50 p-4 text-xs text-[#0B1A5C]">
                         <p className="font-extrabold">Artefact pack required — brief alone cannot pass.</p>
                         <p className="mt-1">
                           {capstoneRubric?.artefactType}. Use the fictional scenario pack (SAMPLE inputs):{' '}
@@ -2910,18 +2910,18 @@ function ModuleWorkspace({
                       </div>
                       {isSqlCapstone ? (
                         <div className="space-y-4">
-                          <div className="rounded-xl bg-[#0F172A] text-slate-100 p-4 overflow-x-auto">
-                            <p className="text-[11px] font-bold uppercase tracking-wider text-[#F2A900]">
+                          <div className="rounded-xl bg-[#0B0F14] text-slate-100 p-4 overflow-x-auto">
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-[#2F5BFF]">
                               Seeded capstone tables (fictional SAMPLE inputs)
                             </p>
                             <pre className="mt-2 text-[11px] leading-relaxed whitespace-pre">{SQL_CAPSTONE_SCHEMA_SQL}</pre>
                           </div>
                           {SQL_CAPSTONE_QUESTIONS.map((q) => (
                             <div key={q.id} className="space-y-1.5">
-                              <label htmlFor={`capstone-${q.id}`} className="block text-xs font-bold text-[#0F172A]">
+                              <label htmlFor={`capstone-${q.id}`} className="block text-xs font-bold text-[#0B0F14]">
                                 {q.title}
                               </label>
-                              <p className="text-[11px] text-[#475569] leading-relaxed">{q.spec}</p>
+                              <p className="text-[11px] text-[#46536A] leading-relaxed">{q.spec}</p>
                               <textarea
                                 id={`capstone-${q.id}`}
                                 rows={6}
@@ -2931,14 +2931,14 @@ function ModuleWorkspace({
                                 }
                                 placeholder={`Write your ${q.id.toUpperCase()} query here...`}
                                 spellCheck={false}
-                                className="w-full rounded-xl bg-[#F8FAFC] border border-slate-300 px-3.5 py-2.5 text-sm font-mono text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none focus:border-[#0056D2]"
+                                className="w-full rounded-xl bg-[#FFFFFF] border border-slate-300 px-3.5 py-2.5 text-sm font-mono text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none focus:border-[#2F5BFF]"
                               />
                             </div>
                           ))}
                         </div>
                       ) : (
                         <div className="space-y-1.5">
-                          <label htmlFor="capstone-artefact" className="block text-xs font-bold text-[#0F172A]">
+                          <label htmlFor="capstone-artefact" className="block text-xs font-bold text-[#0B0F14]">
                             Artefact pack (paste text/code/tables, or link above)
                           </label>
                           <textarea
@@ -2947,7 +2947,7 @@ function ModuleWorkspace({
                             value={artefactText}
                             onChange={(e) => setArtefactText(e.target.value)}
                             placeholder="Paste your artefact pack here: queries/code, tables, calculations, templates, evidence..."
-                            className="w-full rounded-xl bg-[#F8FAFC] border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#5B6B82] focus:outline-none focus:border-[#0056D2]"
+                            className="w-full rounded-xl bg-[#FFFFFF] border border-slate-300 px-3.5 py-2.5 text-sm text-[#0B0F14] placeholder:text-[#5A6B84] focus:outline-none focus:border-[#2F5BFF]"
                           />
                         </div>
                       )}
@@ -2956,12 +2956,12 @@ function ModuleWorkspace({
                       )}
 
                       {/* Included template actions */}
-                      <div className="rounded-xl bg-[#EFF6FF]/65 border border-[#0056D2]/20 p-4 flex flex-wrap items-center justify-between gap-3">
+                      <div className="rounded-xl bg-[#EEF2FF]/65 border border-[#2F5BFF]/20 p-4 flex flex-wrap items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-xs font-extrabold text-[#0F172A]">
+                          <p className="text-xs font-extrabold text-[#0B0F14]">
                             Included Portfolio Accelerator Kit
                           </p>
-                          <p className="text-[11px] text-[#475569]">
+                          <p className="text-[11px] text-[#46536A]">
                             Export your pre-formatted GitHub README or audit criteria before submitting.
                           </p>
                         </div>
@@ -2970,7 +2970,7 @@ function ModuleWorkspace({
                             type="button"
                             onClick={() => void handleCopyPreflightChecklist()}
                             data-testid="copy-preflight-checklist-btn"
-                            className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#0056D2] text-xs font-bold text-[#0F172A] cursor-pointer whitespace-nowrap"
+                            className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#2F5BFF] text-xs font-bold text-[#0B0F14] cursor-pointer whitespace-nowrap"
                           >
                             {checklistCopied ? (
                               <>
@@ -2979,7 +2979,7 @@ function ModuleWorkspace({
                               </>
                             ) : (
                               <>
-                                <ClipboardCheck className="w-3.5 h-3.5 text-[#0056D2]" />
+                                <ClipboardCheck className="w-3.5 h-3.5 text-[#2F5BFF]" />
                                 <span>Copy pre-submission checklist</span>
                               </>
                             )}
@@ -2988,20 +2988,20 @@ function ModuleWorkspace({
                             type="button"
                             onClick={handleDownloadCapstoneReadme}
                             data-testid="download-capstone-readme-btn"
-                            className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#0056D2] text-xs font-bold text-[#0F172A] cursor-pointer whitespace-nowrap"
+                            className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#2F5BFF] text-xs font-bold text-[#0B0F14] cursor-pointer whitespace-nowrap"
                           >
-                            <Download className="w-3.5 h-3.5 text-[#0056D2]" />
+                            <Download className="w-3.5 h-3.5 text-[#2F5BFF]" />
                             <span>Download README (.md)</span>
                           </button>
                         </div>
                       </div>
 
                       {/* Live Scoring checklist Criteria Table */}
-                      <div className="rounded-xl bg-[#F8FAFC] border border-slate-200 p-4 space-y-2.5">
-                        <div className="flex items-center justify-between text-xs font-bold text-[#0F172A]">
+                      <div className="rounded-xl bg-[#FFFFFF] border border-slate-200 p-4 space-y-2.5">
+                        <div className="flex items-center justify-between text-xs font-bold text-[#0B0F14]">
                           <span>{isSqlCapstone ? 'Published rubric — marked by executing your queries' : 'Published rubric — structured self-check'}</span>
                           <AttentionPulse changeKey={rubricFeedback?.score ?? 'pending'}>
-                            <span className="text-[#0056D2] tabular-nums">
+                            <span className="text-[#2F5BFF] tabular-nums">
                               {rubricFeedback ? (
                                 <>
                                   Score: <RollingNumber value={rubricFeedback.score} />/100
@@ -3018,23 +3018,23 @@ function ModuleWorkspace({
                           return (
                             <div key={crit.name} className="pt-2 border-t border-slate-200 flex items-start justify-between gap-3 text-xs">
                               <div className="min-w-0">
-                                <p className="font-semibold text-[#0F172A]">{crit.name}{crit.core ? ' · core' : ''}</p>
-                                <p className="text-[#475569] mt-0.5">Full marks: {crit.fullMarks}</p>
-                                <p className="text-[#475569] mt-0.5">Common deductions: {crit.deductions}</p>
+                                <p className="font-semibold text-[#0B0F14]">{crit.name}{crit.core ? ' · core' : ''}</p>
+                                <p className="text-[#46536A] mt-0.5">Full marks: {crit.fullMarks}</p>
+                                <p className="text-[#46536A] mt-0.5">Common deductions: {crit.deductions}</p>
                               </div>
                               {isSqlCapstone ? (
-                                <span className="shrink-0 font-mono font-bold tabular-nums text-[#0056D2]">
+                                <span className="shrink-0 font-mono font-bold tabular-nums text-[#2F5BFF]">
                                   {row ? `${row.earned}/${row.max}` : `${crit.weight} pts`}
                                 </span>
                               ) : (
                                 <label className="shrink-0 text-right">
-                                  <span className="block font-mono font-bold tabular-nums text-[#0056D2]">{row ? `${row.earned}/${row.max}` : `${crit.weight} pts`}</span>
+                                  <span className="block font-mono font-bold tabular-nums text-[#2F5BFF]">{row ? `${row.earned}/${row.max}` : `${crit.weight} pts`}</span>
                                   <input
                                     type="number" min={0} max={crit.weight} step={1}
                                     aria-label={`Self-check score for ${crit.name} out of ${crit.weight}`}
                                     value={selfScores[crit.name] ?? ''}
                                     onChange={(e) => setSelfScores((prev) => ({ ...prev, [crit.name]: Number(e.target.value) }))}
-                                    className="mt-1 w-20 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-[#0F172A]"
+                                    className="mt-1 w-20 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-[#0B0F14]"
                                   />
                                 </label>
                               )}
@@ -3045,7 +3045,7 @@ function ModuleWorkspace({
 
                       {isSqlCapstone && rubricFeedback?.checks && (
                         <div className="rounded-xl bg-white border border-slate-200 p-4 space-y-2" aria-live="polite">
-                          <p className="text-xs font-extrabold text-[#0F172A]">
+                          <p className="text-xs font-extrabold text-[#0B0F14]">
                             Execution checks — {rubricFeedback.checks.filter((c) => c.passed).length}/
                             {rubricFeedback.checks.length} passed
                           </p>
@@ -3058,11 +3058,11 @@ function ModuleWorkspace({
                                   <AlertCircle className="w-4 h-4 shrink-0 text-red-500 mt-0.5" />
                                 )}
                                 <span className="min-w-0">
-                                  <span className="font-semibold text-[#0F172A]">
+                                  <span className="font-semibold text-[#0B0F14]">
                                     {check.label} ({check.points}/{check.maxPoints})
                                   </span>
                                   {!check.passed && (
-                                    <span className="block text-[#475569]">{check.detail}</span>
+                                    <span className="block text-[#46536A]">{check.detail}</span>
                                   )}
                                 </span>
                               </li>
@@ -3082,9 +3082,9 @@ function ModuleWorkspace({
                       )}
 
                       {rubricFeedback?.passed && (
-                        <div className="rounded-xl bg-[#EFF6FF] border border-[#0056D2]/30 p-4 flex flex-wrap items-center justify-between gap-3">
-                          <div className="flex items-center gap-2.5 text-xs font-bold text-[#0F172A]">
-                            <Award className="w-5 h-5 text-[#F2A900] shrink-0" />
+                        <div className="rounded-xl bg-[#EEF2FF] border border-[#2F5BFF]/30 p-4 flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex items-center gap-2.5 text-xs font-bold text-[#0B0F14]">
+                            <Award className="w-5 h-5 text-[#2F5BFF] shrink-0" />
                             <span>
                               {!previewMode && !canMintCert
                                 ? `Final project passed (${rubricFeedback.score}/100) — Get the Verified Certificate Pass`
@@ -3095,7 +3095,7 @@ function ModuleWorkspace({
                             <button
                               type="button"
                               onClick={() => onOpenPaywall('certificate')}
-                              className="px-4 py-1.5 rounded-full bg-[#F2A900] hover:bg-[#FBBF24] text-[#0F172A] text-xs font-bold cursor-pointer"
+                              className="px-4 py-1.5 rounded-full bg-[#D4F53C] hover:bg-[#D4F53C] text-[#0B0F14] text-xs font-bold cursor-pointer"
                             >
                               Claim Certificate Pass
                             </button>
@@ -3103,7 +3103,7 @@ function ModuleWorkspace({
                             <button
                               type="button"
                               onClick={onViewCertificate}
-                              className="px-4 py-1.5 rounded-full bg-[#0056D2] text-white text-xs font-bold cursor-pointer"
+                              className="px-4 py-1.5 rounded-full bg-[#2F5BFF] text-white text-xs font-bold cursor-pointer"
                             >
                               Open Certificate
                             </button>
@@ -3113,12 +3113,12 @@ function ModuleWorkspace({
                     </div>
 
                     <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-                      <span className="text-xs text-[#5B6B82]">
+                      <span className="text-xs text-[#5A6B84]">
                         Certificate, skill list &amp; portfolio entry
                       </span>
                       <button
                         type="submit"
-                        className="tactile-press squash-cta min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold transition-colors cursor-pointer shadow-sm"
+                        className="tactile-press squash-cta min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold transition-colors cursor-pointer shadow-sm"
                       >
                         {isSqlCapstone ? 'Submit for marking' : 'Submit self-check'}
                       </button>
@@ -3137,29 +3137,29 @@ function ModuleWorkspace({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: AWSMD_EASE }}
-            className="rounded-2xl bg-gradient-to-br from-[#EFF6FF] via-white to-[#FEFCE8] border-2 border-[#0056D2]/30 p-6 sm:p-7 shadow-sm space-y-4"
+            className="rounded-2xl bg-gradient-to-br from-[#EEF2FF] via-white to-[#FBFEEF] border-2 border-[#2F5BFF]/30 p-6 sm:p-7 shadow-sm space-y-4"
           >
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="space-y-1.5">
-                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0056D2]">
-                  <Award className="w-4 h-4 text-[#F2A900]" />
+                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#2F5BFF]">
+                  <Award className="w-4 h-4 text-[#2F5BFF]" />
                   <span>
                     Final project complete · <RollingNumber value={completedCount} />/{course.modules.length} Lessons (
                     <RollingNumber value={progressPct} suffix="%" />)
                   </span>
                 </p>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B0F14]">
                   You graduated from {course.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#475569] max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#46536A] max-w-2xl leading-relaxed">
                   Your final project, skill transcript, and portfolio artifact are saved. Download your verified certificate or share your certificate ID so anyone can check it.
                 </p>
               </div>
 
               {(savedModule?.rubricSubmission?.score ?? certificate?.rubricScore) !== undefined && (
                 <div className="rounded-xl bg-white border border-slate-200 px-4 py-2.5 text-right shrink-0">
-                  <p className="text-[11px] font-semibold text-[#5B6B82]">Score</p>
-                  <p className="text-xl font-extrabold text-[#0056D2] tabular-nums">
+                  <p className="text-[11px] font-semibold text-[#5A6B84]">Score</p>
+                  <p className="text-xl font-extrabold text-[#2F5BFF] tabular-nums">
                     <RollingNumber
                       value={savedModule?.rubricSubmission?.score ?? certificate?.rubricScore ?? 0}
                       animateOnMount
@@ -3172,7 +3172,7 @@ function ModuleWorkspace({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-200/80">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#334155]">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#2A3444]">
                 {(COURSE_SKILLS_VERIFIED[course.id] ?? course.outcomes)
                   .slice(0, 4)
                   .map((skill, idx, arr) => (
@@ -3191,9 +3191,9 @@ function ModuleWorkspace({
                 <button
                   type="button"
                   onClick={handleDownloadCapstoneReadme}
-                  className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full border border-slate-300 bg-white hover:border-[#0056D2] text-[#0F172A] text-xs font-bold cursor-pointer whitespace-nowrap"
+                  className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full border border-slate-300 bg-white hover:border-[#2F5BFF] text-[#0B0F14] text-xs font-bold cursor-pointer whitespace-nowrap"
                 >
-                  <Download className="w-4 h-4 text-[#0056D2]" />
+                  <Download className="w-4 h-4 text-[#2F5BFF]" />
                   <span>Case Study (.md)</span>
                 </button>
 
@@ -3201,7 +3201,7 @@ function ModuleWorkspace({
                   <button
                     type="button"
                     onClick={() => onOpenPaywall('certificate')}
-                    className="tactile-press squash-cta inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer shadow-sm"
+                    className="tactile-press squash-cta inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer shadow-sm"
                   >
                     <Award className="w-4 h-4" />
                     <span>Claim Verified Certificate Pass</span>
@@ -3210,7 +3210,7 @@ function ModuleWorkspace({
                   <button
                     type="button"
                     onClick={onViewCertificate}
-                    className="tactile-press squash-cta inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer shadow-sm"
+                    className="tactile-press squash-cta inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer shadow-sm"
                   >
                     <Award className="w-4 h-4" />
                     <span>Open Verified Certificate</span>
@@ -3224,7 +3224,7 @@ function ModuleWorkspace({
         {/* STAGE 3: BOTTOM LESSON NAVIGATION (After Reading + Practice) */}
         <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-2.5">
           {lockedNavHint && (
-            <p className="text-xs font-semibold text-[#0F172A] bg-[#FEF3C7] border border-[#F2A900]/45 rounded-lg px-3 py-1.5">
+            <p className="text-xs font-semibold text-[#0B0F14] bg-[#F2FBD2] border border-[#D4F53C]/45 rounded-lg px-3 py-1.5">
               {lockedNavHint}
             </p>
           )}
@@ -3234,9 +3234,9 @@ function ModuleWorkspace({
               disabled={activeIndex === 0}
               onClick={onPrevious}
               title="Previous Lesson (Left Arrow)"
-              className="tactile-press inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full border border-slate-300 hover:border-[#0056D2] text-xs font-bold text-[#0F172A] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
+              className="tactile-press inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full border border-slate-300 hover:border-[#2F5BFF] text-xs font-bold text-[#0B0F14] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
             >
-              <kbd className="hidden sm:inline-block rounded bg-slate-100 border border-slate-300 px-1.5 py-0.5 font-mono text-[10px] text-[#0F172A]">
+              <kbd className="hidden sm:inline-block rounded bg-slate-100 border border-slate-300 px-1.5 py-0.5 font-mono text-[10px] text-[#0B0F14]">
                 ←
               </kbd>
               <span>Previous Lesson</span>
@@ -3247,14 +3247,14 @@ function ModuleWorkspace({
                 <button
                   type="button"
                   onClick={onSignUpToSave}
-                  className="tactile-press inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer whitespace-nowrap shadow-sm"
+                  className="tactile-press inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer whitespace-nowrap shadow-sm"
                 >
                   <span>Save &amp; Unlock Lesson 02</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               ) : nextPaywallLocked ? (
                 <div className="flex flex-wrap items-center justify-end gap-3">
-                  <span className="text-[11px] font-medium text-[#475569]">
+                  <span className="text-[11px] font-medium text-[#46536A]">
                     Your draft work is saved · Try Lessons 04–12 free for 7 days
                   </span>
                   <button
@@ -3263,7 +3263,7 @@ function ModuleWorkspace({
                       onOpenPaywall('lessons', course.modules[activeIndex + 1]?.number)
                     }
                     data-testid="unlock-paid-lessons-btn"
-                    className="tactile-press squash-cta inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer whitespace-nowrap shadow-sm"
+                    className="tactile-press squash-cta inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer whitespace-nowrap shadow-sm"
                   >
                     <Lock className="w-3.5 h-3.5" />
                     <span>Unlock Lessons 04–12</span>
@@ -3276,7 +3276,7 @@ function ModuleWorkspace({
                     setStudyTab('quiz');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="tactile-press inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer whitespace-nowrap shadow-sm"
+                  className="tactile-press inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer whitespace-nowrap shadow-sm"
                 >
                   <HelpCircle className="w-3.5 h-3.5" />
                   <span>Pass Concept Quiz to Unlock Next</span>
@@ -3287,7 +3287,7 @@ function ModuleWorkspace({
                   disabled={!nextUnlocked}
                   onClick={onNext}
                   title="Next Lesson (Right Arrow)"
-                  className="tactile-press inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed whitespace-nowrap shadow-sm"
+                  className="tactile-press inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed whitespace-nowrap shadow-sm"
                 >
                   <span>Next Lesson</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -3303,7 +3303,7 @@ function ModuleWorkspace({
       {/* Mobile Sticky 56px Thumb-Zone Workspace Action Bar (Fitts's Law) */}
       <div
         aria-label="Quick workspace actions"
-        className="mobile-action-bar md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 flex items-center justify-between gap-2 shadow-[0_-6px_20px_rgba(15,23,42,0.08)]"
+        className="mobile-action-bar md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 flex items-center justify-between gap-2 shadow-[0_-6px_20px_rgba(11,15,20,0.08)]"
       >
         {activeModule.mode === 'sandbox' ? (
           <button
@@ -3313,18 +3313,18 @@ function ModuleWorkspace({
               handleJumpToPractice();
               void handleRunSandbox();
             }}
-            className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full border border-slate-300 bg-white text-[#0F172A] text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-60"
+            className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full border border-slate-300 bg-white text-[#0B0F14] text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-60"
           >
-            <Play className="w-3.5 h-3.5 fill-current text-[#0056D2]" />
+            <Play className="w-3.5 h-3.5 fill-current text-[#2F5BFF]" />
             <span className="truncate">{isRunningSandbox ? 'Verifying...' : 'Run practice'}</span>
           </button>
         ) : (
           <button
             type="button"
             onClick={handleJumpToPractice}
-            className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full border border-slate-300 bg-white text-[#0F172A] text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full border border-slate-300 bg-white text-[#0B0F14] text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
-            <ArrowDown className="w-3.5 h-3.5 text-[#0056D2]" />
+            <ArrowDown className="w-3.5 h-3.5 text-[#2F5BFF]" />
             <span>Practice</span>
           </button>
         )}
@@ -3334,7 +3334,7 @@ function ModuleWorkspace({
             <button
               type="button"
               onClick={onViewCertificate}
-              className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#0056D2] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#2F5BFF] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <Award className="w-3.5 h-3.5" />
               <span>Certificate</span>
@@ -3343,7 +3343,7 @@ function ModuleWorkspace({
             <button
               type="button"
               onClick={handleJumpToPractice}
-              className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#0056D2] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#2F5BFF] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <span>Submit Final project</span>
             </button>
@@ -3352,7 +3352,7 @@ function ModuleWorkspace({
           <button
             type="button"
             onClick={onSignUpToSave}
-            className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#0056D2] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#2F5BFF] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <span>Unlock Lesson 02</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -3363,7 +3363,7 @@ function ModuleWorkspace({
             onClick={() =>
               onOpenPaywall('lessons', course.modules[activeIndex + 1]?.number)
             }
-            className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#0056D2] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#2F5BFF] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <Lock className="w-3.5 h-3.5" />
             <span>Unlock 04–12</span>
@@ -3372,7 +3372,7 @@ function ModuleWorkspace({
           <button
             type="button"
             onClick={onNext}
-            className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#0056D2] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#2F5BFF] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <span>Next Lesson</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -3384,7 +3384,7 @@ function ModuleWorkspace({
               setStudyTab('quiz');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#0056D2] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#2F5BFF] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <HelpCircle className="w-3.5 h-3.5" />
             <span>{savedModule?.quizPassed ? 'Complete Practice' : 'Take Quiz'}</span>
@@ -3415,12 +3415,12 @@ function ModuleWorkspace({
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.18, ease: AWSMD_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden text-[#0F172A]"
+              className="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden text-[#0B0F14]"
             >
-              <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-[#F8FAFC]">
+              <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-[#FFFFFF]">
                 <div className="flex items-center gap-2">
-                  <Keyboard className="w-4 h-4 text-[#0056D2]" />
-                  <h3 className="text-sm font-extrabold text-[#0F172A]">
+                  <Keyboard className="w-4 h-4 text-[#2F5BFF]" />
+                  <h3 className="text-sm font-extrabold text-[#0B0F14]">
                     Workspace Keyboard Shortcuts
                   </h3>
                 </div>
@@ -3428,7 +3428,7 @@ function ModuleWorkspace({
                   type="button"
                   onClick={() => setShortcutsModalOpen(false)}
                   aria-label="Close keyboard shortcuts"
-                  className="w-8 h-8 rounded-lg text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60 flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded-lg text-slate-600 hover:text-[#0B0F14] hover:bg-slate-200/60 flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -3448,8 +3448,8 @@ function ModuleWorkspace({
                     key={row.keys}
                     className="flex items-center justify-between gap-4 py-2 border-b border-slate-100 last:border-b-0"
                   >
-                    <span className="text-[#475569] font-medium">{row.action}</span>
-                    <kbd className="rounded-md bg-[#F8FAFC] border border-slate-300 px-2 py-1 font-mono text-[11px] font-bold text-[#0F172A] whitespace-nowrap shrink-0">
+                    <span className="text-[#46536A] font-medium">{row.action}</span>
+                    <kbd className="rounded-md bg-[#FFFFFF] border border-slate-300 px-2 py-1 font-mono text-[11px] font-bold text-[#0B0F14] whitespace-nowrap shrink-0">
                       {row.keys}
                     </kbd>
                   </div>
@@ -3764,7 +3764,7 @@ export function CoursePlayer({
   const ringDashOffset = ringCircumference * (1 - progressPct / 100);
 
   const momentumCard = (
-    <div className="rounded-xl bg-[#EFF6FF] border border-[#0056D2]/20 p-3 flex items-center gap-3">
+    <div className="rounded-xl bg-[#EEF2FF] border border-[#2F5BFF]/20 p-3 flex items-center gap-3">
       <div className="relative w-10 h-10 shrink-0 flex items-center justify-center">
         <svg viewBox="0 0 36 36" className="w-10 h-10 -rotate-90" aria-hidden="true">
           <circle
@@ -3772,7 +3772,7 @@ export function CoursePlayer({
             cy="18"
             r={ringRadius}
             fill="none"
-            stroke="#CBD5E1"
+            stroke="#C9D2E0"
             strokeWidth="3.5"
           />
           <motion.circle
@@ -3780,7 +3780,7 @@ export function CoursePlayer({
             cy="18"
             r={ringRadius}
             fill="none"
-            stroke="#0056D2"
+            stroke="#2F5BFF"
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeDasharray={ringCircumference}
@@ -3789,16 +3789,16 @@ export function CoursePlayer({
             transition={{ duration: 0.45, ease: AWSMD_EASE }}
           />
         </svg>
-        <span className="absolute inset-0 flex items-center justify-center text-[10px] font-extrabold text-[#0F172A] tabular-nums">
+        <span className="absolute inset-0 flex items-center justify-center text-[10px] font-extrabold text-[#0B0F14] tabular-nums">
           {progressPct}%
         </span>
       </div>
       <div className="min-w-0">
-        <p className="text-[11px] font-extrabold text-[#0056D2] flex items-center gap-1 truncate">
+        <p className="text-[11px] font-extrabold text-[#2F5BFF] flex items-center gap-1 truncate">
           <Target className="w-3.5 h-3.5 shrink-0" />
           <span className="truncate">{momentumHeadline}</span>
         </p>
-        <p className="text-[11px] font-medium text-[#475569] tabular-nums mt-0.5">
+        <p className="text-[11px] font-medium text-[#46536A] tabular-nums mt-0.5">
           {completedCount} of {course.modules.length} lessons · {remainingFormatted}
         </p>
       </div>
@@ -3817,7 +3817,7 @@ export function CoursePlayer({
         return (
           <div
             key={phase.title}
-            className="rounded-xl border border-slate-200 bg-[#F8FAFC] overflow-hidden"
+            className="rounded-xl border border-slate-200 bg-[#FFFFFF] overflow-hidden"
           >
             <button
               type="button"
@@ -3831,17 +3831,17 @@ export function CoursePlayer({
               className="w-full min-h-[44px] px-3 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-100/80 transition-colors cursor-pointer"
             >
               <div className="min-w-0">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0056D2] truncate">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#2F5BFF] truncate">
                   {phase.title}
                 </p>
-                <p className="text-[11px] font-medium text-[#5B6B82] tabular-nums mt-0.5">
+                <p className="text-[11px] font-medium text-[#5A6B84] tabular-nums mt-0.5">
                   Lessons {phase.rangeLabel} · {phaseDone}/{phase.items.length} done
                 </p>
               </div>
               <motion.span
                 animate={{ rotate: isPhaseOpen ? 180 : 0 }}
                 transition={SPRING_CRITICALLY_DAMPED}
-                className="text-[#475569] shrink-0"
+                className="text-[#46536A] shrink-0"
               >
                 <ChevronDown className="w-4 h-4" />
               </motion.span>
@@ -3888,12 +3888,12 @@ export function CoursePlayer({
                         aria-disabled={!unlocked && !previewMode && !paidLocked}
                         className={`tactile-press w-full min-h-[44px] text-left p-2.5 rounded-xl border flex items-start gap-2.5 ${
                           active
-                            ? 'bg-[#EFF6FF] border-[#0056D2] text-[#0F172A] shadow-xs'
+                            ? 'bg-[#EEF2FF] border-[#2F5BFF] text-[#0B0F14] shadow-xs'
                             : unlocked
-                              ? 'bg-[#F8FAFC] hover:bg-white border-slate-200 text-[#0F172A] hover:border-[#0056D2]/40 cursor-pointer'
+                              ? 'bg-[#FFFFFF] hover:bg-white border-slate-200 text-[#0B0F14] hover:border-[#2F5BFF]/40 cursor-pointer'
                               : previewMode || paidLocked
-                                ? 'bg-slate-50 border-slate-200 text-[#5B6B82] hover:border-[#F2A900]/75 cursor-pointer'
-                                : 'bg-slate-50/70 border-slate-200/70 text-[#94A3B8] cursor-not-allowed'
+                                ? 'bg-slate-50 border-slate-200 text-[#5A6B84] hover:border-[#D4F53C]/75 cursor-pointer'
+                                : 'bg-slate-50/70 border-slate-200/70 text-[#8A99B0] cursor-not-allowed'
                         }`}
                       >
                         <span className="mt-0.5 shrink-0">
@@ -3904,46 +3904,46 @@ export function CoursePlayer({
                               transition={SPRING_CRITICALLY_DAMPED}
                               className="inline-block"
                             >
-                              <CheckCircle2 className="w-4 h-4 text-[#F2A900]" />
+                              <CheckCircle2 className="w-4 h-4 text-[#2F5BFF]" />
                             </motion.span>
                           ) : unlocked ? (
                             <span
                               className={`w-4 h-4 rounded-full border-2 inline-block ${
                                 active
-                                  ? 'border-[#0056D2] bg-[#0056D2]/15'
-                                  : 'border-[#0056D2]/60'
+                                  ? 'border-[#2F5BFF] bg-[#2F5BFF]/15'
+                                  : 'border-[#2F5BFF]/60'
                               }`}
                             />
                           ) : (
                             <Lock
                               className={`w-4 h-4 ${
-                                paidLocked ? 'text-[#F2A900]' : 'text-slate-400'
+                                paidLocked ? 'text-[#2F5BFF]' : 'text-slate-400'
                               }`}
                             />
                           )}
                         </span>
 
                         <div className="min-w-0">
-                          <div className="flex items-center gap-2 text-[11px] font-medium text-[#5B6B82]">
+                          <div className="flex items-center gap-2 text-[11px] font-medium text-[#5A6B84]">
                             <span className="font-mono tabular-nums">
                               Lesson {mod.number}
                             </span>
                             <span aria-hidden="true">·</span>
                             <span className="tabular-nums">{mod.durationMinutes}m</span>
                           </div>
-                          <p className="mt-0.5 text-xs font-bold leading-snug text-[#0F172A]">
+                          <p className="mt-0.5 text-xs font-bold leading-snug text-[#0B0F14]">
                             {mod.title}
                           </p>
                           {!unlocked && (
                             <p
                               className={`mt-0.5 text-[10px] font-medium ${
-                                paidLocked ? 'text-[#B45309]' : 'text-[#5B6B82]'
+                                paidLocked ? 'text-[#0B1A5C]' : 'text-[#5A6B84]'
                               }`}
                             >
                               {previewMode
                                 ? 'Create free account to unlock'
                                 : paidLocked
-                                  ? 'Apex Plus · 7-Day Free Trial'
+                                  ? 'NiZ Plus · 7-Day Free Trial'
                                   : idx > 0 &&
                                       enrollment.modules[course.modules[idx - 1].id]
                                         ?.completed
@@ -3965,7 +3965,7 @@ export function CoursePlayer({
   );
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col relative overflow-x-clip">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0B0F14] flex flex-col relative overflow-x-clip">
       {/* Lesson, Quiz & Code Achievement Celebration Card (Peak-End + Goal-Gradient) */}
       <AnimatePresence>
         {achievement && (
@@ -3979,7 +3979,7 @@ export function CoursePlayer({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -14, scale: 0.95 }}
               transition={SPRING_MOMENTUM}
-              className="pointer-events-auto w-full max-w-lg rounded-2xl bg-white border-2 border-[#0056D2]/40 shadow-2xl p-4 sm:p-5 text-[#0F172A]"
+              className="pointer-events-auto w-full max-w-lg rounded-2xl bg-white border-2 border-[#2F5BFF]/40 shadow-2xl p-4 sm:p-5 text-[#0B0F14]"
               role="status"
             >
               <div className="flex items-start justify-between gap-3">
@@ -3988,7 +3988,7 @@ export function CoursePlayer({
                     initial={{ scale: 0.45, rotate: -22 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={SPRING_EXAGGERATION}
-                    className="w-11 h-11 rounded-xl bg-[#F2A900] text-[#0F172A] flex items-center justify-center shrink-0"
+                    className="w-11 h-11 rounded-xl bg-[#D4F53C] text-[#0B0F14] flex items-center justify-center shrink-0"
                   >
                     {achievement.kind === 'capstone' ? (
                       <Award className="w-6 h-6" />
@@ -3999,7 +3999,7 @@ export function CoursePlayer({
                     )}
                   </motion.div>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0056D2]">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#2F5BFF]">
                       {achievement.kind === 'capstone'
                         ? 'Course Complete · Final project passed'
                         : achievement.kind === 'quiz'
@@ -4008,17 +4008,17 @@ export function CoursePlayer({
                             ? 'Challenge Passed!'
                             : 'Lesson Complete!'}
                     </p>
-                    <h2 className="mt-0.5 text-sm sm:text-base font-extrabold text-[#0F172A] leading-snug">
+                    <h2 className="mt-0.5 text-sm sm:text-base font-extrabold text-[#0B0F14] leading-snug">
                       {achievement.kind === 'quiz'
                         ? `Lesson ${achievement.milestoneNumber} Quiz Mastered`
                         : achievement.kind === 'code'
                           ? `Lesson ${achievement.milestoneNumber} Checks Verified`
                           : `Lesson ${achievement.milestoneNumber} Completed`}
                     </h2>
-                    <p className="mt-1 text-xs text-[#475569] leading-relaxed">
+                    <p className="mt-1 text-xs text-[#46536A] leading-relaxed">
                       {achievement.subtitle ?? achievement.milestoneTitle}
                       {achievement.rubricScore !== undefined && (
-                        <span className="font-bold text-[#0056D2] tabular-nums">
+                        <span className="font-bold text-[#2F5BFF] tabular-nums">
                           {' '}
                           · Scoring checklist <RollingNumber value={achievement.rubricScore} />/100
                         </span>
@@ -4030,7 +4030,7 @@ export function CoursePlayer({
                 <button
                   type="button"
                   onClick={dismissAchievement}
-                  className="tactile-press w-9 h-9 rounded-lg text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 flex items-center justify-center shrink-0 cursor-pointer"
+                  className="tactile-press w-9 h-9 rounded-lg text-slate-400 hover:text-[#0B0F14] hover:bg-slate-100 flex items-center justify-center shrink-0 cursor-pointer"
                   aria-label="Dismiss achievement notification"
                 >
                   <X className="w-4 h-4" />
@@ -4038,17 +4038,17 @@ export function CoursePlayer({
               </div>
 
               {/* Goal-Gradient Momentum Summary inside Celebration Card */}
-              <div className="mt-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 px-3 py-2 flex items-center justify-between gap-3 text-[11px]">
-                <span className="font-semibold text-[#334155] tabular-nums">
+              <div className="mt-3.5 rounded-xl bg-[#FFFFFF] border border-slate-200 px-3 py-2 flex items-center justify-between gap-3 text-[11px]">
+                <span className="font-semibold text-[#2A3444] tabular-nums">
                   Progress:{' '}
-                  <strong className="text-[#0056D2]">
+                  <strong className="text-[#2F5BFF]">
                     <RollingNumber value={progressPct} suffix="%" />
                   </strong>{' '}
                   (<RollingNumber value={completedCount} />/{course.modules.length}) · {momentumHeadline}
                 </span>
                 {studyStreak.currentStreak > 0 && (
-                  <span className="inline-flex items-center gap-1 font-bold text-[#0F172A] shrink-0 tabular-nums">
-                    <Flame className="w-3.5 h-3.5 text-[#F2A900]" />
+                  <span className="inline-flex items-center gap-1 font-bold text-[#0B0F14] shrink-0 tabular-nums">
+                    <Flame className="w-3.5 h-3.5 text-[#2F5BFF]" />
                     <span>
                       <RollingNumber value={studyStreak.currentStreak} suffix="d" />
                     </span>
@@ -4062,9 +4062,9 @@ export function CoursePlayer({
                 <div className="mt-3.5 pt-3 border-t border-slate-200 flex flex-col">
                   {previewMode && !savePromptDismissed ? (
                     <div data-testid="save-progress-prompt" className="w-full">
-                      <p className="text-xs text-[#475569] leading-relaxed">
+                      <p className="text-xs text-[#46536A] leading-relaxed">
                         Your Lesson 1 work is saved in{' '}
-                        <strong className="text-[#0F172A]">this browser only</strong> for
+                        <strong className="text-[#0B0F14]">this browser only</strong> for
                         now. Create a free account to move it into your account and unlock
                         Lessons 2–3 free.
                       </p>
@@ -4072,7 +4072,7 @@ export function CoursePlayer({
                         <button
                           type="button"
                           onClick={dismissAchievement}
-                          className="tactile-press inline-flex items-center min-h-[44px] px-4 py-2 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#334155] text-xs font-bold cursor-pointer"
+                          className="tactile-press inline-flex items-center min-h-[44px] px-4 py-2 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#2A3444] text-xs font-bold cursor-pointer"
                         >
                           Not now — keep exploring
                         </button>
@@ -4085,7 +4085,7 @@ export function CoursePlayer({
                             setAchievement(null);
                             onSignUpToSave?.();
                           }}
-                          className="tactile-press squash-cta inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer"
+                          className="tactile-press squash-cta inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer"
                         >
                           <span>Create free account to save</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -4099,7 +4099,7 @@ export function CoursePlayer({
                         setAchievement(null);
                         onViewCertificate();
                       }}
-                      className="tactile-press squash-cta inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer self-end"
+                      className="tactile-press squash-cta inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer self-end"
                     >
                       <Award className="w-3.5 h-3.5" />
                       <span>View Verified Certificate</span>
@@ -4113,7 +4113,7 @@ export function CoursePlayer({
                           setAchievement(null);
                           setPaywallState({ reason: 'lessons', lockedLessonNumber: nextNum });
                         }}
-                        className="tactile-press squash-cta inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer self-end"
+                        className="tactile-press squash-cta inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer self-end"
                       >
                         <Lock className="w-3.5 h-3.5" />
                         <span>Unlock Lessons 04–12</span>
@@ -4126,7 +4126,7 @@ export function CoursePlayer({
                           setAchievement(null);
                           if (nextIdx !== undefined) selectLessonIndex(nextIdx);
                         }}
-                        className="tactile-press squash-cta inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer self-end"
+                        className="tactile-press squash-cta inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer self-end"
                       >
                         <span>
                           Continue to Lesson {course.modules[achievement.nextIndex]?.number}
@@ -4148,7 +4148,7 @@ export function CoursePlayer({
           <button
             type="button"
             onClick={onExit}
-            className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-[#334155] hover:text-[#0F172A] shrink-0 cursor-pointer"
+            className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-[#2A3444] hover:text-[#0B0F14] shrink-0 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span className="hidden md:inline">Back to courses</span>
@@ -4156,25 +4156,25 @@ export function CoursePlayer({
           </button>
 
           <div className="min-w-0 pl-1">
-            <p className="text-[11px] font-bold text-[#0056D2] truncate">
+            <p className="text-[11px] font-bold text-[#2F5BFF] truncate">
               {course.track}
             </p>
-            <h2 className="text-sm sm:text-base font-extrabold text-[#0F172A] truncate">
+            <h2 className="text-sm sm:text-base font-extrabold text-[#0B0F14] truncate">
               {course.title}
             </h2>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0 w-full lg:w-auto lg:flex-1 justify-start lg:justify-end">
-          <div className="hidden xl:flex items-center gap-4 text-xs text-[#475569]">
+          <div className="hidden xl:flex items-center gap-4 text-xs text-[#46536A]">
             <span className="inline-flex items-center gap-1.5 font-semibold tabular-nums">
-              <Flame className="w-4 h-4 text-[#F2A900]" />
+              <Flame className="w-4 h-4 text-[#2F5BFF]" />
               <span>
                 <RollingNumber value={studyStreak.currentStreak} suffix="-Day Streak" />
               </span>
             </span>
             <span className="inline-flex items-center gap-1.5 font-semibold tabular-nums">
-              <Clock className="w-4 h-4 text-[#0056D2]" />
+              <Clock className="w-4 h-4 text-[#2F5BFF]" />
               <span>{remainingFormatted}</span>
             </span>
           </div>
@@ -4188,7 +4188,7 @@ export function CoursePlayer({
                     cy="18"
                     r={ringRadius}
                     fill="none"
-                    stroke="#E2E8F0"
+                    stroke="#DFE6F2"
                     strokeWidth="3.5"
                   />
                   <motion.circle
@@ -4196,7 +4196,7 @@ export function CoursePlayer({
                     cy="18"
                     r={ringRadius}
                     fill="none"
-                    stroke="#0056D2"
+                    stroke="#2F5BFF"
                     strokeWidth="3.5"
                     strokeLinecap="round"
                     strokeDasharray={ringCircumference}
@@ -4205,15 +4205,15 @@ export function CoursePlayer({
                     transition={{ duration: 0.45, ease: AWSMD_EASE }}
                   />
                 </svg>
-                <span className="absolute inset-0 flex items-center justify-center text-[9px] font-extrabold text-[#0F172A] tabular-nums">
+                <span className="absolute inset-0 flex items-center justify-center text-[9px] font-extrabold text-[#0B0F14] tabular-nums">
                   <RollingNumber value={progressPct} suffix="%" />
                 </span>
               </div>
               <div className="leading-tight">
-                <span className="block text-xs font-bold tabular-nums text-[#0F172A]">
+                <span className="block text-xs font-bold tabular-nums text-[#0B0F14]">
                   <RollingNumber value={completedCount} />/{course.modules.length} Lessons
                 </span>
-                <span className="block text-[10px] font-semibold text-[#0056D2]">
+                <span className="block text-[10px] font-semibold text-[#2F5BFF]">
                   {momentumHeadline}
                 </span>
               </div>
@@ -4227,12 +4227,12 @@ export function CoursePlayer({
             aria-controls="course-module-sidebar"
             aria-label={`Modules ${completedCount}/${course.modules.length} — open module roadmap (${completedCount} of ${course.modules.length} completed)`}
             data-testid="toggle-module-sidebar"
-            className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 hover:border-[#0056D2] text-xs font-semibold text-[#334155] hover:text-[#0F172A] shrink-0 cursor-pointer whitespace-nowrap"
+            className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 hover:border-[#2F5BFF] text-xs font-semibold text-[#2A3444] hover:text-[#0B0F14] shrink-0 cursor-pointer whitespace-nowrap"
           >
-            <PanelLeftOpen className="w-4 h-4 text-[#0056D2]" />
+            <PanelLeftOpen className="w-4 h-4 text-[#2F5BFF]" />
             <span>
               Modules{' '}
-              <span className="text-[#0056D2] tabular-nums">
+              <span className="text-[#2F5BFF] tabular-nums">
                 {completedCount}/{course.modules.length}
               </span>
             </span>
@@ -4243,9 +4243,9 @@ export function CoursePlayer({
             onClick={() => setManualGuideOpen(true)}
             data-testid="open-workspace-guide-btn"
             aria-label="Guide — open workspace guide"
-            className="tactile-press hidden min-[480px]:inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 hover:border-[#0056D2] text-xs font-semibold text-[#334155] hover:text-[#0056D2] shrink-0 cursor-pointer whitespace-nowrap"
+            className="tactile-press hidden min-[480px]:inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 hover:border-[#2F5BFF] text-xs font-semibold text-[#2A3444] hover:text-[#2F5BFF] shrink-0 cursor-pointer whitespace-nowrap"
           >
-            <HelpCircle className="w-3.5 h-3.5 text-[#0056D2]" />
+            <HelpCircle className="w-3.5 h-3.5 text-[#2F5BFF]" />
             <span>Guide</span>
           </button>
 
@@ -4253,7 +4253,7 @@ export function CoursePlayer({
             <button
               type="button"
               onClick={onSignUpToSave}
-              className="tactile-press inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-0 max-[480px]:flex-1 px-3 sm:px-4 py-2 rounded-full bg-[#0056D2] hover:bg-[#0041A3] text-white text-xs font-bold cursor-pointer shadow-sm whitespace-nowrap"
+              className="tactile-press inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-0 max-[480px]:flex-1 px-3 sm:px-4 py-2 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer shadow-sm whitespace-nowrap"
             >
               <span className="min-[480px]:hidden">Create free account</span>
               <span className="hidden min-[480px]:inline">Create Free Account to Save</span>
@@ -4264,7 +4264,7 @@ export function CoursePlayer({
               <button
                 type="button"
                 onClick={onViewCertificate}
-                className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#F2A900] hover:bg-[#FBBF24] text-[#0F172A] text-xs font-bold transition-colors cursor-pointer shadow-sm whitespace-nowrap"
+                className="tactile-press inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#D4F53C] hover:bg-[#D4F53C] text-[#0B0F14] text-xs font-bold transition-colors cursor-pointer shadow-sm whitespace-nowrap"
               >
                 <Award className="w-3.5 h-3.5" />
                 <span>View Certificate</span>
@@ -4276,17 +4276,17 @@ export function CoursePlayer({
 
       {/* Free Preview or Free-Tier Account Banner */}
       {previewMode ? (
-        <div className="bg-[#EFF6FF] border-b border-[#0056D2]/20 px-4 sm:px-6 py-2.5">
+        <div className="bg-[#EEF2FF] border-b border-[#2F5BFF]/20 px-4 sm:px-6 py-2.5">
           <div className="max-w-[1520px] mx-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
-            <p className="text-[#334155] font-medium flex-1 min-w-[220px]">
-              <strong className="text-[#0056D2]">Lesson 1 free preview:</strong>{' '}
+            <p className="text-[#2A3444] font-medium flex-1 min-w-[220px]">
+              <strong className="text-[#2F5BFF]">Lesson 1 free preview:</strong>{' '}
               Read the guide, try the practice workspace below, and answer the quiz — no sign-up needed. Your work is saved in this browser only until you create a free account, which moves it into your account and unlocks Lessons 2–3 free. Lessons 4–12 are paid.
             </p>
             {onSignUpToSave && (
               <button
                 type="button"
                 onClick={onSignUpToSave}
-                className="tactile-press inline-flex items-center min-h-[44px] font-bold text-[#0056D2] hover:underline whitespace-nowrap cursor-pointer"
+                className="tactile-press inline-flex items-center min-h-[44px] font-bold text-[#2F5BFF] hover:underline whitespace-nowrap cursor-pointer"
               >
                 Create Free Account →
               </button>
@@ -4294,17 +4294,17 @@ export function CoursePlayer({
           </div>
         </div>
       ) : !hasFullCourseAccess ? (
-        <div className="bg-[#EFF6FF] border-b border-[#0056D2]/20 px-4 sm:px-6 py-2.5">
+        <div className="bg-[#EEF2FF] border-b border-[#2F5BFF]/20 px-4 sm:px-6 py-2.5">
           <div className="max-w-[1520px] mx-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
-            <p className="text-[#334155] font-medium flex-1 min-w-[220px]">
-              <strong className="text-[#0056D2]">Free lessons:</strong> Lesson 1 needs no sign-up and Lessons 2–3 are free with your account.{' '}
-              Lessons 4–12 and verified certificates are paid — start a 7-day Apex Plus free trial to unlock them.
+            <p className="text-[#2A3444] font-medium flex-1 min-w-[220px]">
+              <strong className="text-[#2F5BFF]">Free lessons:</strong> Lesson 1 needs no sign-up and Lessons 2–3 are free with your account.{' '}
+              Lessons 4–12 and verified certificates are paid — start a 7-day NiZ Plus free trial to unlock them.
             </p>
             <button
               type="button"
               onClick={() => setPaywallState({ reason: 'lessons', lockedLessonNumber: '04' })}
               data-testid="banner-upgrade-btn"
-              className="tactile-press inline-flex items-center min-h-[44px] font-bold text-[#0056D2] hover:underline whitespace-nowrap cursor-pointer"
+              className="tactile-press inline-flex items-center min-h-[44px] font-bold text-[#2F5BFF] hover:underline whitespace-nowrap cursor-pointer"
             >
               Start 7-Day Free Trial →
             </button>
@@ -4351,21 +4351,21 @@ export function CoursePlayer({
                   ? { duration: 0.12 }
                   : { type: 'spring', stiffness: 360, damping: 34, mass: 0.85 }
               }
-              className="relative z-10 w-[336px] max-w-[88vw] h-full bg-white border-r border-slate-200 shadow-[18px_0_48px_rgba(15,23,42,0.16)] flex flex-col overflow-hidden"
+              className="relative z-10 w-[336px] max-w-[88vw] h-full bg-white border-r border-slate-200 shadow-[18px_0_48px_rgba(11,15,20,0.16)] flex flex-col overflow-hidden"
             >
-              <div className="px-5 py-4 border-b border-slate-200 bg-[#F8FAFC] flex items-center justify-between gap-2 shrink-0">
+              <div className="px-5 py-4 border-b border-slate-200 bg-[#FFFFFF] flex items-center justify-between gap-2 shrink-0">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#0056D2]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#2F5BFF]">
                     Course Roadmap
                   </p>
-                  <p className="text-xs font-extrabold text-[#0F172A] tabular-nums">
+                  <p className="text-xs font-extrabold text-[#0B0F14] tabular-nums">
                     3 Phases · {course.modules.length} Lessons
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSidebarOpen(false)}
-                  className="tactile-press min-w-[44px] min-h-[44px] p-2 rounded-xl bg-white border border-slate-200 text-[#475569] hover:text-[#0F172A] hover:border-[#0056D2] flex items-center justify-center cursor-pointer transition-colors"
+                  className="tactile-press min-w-[44px] min-h-[44px] p-2 rounded-xl bg-white border border-slate-200 text-[#46536A] hover:text-[#0B0F14] hover:border-[#2F5BFF] flex items-center justify-center cursor-pointer transition-colors"
                   aria-label="Close module menu"
                 >
                   <PanelLeftClose className="w-4 h-4" />
