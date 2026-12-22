@@ -114,7 +114,7 @@ export function FaqAccordionSection({
         categoryLabel: 'Coaching promise',
         question: 'How do the 7-day free trial and the 30-day final-project coaching promise (conditions apply) work?',
         answer:
-          `NiZ Plus starts with a 7-day free trial covering Lessons 4–12 in all 14 courses. It needs a free account but no card upfront, and it simply expires after 7 days — you are not charged automatically and there is nothing to cancel. Paid plans are a single Ziina payment and nothing auto-renews (Monthly 31 days, Annual 366 days, Single Course and Pathway lifetime). No tax or fee is added in our checkout, so the total is the price shown; we do not state whether VAT is included. No refund policy is published. The 30-day final-project coaching promise: if you pay, complete all 12 lessons and submit your Lesson 12 final project within 30 days of paying, but ${executionMarked ? 'you score below the 80/100 pass mark when your queries are executed and checked' : 'your structured self-check scores below the 80/100 pass mark'}, email hello@nizacademy.com and we reply by email with specific feedback on the criteria you ${executionMarked ? 'missed' : 'marked down'}, so you can revise and resubmit. It is coaching only — it does not include a refund. Either way, Lesson 1 stays free with no sign-up and Lessons 2–3 stay free with a free account. Prices are shown on every course page and on the pricing page.`,
+          `NiZ Plus starts with a 7-day free trial covering Lessons 4–12 in all 14 courses. It needs a free account but no card upfront, and it simply expires after 7 days — you are not charged automatically and there is nothing to cancel. Paid plans are a single Ziina payment and nothing auto-renews (Monthly 31 days, Annual 366 days, Single Course and Pathway lifetime). No tax or fee is added in our checkout, so the total is the price shown; we do not state whether VAT is included. No refund policy is published. The 30-day final-project coaching promise: if you pay, complete all 12 lessons and submit your Lesson 12 final project within 30 days of paying, but ${executionMarked ? 'you score below the 80/100 pass mark when your queries are executed and checked' : 'your structured self-check scores below the 80/100 pass mark'}, email team.nizofficial@gmail.com and we reply by email with specific feedback on the criteria you ${executionMarked ? 'missed' : 'marked down'}, so you can revise and resubmit. It is coaching only — it does not include a refund. Either way, Lesson 1 stays free with no sign-up and Lessons 2–3 stay free with a free account. Prices are shown on every course page and on the pricing page.`,
       },
       {
         id: 'faq-bonus-stack',
@@ -168,7 +168,7 @@ export function FaqAccordionSection({
         categoryLabel: 'Support',
         question: "How do I get help when I'm stuck?",
         answer:
-          'Inside each lesson you get hints, a reference pattern, and concept checks that explain why an answer failed. For anything else, email hello@nizacademy.com and include the course and lesson number so we can find the exact step you are on.',
+          'Inside each lesson you get hints, a reference pattern, and concept checks that explain why an answer failed. For anything else, email team.nizofficial@gmail.com and include the course and lesson number so we can find the exact step you are on.',
       },
     ];
   }, [capstoneTitle, courseTitle, moduleCount, executionMarked]);
@@ -212,10 +212,10 @@ export function FaqAccordionSection({
             Clear answers on what you will build, how grading works, how employers verify your
             certificate, and how the trial and coaching promise work. Still stuck? Email{' '}
             <a
-              href="mailto:hello@nizacademy.com"
+              href="mailto:team.nizofficial@gmail.com"
               className="font-semibold text-[#2F5BFF] hover:underline break-all"
             >
-              hello@nizacademy.com
+              team.nizofficial@gmail.com
             </a>
             .
           </p>

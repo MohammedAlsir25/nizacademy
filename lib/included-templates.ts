@@ -126,7 +126,7 @@ export const CAPSTONE_SHIP_GUARANTEE = {
   conditions: [
     'Try the free lessons first (Lesson 1 with no sign-up, Lessons 2–3 with a free account) so you can check the course fits you before paying.',
     'Complete all 12 lessons and submit your Lesson 12 final-project summary within 30 days of purchase.',
-    'If your score is below 80/100, email hello@nizacademy.com with your course name and score; we reply by email with feedback on the missed criteria so you can revise and resubmit. No refund is included in this promise.',
+    'If your score is below 80/100, email team.nizofficial@gmail.com with your course name and score; we reply by email with feedback on the missed criteria so you can revise and resubmit. No refund is included in this promise.',
   ],
 };
 

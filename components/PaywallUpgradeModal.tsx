@@ -437,7 +437,7 @@ export function PaywallUpgradeModal({
           <span className="inline-flex items-center gap-1.5">
             <CreditCard className="w-3.5 h-3.5 text-[#2F5BFF]" />
             <span>
-              Paid access is a single payment on Ziina&rsquo;s hosted checkout and does not auto-renew — NiZ Academy never sees or stores your card details. No tax or fee is added in checkout; VAT treatment is not stated. No refund policy is published. 30-day final-project coaching promise (conditions apply); questions: hello@nizacademy.com.
+              Paid access is a single payment on Ziina&rsquo;s hosted checkout and does not auto-renew — NiZ Academy never sees or stores your card details. No tax or fee is added in checkout; VAT treatment is not stated. No refund policy is published. 30-day final-project coaching promise (conditions apply); questions: team.nizofficial@gmail.com.
             </span>
           </span>
         </div>

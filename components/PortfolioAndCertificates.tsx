@@ -375,8 +375,8 @@ export function PortfolioAndCertificates({
               <p id="verify-lookup-hint" className="mt-2 text-[11px] text-[#5A6B84]">
                 Results update as you type. Checking a certificate is free — no account or pass needed.
                 Questions? Email{' '}
-                <a href="mailto:hello@nizacademy.com" className="font-semibold text-[#2F5BFF] hover:underline">
-                  hello@nizacademy.com
+                <a href="mailto:team.nizofficial@gmail.com" className="font-semibold text-[#2F5BFF] hover:underline">
+                  team.nizofficial@gmail.com
                 </a>
               </p>
             </div>

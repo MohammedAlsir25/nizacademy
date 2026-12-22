@@ -10,7 +10,7 @@ export const SITE_DESCRIPTION =
   'Dubai-based online academy for tech, data and design — 12-milestone builds, published rubrics, pass at 80/100. Lesson 1 free, no sign-up.';
 
 /** PLACEHOLDER until Phase 1 claims: domain/handle/email not yet claimed. Monitored brand inbox — the one support address shown site-wide (APEX-25). */
-export const SUPPORT_EMAIL = 'hello@nizacademy.com';
+export const SUPPORT_EMAIL = 'team.nizofficial@gmail.com';
 export const INSTAGRAM_URL = 'https://www.instagram.com/nizacademy';
 export const INSTAGRAM_HANDLE = '@nizacademy';
 

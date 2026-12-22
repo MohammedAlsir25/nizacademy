@@ -306,7 +306,7 @@ export const PRICING_PLANS: Record<PlanSkuId, PricingPlanSpec> = {
     features: [
       'Certificate ID lookup is free for anyone at /verify — no pass needed to check an ID',
       'Email us a candidate\'s certificate ID and we will confirm what the record shows',
-      'A direct email channel for certificate questions: hello@nizacademy.com',
+      'A direct email channel for certificate questions: team.nizofficial@gmail.com',
       'For hiring teams who want help checking certificate records by email',
     ],
   },
