@@ -32,21 +32,21 @@ const SAMPLE_RUBRIC_SCORESHEET = [
     criterion: 'Input Sanitization & Dictionary Aggregation',
     target:
       'Explains normalizing strings with strip/lower, ignoring negative amounts, dictionary .get(), and rounding totals.',
-    earned: 34,
+    earned: 30,
     max: 35,
   },
   {
     criterion: 'Zero-Division Guards & Strict TTL Boundaries',
     target:
       'Covers guarding empty log lists against division by zero and enforcing strict < expiry checks in cache lookups.',
-    earned: 33,
+    earned: 30,
     max: 35,
   },
   {
     criterion: 'Sequence Deduplication & Bounded Retry Backoff',
     target:
       'Details keeping highest seq per ID and capping exponential retry delays using max_ms and max_attempts.',
-    earned: 29,
+    earned: 28,
     max: 30,
   },
 ] as const;
@@ -70,13 +70,19 @@ export function SampleCapstoneSection({ onPreviewCourse }: SampleCapstoneSection
       className="apex-section bg-white border-b border-slate-200"
     >
       <div className="apex-container">
+        <div data-testid="zero-reviews-honesty-strip" className="mb-8 rounded-2xl border-2 border-[#0B1A5C] bg-[#EEF1FF] px-5 py-4 text-sm font-semibold leading-relaxed text-[#0B1A5C]">
+          <strong>Zero reviews, honestly:</strong> NiZ Academy is new — no student reviews or
+          issued-certificate claims until they are real and verifiable. Judge us by the published
+          rubric, this SAMPLE capstone, and free Lesson 1. Founding Cohort: first 100 paying
+          students or until 31 Mar 2027.
+        </div>
         <ScrollReveal>
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.06em] uppercase text-[#2F5BFF]">
               Sample final project · Sample scoring sheet
             </p>
             <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-[#0B0F14] text-balance">
-              See exactly what you finish in Lesson 12
+              79 is not 80. See exactly what you finish in Lesson 12
             </h2>
             <p className="mt-3 text-base text-[#46536A] leading-relaxed">
               This is a <strong className="text-[#0B0F14]">sample</strong> built from the real{' '}
@@ -149,8 +155,9 @@ export function SampleCapstoneSection({ onPreviewCourse }: SampleCapstoneSection
             </div>
             <p className="mt-2 text-sm text-[#46536A] leading-relaxed">
               Every final project is assessed by a structured self-check against the same published 100-point rubric. You need at
-              least <strong className="text-[#0B0F14]">80/100</strong> to pass and earn the
-              certificate — the sample scores below only illustrate how the scoresheet reads.
+              least <strong className="text-[#0B0F14]">80/100</strong> and at least half marks in
+              every core criterion to pass and earn the certificate — 79 is not 80. The SAMPLE
+              scores below total 88/100 and only illustrate how the scoresheet reads.
             </p>
 
             <div className="mt-5 divide-y divide-slate-200 border-y border-slate-200">
@@ -208,10 +215,19 @@ export function SampleCapstoneSection({ onPreviewCourse }: SampleCapstoneSection
                 <span>See the full {course.title} course</span>
                 <ArrowRight className="w-4 h-4 text-[#2F5BFF]" />
               </Link>
+              <Link
+                href="/pricing"
+                data-testid="sample-capstone-pricing-link"
+                className="tactile-press inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-[#D4F53C] hover:bg-[#c6ec2e] text-[#0B0F14] text-sm font-extrabold"
+              >
+                <span>See founding pricing</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
             <p className="mt-3 text-xs text-[#5A6B84] leading-relaxed">
-              Lesson 1 opens in your browser with no sign-up, so you can check the teaching quality
-              yourself before paying anything.
+              Lesson 1 opens in your browser with no sign-up. Finish it, save your progress with a
+              free account, then decide on founding pricing — check the teaching quality yourself
+              before paying anything.
             </p>
           </div>
         </div>

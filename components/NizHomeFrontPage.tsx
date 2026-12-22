@@ -95,6 +95,13 @@ export function NizHomeFrontPage({
               <span className="font-extrabold text-[#0B1A5C]">
                 Founding: AED {monthly.priceAed}/mo
               </span>
+              <a
+                href="#sample-capstone"
+                data-testid="hero-sample-capstone-anchor"
+                className="inline-flex min-h-[52px] items-center rounded-full border-2 border-[#0B1A5C] px-6 py-3 text-[16px] font-black text-[#0B1A5C] hover:bg-[#EEF1FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
+              >
+                See the SAMPLE graded capstone · 88/100 ↓
+              </a>
             </div>
             <div className="mt-[30px] flex flex-wrap gap-2.5" aria-hidden="true">
               <span className="-rotate-2 rounded-full border-2 border-[#2F5BFF] px-4 py-[7px] font-extrabold text-[#2F5BFF]">Build</span>
@@ -155,7 +162,7 @@ export function NizHomeFrontPage({
           <p className="max-w-[640px] text-lg font-semibold">
             Lesson 1 is free, no sign-up. Then 12 milestones, one capstone, one
             published rubric — and at least half marks in every core
-            criterion, or it doesn&apos;t pass.
+            criterion, or it doesn&apos;t pass. <strong>79 is not 80.</strong>
           </p>
           <div className="mt-9 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))]">
             {STEPS.map((step) => (
