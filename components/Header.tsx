@@ -29,8 +29,8 @@ interface HeaderProps {
 const NAV_ITEMS = [
   { label: 'Courses', href: '/courses', match: (p: string) => p.startsWith('/courses') },
   { label: 'Pricing', href: '/pricing', match: (p: string) => p.startsWith('/pricing') },
-  { label: 'NiZJOBS', href: 'https://qimma-jobs.vercel.app', match: () => false },
-  { label: 'NiZCV', href: 'https://qimmacv.vercel.app', match: () => false },
+  { label: 'NiZJOBS', href: 'https://nizjobs.vercel.app', match: () => false },
+  { label: 'NiZCV', href: 'https://nizcv.vercel.app', match: () => false },
 ] as const;
 
 /**
