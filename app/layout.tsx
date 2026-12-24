@@ -5,6 +5,7 @@ import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import {
   getSiteBaseUrl,
   INSTAGRAM_URL,
+  LINKEDIN_URL,
   SUPPORT_EMAIL,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -119,7 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         logo: `${resolvedBaseUrl}/icon.svg`,
         image: `${resolvedBaseUrl}${SITE_OG_IMAGE.url}`,
         email: SUPPORT_EMAIL,
-        sameAs: [INSTAGRAM_URL],
+        sameAs: [INSTAGRAM_URL, LINKEDIN_URL],
       },
       {
         '@type': 'WebSite',

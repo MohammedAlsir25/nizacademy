@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ApexLogo } from './ApexLogo';
 import { useCurrentUtcYear } from './FluidPrimitives';
 import type { ActiveView } from './Header';
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL, SITE_TAGLINE, SUPPORT_EMAIL } from '@/lib/seo';
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, LINKEDIN_URL, SITE_TAGLINE, SUPPORT_EMAIL } from '@/lib/seo';
 
 interface FooterProps {
   /**
@@ -90,6 +90,14 @@ export function Footer({ onNavigate }: FooterProps) {
               className={linkClass}
             >
               Instagram {INSTAGRAM_HANDLE}
+            </a>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={linkClass}
+            >
+              LinkedIn NiZ Academy
             </a>
             <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>
               Support Email
