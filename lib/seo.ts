@@ -11,8 +11,8 @@ export const SITE_DESCRIPTION =
 
 /** Monitored NiZ umbrella inbox — the one support address shown site-wide. */
 export const SUPPORT_EMAIL = 'team.nizofficial@gmail.com';
-export const INSTAGRAM_URL = 'https://www.instagram.com/nizacademy';
-export const INSTAGRAM_HANDLE = '@nizacademy';
+export const INSTAGRAM_URL = 'https://www.instagram.com/officialniz';
+export const INSTAGRAM_HANDLE = '@officialniz';
 
 /**
  * Canonical coaching-promise wording: every short mention must say
