@@ -34,9 +34,9 @@ function categoryLabel(course: CourseSummary): string {
 
 const CARD_STYLES = [
   'bg-[#2F5BFF] text-white',
-  'bg-[#0B0F14] text-white',
-  'bg-[#0B1A5C] text-white',
-  'border-2 border-[#EEF1FF] bg-white text-[#0B0F14] shadow-[0_14px_34px_rgba(11,26,92,0.10)]',
+  'bg-(--ink-surface) text-white',
+  'bg-(--navy-surface) text-white',
+  'border-2 border-(--border-hairline) bg-(--bg-surface) text-(--ink-primary) shadow-[0_14px_34px_rgba(11,26,92,0.10)]',
 ] as const;
 
 const RUBRIC_BARS = [
@@ -65,20 +65,20 @@ export function NizHomeFrontPage({
   return (
     <>
       {/* Hero — approved preview front page */}
-      <section className="bg-white pb-16 pt-11">
+      <section className="bg-(--bg-surface) pb-16 pt-11">
         <div className={`${wrap} grid items-center gap-9 min-[821px]:grid-cols-[1.15fr_0.85fr]`}>
           <div>
             <span className={limePill}>14 courses · Dubai · AED pricing</span>
-            <h1 className="my-[18px] text-[clamp(52px,9.5vw,104px)] font-black leading-[0.98] tracking-[-0.035em] text-[#0B0F14]">
+            <h1 className="my-[18px] text-[clamp(52px,9.5vw,104px)] font-black leading-[0.98] tracking-[-0.035em] text-(--ink-primary)">
               Learn.
               <br />
               <span className="underline decoration-[#D4F53C] decoration-[0.09em] underline-offset-[0.06em]">
                 Prove.
               </span>
               <br />
-              <span className="text-[#2F5BFF]">Get hired.</span>
+              <span className="text-(--brand-text)">Get hired.</span>
             </h1>
-            <p className="max-w-[560px] text-[19px] font-semibold text-[#0B1A5C]">
+            <p className="max-w-[560px] text-[19px] font-semibold text-(--ink-brand)">
               Build real projects in tech, data and design. Every course ends
               in a graded capstone — pass at 80/100 against a rubric published
               before you start.
@@ -88,26 +88,26 @@ export function NizHomeFrontPage({
                 type="button"
                 onClick={onLaunchDemoCourse}
                 data-testid="hero-try-lesson-free"
-                className="tactile-press inline-flex min-h-[52px] items-center rounded-full bg-[#2F5BFF] px-7 py-4 text-[17px] font-black text-white hover:bg-[#0B1A5C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
+                className="tactile-press inline-flex min-h-[52px] items-center rounded-full bg-[#2F5BFF] px-7 py-4 text-[17px] font-black text-white hover:bg-(--brand-primary-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
               >
                 Start free Lesson 1 →
               </button>
-              <span className="font-extrabold text-[#0B1A5C]">
+              <span className="font-extrabold text-(--ink-brand)">
                 Founding: AED {monthly.priceAed}/mo
               </span>
               <a
                 href="#sample-capstone"
                 data-testid="hero-sample-capstone-anchor"
-                className="inline-flex min-h-[52px] items-center rounded-full border-2 border-[#0B1A5C] px-6 py-3 text-[16px] font-black text-[#0B1A5C] hover:bg-[#EEF1FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
+                className="inline-flex min-h-[52px] items-center rounded-full border-2 border-[#0B1A5C] px-6 py-3 text-[16px] font-black text-(--ink-brand) hover:bg-(--bg-wash) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
               >
                 See the SAMPLE graded capstone · 88/100 ↓
               </a>
             </div>
             <div className="mt-[30px] flex flex-wrap gap-2.5" aria-hidden="true">
-              <span className="-rotate-2 rounded-full border-2 border-[#2F5BFF] px-4 py-[7px] font-extrabold text-[#2F5BFF]">Build</span>
-              <span className="rotate-[1.5deg] rounded-full border-2 border-[#2F5BFF] px-4 py-[7px] font-extrabold text-[#2F5BFF]">Rubric</span>
-              <span className="rounded-full bg-white px-4 py-[7px] font-extrabold text-[#2F5BFF] shadow-[0_4px_14px_rgba(11,15,20,0.18)]">Capstone</span>
-              <span className="-rotate-2 rounded-full border-2 border-[#2F5BFF] px-4 py-[7px] font-extrabold text-[#2F5BFF]">Certificate</span>
+              <span className="-rotate-2 rounded-full border-2 border-[#2F5BFF] px-4 py-[7px] font-extrabold text-(--brand-text)">Build</span>
+              <span className="rotate-[1.5deg] rounded-full border-2 border-[#2F5BFF] px-4 py-[7px] font-extrabold text-(--brand-text)">Rubric</span>
+              <span className="rounded-full bg-(--bg-surface) px-4 py-[7px] font-extrabold text-(--brand-text) shadow-[0_4px_14px_rgba(11,15,20,0.18)]">Capstone</span>
+              <span className="-rotate-2 rounded-full border-2 border-[#2F5BFF] px-4 py-[7px] font-extrabold text-(--brand-text)">Certificate</span>
             </div>
           </div>
 
@@ -133,7 +133,7 @@ export function NizHomeFrontPage({
                   </div>
                 </div>
               ))}
-              <span className="inline-block rounded-full bg-white px-[18px] py-2 font-black text-[#2F5BFF]">
+              <span className="inline-block rounded-full bg-(--bg-surface) px-[18px] py-2 font-black text-(--brand-text)">
                 ✓ PASS — core gate met
               </span>
             </div>
@@ -179,15 +179,15 @@ export function NizHomeFrontPage({
       </section>
 
       {/* Courses */}
-      <section id="catalog" className="bg-white py-[72px]">
+      <section id="catalog" className="bg-(--bg-surface) py-[72px]">
         <div className={wrap}>
           <span className={limePill}>3 pathways</span>
-          <h2 className={`${huge} my-3.5 text-[#0B0F14]`}>
+          <h2 className={`${huge} my-3.5 text-(--ink-primary)`}>
             14 courses.
             <br />
             One standard.
           </h2>
-          <p className="max-w-[640px] text-lg font-semibold text-[#0B1A5C]">
+          <p className="max-w-[640px] text-lg font-semibold text-(--ink-brand)">
             Engineering, AI &amp; automation, data, IT, design and growth —
             every course a build, every build graded.
           </p>
@@ -227,7 +227,7 @@ export function NizHomeFrontPage({
       </section>
 
       {/* Ink build-don't-watch block */}
-      <section className="mx-3 rounded-[36px] bg-[#0B0F14] py-[72px] text-white">
+      <section className="mx-3 rounded-[36px] bg-(--ink-surface) py-[72px] text-white">
         <div className={`${wrap} grid items-center gap-10 min-[821px]:grid-cols-2`}>
           <div>
             <span className={limePill}>Build, don&apos;t watch</span>
@@ -251,7 +251,7 @@ export function NizHomeFrontPage({
                         ? 'bg-[#D4F53C] text-[#0B0F14]'
                         : i % 2 === 0
                           ? '-rotate-3 bg-[#2F5BFF] text-white'
-                          : 'rotate-2 bg-white text-[#0B0F14]'
+                          : 'rotate-2 bg-(--bg-surface) text-[#0B0F14]'
                     }`}
                   >
                     {tag}
@@ -278,16 +278,16 @@ export function NizHomeFrontPage({
       </section>
 
       {/* Pricing */}
-      <section className="bg-white py-[72px]">
+      <section className="bg-(--bg-surface) py-[72px]">
         <div className={wrap}>
           <span className={limePill}>Founding Cohort</span>
-          <h2 className={`${huge} my-3.5 text-[#0B0F14]`}>
+          <h2 className={`${huge} my-3.5 text-(--ink-primary)`}>
             Simple pricing.
             <br />
             No games.
           </h2>
           <div className="mt-9 grid gap-[18px] [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
-            <Link href="/pricing" className="tactile-press rounded-[26px] bg-[#0B1A5C] p-7 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]">
+            <Link href="/pricing" className="tactile-press rounded-[26px] bg-(--navy-surface) p-7 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]">
               <span className={limePill}>Most popular</span>
               <div className="mb-1.5 mt-3.5 text-[54px] font-black leading-none tracking-[-0.035em]">
                 AED {monthly.priceAed}<small className="text-lg">/mo</small>
@@ -299,7 +299,7 @@ export function NizHomeFrontPage({
                 <li>First 100 students or 31 Mar 2027</li>
               </ul>
             </Link>
-            <Link href="/pricing" className="tactile-press rounded-[26px] border-2 border-[#EEF1FF] bg-white p-7 text-[#0B0F14] shadow-[0_14px_34px_rgba(11,26,92,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]">
+            <Link href="/pricing" className="tactile-press rounded-[26px] border-2 border-(--border-hairline) bg-(--bg-surface) p-7 text-(--ink-primary) shadow-[0_14px_34px_rgba(11,26,92,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]">
               <span className={limePill}>Save more</span>
               <div className="mb-1.5 mt-3.5 text-[54px] font-black leading-none tracking-[-0.035em]">
                 AED {annual.priceAed}<small className="text-lg">/yr</small>
@@ -311,7 +311,7 @@ export function NizHomeFrontPage({
                 <li>One payment — nothing auto-renews</li>
               </ul>
             </Link>
-            <Link href="/pricing" className="tactile-press rounded-[26px] border-2 border-[#EEF1FF] bg-white p-7 text-[#0B0F14] shadow-[0_14px_34px_rgba(11,26,92,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]">
+            <Link href="/pricing" className="tactile-press rounded-[26px] border-2 border-(--border-hairline) bg-(--bg-surface) p-7 text-(--ink-primary) shadow-[0_14px_34px_rgba(11,26,92,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]">
               <span className={limePill}>One course</span>
               <div className="mb-1.5 mt-3.5 text-[54px] font-black leading-none tracking-[-0.035em]">
                 AED {single.priceAed}

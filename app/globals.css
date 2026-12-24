@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Dark mode is manual-only: [data-theme="dark"] on <html>, set before
+   paint by the boot script in app/layout.tsx from localStorage
+   `niz-theme`. Light is the forced default; prefers-color-scheme is
+   deliberately never read (Mohammed, 24 Dec 2026). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
@@ -48,25 +54,82 @@
 }
 
 :root {
+  /* NiZ theme tokens (light = forced default). Brand royal/lime and
+     white-on-brand text are identical in both themes; only surfaces,
+     ink and borders flip. Dark values match the approved preview
+     (niz-dark-lang-preview): deep navy, not grey. */
   --bg-canvas: #FFFFFF;
   --bg-surface: #ffffff;
-  --bg-surface-muted: #EEF2F9;
+  --bg-surface-muted: #F5F8FF;
+  --bg-wash: #EEF2FF;
+  --bg-lime-wash: #FBFEEF;
   --border-hairline: #DFE6F2;
+  --border-strong: #C9D2E0;
   --ink-primary: #0B0F14;
   --ink-secondary: #2A3444;
-  --ink-muted: #5A6B84;
+  --ink-muted: #46536A;
+  --ink-faint: #5A6B84;
+  --ink-brand: #0B1A5C;
+  --brand-text: #2F5BFF;
   --brand-primary: #2F5BFF;
   --brand-primary-hover: #0B1A5C;
+  --navy-surface: #0B1A5C;
+  --ink-surface: #0B0F14;
+  --header-bg: #FFFFFF;
+  --logo-ink: #0B1A5C;
   --accent-gold: #D4F53C;
   --surface-editor: #0b1220;
   --surface-footer: #0B0F14;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg-canvas: #070B18;
+  --bg-surface: #0D1530;
+  --bg-surface-muted: #0A1128;
+  --bg-wash: #131F47;
+  --bg-lime-wash: #16220F;
+  --border-hairline: #22305E;
+  --border-strong: #2E4076;
+  --ink-primary: #F2F5FF;
+  --ink-secondary: #DCE6FF;
+  --ink-muted: #A9B6D8;
+  --ink-faint: #8FA0C4;
+  --ink-brand: #C9D6FF;
+  --brand-text: #8FA8FF;
+  --brand-primary: #2F5BFF;
+  --brand-primary-hover: #2447C9;
+  --navy-surface: #16277A;
+  --ink-surface: #131F47;
+  --header-bg: #070B18;
+  --logo-ink: #FFFFFF;
+  --surface-footer: #070B18;
+  color-scheme: dark;
+  /* Remap the legacy Tailwind scales so non-tokenised pages (auth,
+     player, modals) follow the theme too. Slate 800-950 stay dark:
+     they are modal/gradient overlays, not text. */
+  --color-canvas: #070B18;
+  --color-surface: #0D1530;
+  --color-ink: #F2F5FF;
+  --color-slate-50: #0A1128;
+  --color-slate-100: #0D1530;
+  --color-slate-200: #22305E;
+  --color-slate-300: #2E4076;
+  --color-slate-400: #8FA0C4;
+  --color-slate-500: #A9B6D8;
+  --color-slate-600: #C9D6FF;
+  --color-slate-700: #DCE6FF;
+  --color-blue-50: #131F47;
+  --color-blue-100: #1B2A5E;
+  --color-amber-50: #16220F;
+  --color-amber-100: #1E2E12;
 }
 
 @layer base {
   html {
     font-size: 100%;
-    background-color: #FFFFFF;
-    color: #0B0F14;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
     /* Keep anchored/focused content clear of the sticky header (APEX-08) */
     scroll-padding-top: 5.5rem;
   }
@@ -89,8 +152,8 @@
     font-optical-sizing: auto;
     line-height: 1.5;
     letter-spacing: 0em;
-    background-color: #FFFFFF;
-    color: #0B0F14;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -939,5 +1002,86 @@ main#main-content:focus {
 @media (pointer: coarse) {
   input, select, textarea {
     font-size: max(16px, 1em);
+  }
+}
+
+/* ---- Dark-mode safety net for surfaces not yet tokenised ----
+   Key surfaces (header, home, pricing, courses, footer) use the
+   theme tokens directly. These overrides flip the remaining
+   hardcoded light utilities (auth, player, modals, verify, admin) so
+   nothing renders white-on-white in dark. Brand blocks are untouched:
+   royal/lime backgrounds and white-on-brand text keep their colours,
+   and ink text sitting on lime stays ink. Unlayered on purpose so it
+   wins over the Tailwind utilities layer. */
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-\[\#FFFFFF\],
+html[data-theme="dark"] .bg-\[\#FFFEF9\] { background-color: var(--bg-surface); }
+html[data-theme="dark"] .bg-\[\#EEF2F9\],
+html[data-theme="dark"] .bg-\[\#F5F8FF\] { background-color: var(--bg-surface-muted); }
+html[data-theme="dark"] .bg-\[\#EEF2FF\],
+html[data-theme="dark"] .bg-\[\#EEF1FF\] { background-color: var(--bg-wash); }
+html[data-theme="dark"] .bg-\[\#FBFEEF\],
+html[data-theme="dark"] .bg-\[\#F2FBD2\] { background-color: var(--bg-lime-wash); }
+html[data-theme="dark"] .bg-\[\#0B1A5C\] { background-color: var(--navy-surface); }
+html[data-theme="dark"] .bg-\[\#0B0F14\] { background-color: var(--ink-surface); }
+html[data-theme="dark"] .text-\[\#0B0F14\],
+html[data-theme="dark"] .text-\[\#141B26\] { color: var(--ink-primary); }
+html[data-theme="dark"] .text-\[\#2A3444\] { color: var(--ink-secondary); }
+html[data-theme="dark"] .text-\[\#46536A\] { color: var(--ink-muted); }
+html[data-theme="dark"] .text-\[\#5A6B84\],
+html[data-theme="dark"] .text-\[\#8A99B0\] { color: var(--ink-faint); }
+html[data-theme="dark"] .text-\[\#0B1A5C\] { color: var(--ink-brand); }
+html[data-theme="dark"] .text-\[\#2F5BFF\] { color: var(--brand-text); }
+html[data-theme="dark"] .text-slate-100,
+html[data-theme="dark"] .text-slate-200,
+html[data-theme="dark"] .text-slate-300 { color: #C9D6FF; }
+html[data-theme="dark"] .text-slate-800 { color: var(--ink-secondary); }
+html[data-theme="dark"] .border-\[\#EEF1FF\],
+html[data-theme="dark"] .border-\[\#DFE6F2\] { border-color: var(--border-hairline); }
+html[data-theme="dark"] .border-\[\#0B1A5C\] { border-color: #5B7FFF; }
+html[data-theme="dark"] .border-\[\#2F5BFF\] { border-color: #5B7FFF; }
+html[data-theme="dark"] .hover\:bg-\[\#EEF1FF\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#EEF2FF\]:hover,
+html[data-theme="dark"] .hover\:bg-slate-100:hover,
+html[data-theme="dark"] .hover\:bg-slate-50:hover { background-color: var(--bg-wash); }
+html[data-theme="dark"] .hover\:bg-\[\#0B1A5C\]:hover { background-color: var(--brand-primary-hover); }
+html[data-theme="dark"] .hover\:text-\[\#2F5BFF\]:hover { color: var(--brand-text); }
+html[data-theme="dark"] .hover\:text-\[\#0B0F14\]:hover { color: var(--ink-primary); }
+/* Ink/brand text on a lime surface stays dark in both themes. */
+html[data-theme="dark"] .bg-\[\#D4F53C\].text-\[\#0B0F14\],
+html[data-theme="dark"] .bg-\[\#D4F53C\] .text-\[\#0B0F14\] { color: #0B0F14; }
+html[data-theme="dark"] .bg-\[\#D4F53C\].text-\[\#0B1A5C\],
+html[data-theme="dark"] .bg-\[\#D4F53C\] .text-\[\#0B1A5C\] { color: #0B1A5C; }
+html[data-theme="dark"] .bg-\[\#D4F53C\].text-\[\#2F5BFF\],
+html[data-theme="dark"] .bg-\[\#D4F53C\] .text-\[\#2F5BFF\] { color: #2F5BFF; }
+/* Shared glass/grid/skeleton surfaces */
+html[data-theme="dark"] .glass-daylight {
+  background: var(--header-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="dark"] .glass-daylight-chip {
+  background: rgba(13, 21, 48, 0.92);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+html[data-theme="dark"] .apple-glass-overlay { background: rgba(7, 11, 24, 0.62); }
+html[data-theme="dark"] .apple-glass-card {
+  background: rgba(13, 21, 48, 0.78);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+html[data-theme="dark"] .bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+html[data-theme="dark"] .skeleton-shimmer { background-color: var(--bg-wash); }
+html[data-theme="dark"] *:not(.no-scrollbar)::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+@media print {
+  /* Certificates/print always render on paper white, even in dark. */
+  html[data-theme="dark"] {
+    --bg-canvas: #FFFFFF; --bg-surface: #FFFFFF; --ink-primary: #0B0F14;
+    --logo-ink: #0B1A5C; color-scheme: light;
   }
 }

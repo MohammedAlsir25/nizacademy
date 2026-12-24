@@ -17,7 +17,7 @@ export function ApexLogo({
   size = 'md',
   className = '',
 }: ApexLogoProps) {
-  const textColor = variant === 'dark' ? '#FFFFFF' : '#0B1A5C';
+  const textColor = variant === 'dark' ? '#FFFFFF' : 'var(--logo-ink)';
   const fontSize = size === 'sm' ? 'text-[19px]' : size === 'lg' ? 'text-[32px]' : 'text-[23px]';
 
   return (

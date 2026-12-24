@@ -138,10 +138,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      data-theme="light"
       suppressHydrationWarning
       className={`${plusJakarta.variable} ${playfair.variable} ${ibmMono.variable}`}
     >
-      <body suppressHydrationWarning className="min-h-screen bg-[#FFFFFF] text-[#0B0F14] font-sans antialiased selection:bg-[#2F5BFF] selection:text-white">
+      <head>
+        {/* Theme boot: runs before first paint, so a saved dark choice
+            never flashes light. Light is the forced default — the OS
+            prefers-color-scheme setting is deliberately not read.
+            Only an explicit toggle (localStorage niz-theme) opts in. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{if(window.localStorage.getItem('niz-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();",
+          }}
+        />
+      </head>
+      <body suppressHydrationWarning className="min-h-screen bg-(--bg-canvas) text-(--ink-primary) font-sans antialiased selection:bg-[#2F5BFF] selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -483,7 +483,7 @@ export function CoursesDirectoryClient({
     };
 
     return (
-      <div className="min-h-screen flex flex-col bg-[#FFFFFF] overflow-x-clip">
+      <div className="min-h-screen flex flex-col bg-(--bg-canvas) overflow-x-clip">
         <Header
           onNavigate={handleNavigate}
           onOpenAccount={() => setAccountOpen(true)}
@@ -557,7 +557,7 @@ export function CoursesDirectoryClient({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#EEF2F9] text-[#0B0F14] overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-(--bg-surface-muted) text-(--ink-primary) overflow-x-clip">
       <motion.div
         animate={
           accountOpen && !prefersReducedMotion
@@ -565,7 +565,7 @@ export function CoursesDirectoryClient({
             : { scale: 1, borderRadius: '0px' }
         }
         transition={SPRING_CRITICALLY_DAMPED}
-        className="min-h-screen flex flex-col bg-[#FFFFFF] origin-top overflow-x-clip"
+        className="min-h-screen flex flex-col bg-(--bg-canvas) origin-top overflow-x-clip"
       >
         <Header
           activeView="home"
@@ -578,18 +578,18 @@ export function CoursesDirectoryClient({
         />
 
         <main id="main-content" tabIndex={-1} className="flex-1">
-          <div className="bg-white border-b border-slate-200">
+          <div className="bg-(--bg-surface) border-b border-(--border-hairline)">
             <div className="max-w-[1200px] mx-auto px-5 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
               <Link
                 href="/"
-                className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-[#46536A] hover:text-[#0B0F14]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-(--ink-muted) hover:text-(--ink-primary)"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back to Home</span>
               </Link>
               <Link
                 href="/pricing"
-                className="inline-flex min-h-[44px] items-center font-bold text-[#2F5BFF] hover:text-[#0B1A5C]"
+                className="inline-flex min-h-[44px] items-center font-bold text-(--brand-text) hover:text-(--ink-brand)"
               >
                 Start 7-day free trial on NiZ Plus →
               </Link>

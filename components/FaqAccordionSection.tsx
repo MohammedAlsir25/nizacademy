@@ -186,34 +186,34 @@ export function FaqAccordionSection({
 
   const sectionBgClass =
     surfaceVariant === 'muted' || surfaceVariant === 'deep'
-      ? 'bg-white'
-      : 'bg-[#FFFFFF]';
+      ? 'bg-(--bg-surface)'
+      : 'bg-(--bg-canvas)';
 
   return (
     <section
       id="faq"
       aria-labelledby={`${baseId}-heading`}
       data-testid="landing-faq-section"
-      className={`apex-section border-t border-slate-200 ${sectionBgClass}`}
+      className={`apex-section border-t border-(--border-hairline) ${sectionBgClass}`}
     >
       <div className="apex-container grid lg:grid-cols-12 gap-8 items-start">
         {/* Left Context & Category Filter Column */}
         <div className="lg:col-span-4 min-w-0">
-          <p className="text-xs font-semibold tracking-[0.06em] uppercase text-[#2F5BFF]">
+          <p className="text-xs font-semibold tracking-[0.06em] uppercase text-(--brand-text)">
             Curriculum, Grading &amp; Credentials
           </p>
           <h2
             id={`${baseId}-heading`}
-            className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-[#0B0F14] text-balance"
+            className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-(--ink-primary) text-balance"
           >
             Frequently asked questions
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#46536A] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-(--ink-muted) leading-relaxed">
             Clear answers on what you will build, how grading works, how employers verify your
             certificate, and how the trial and coaching promise work. Still stuck? Email{' '}
             <a
               href="mailto:team.nizofficial@gmail.com"
-              className="font-semibold text-[#2F5BFF] hover:underline break-all"
+              className="font-semibold text-(--brand-text) hover:underline break-all"
             >
               team.nizofficial@gmail.com
             </a>
@@ -221,7 +221,7 @@ export function FaqAccordionSection({
           </p>
 
           <div
-            className="mt-6 inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#EEF2F9] border border-slate-200"
+            className="mt-6 inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-(--bg-surface-muted) border border-(--border-hairline)"
             role="group"
             aria-label="Filter FAQ topics"
           >
@@ -236,7 +236,7 @@ export function FaqAccordionSection({
                   className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     selected
                       ? 'bg-[#2F5BFF] text-white shadow-xs'
-                      : 'text-[#46536A] hover:text-[#0B0F14]'
+                      : 'text-(--ink-muted) hover:text-(--ink-primary)'
                   }`}
                 >
                   {tab.label}
@@ -248,14 +248,14 @@ export function FaqAccordionSection({
 
         {/* Right Crisp White Accordion Surface */}
         <div className="lg:col-span-8 min-w-0">
-          <div className="rounded-2xl bg-white text-[#0B0F14] border border-slate-200 divide-y divide-slate-200 overflow-hidden shadow-[0_12px_32px_rgba(11,15,20,0.05)]">
+          <div className="rounded-2xl bg-(--bg-surface) text-(--ink-primary) border border-(--border-hairline) divide-y divide-(--border-hairline) overflow-hidden shadow-[0_12px_32px_rgba(11,15,20,0.05)]">
             {filteredItems.map((item) => {
               const isOpen = openIds.includes(item.id);
               const triggerId = `${baseId}-trigger-${item.id}`;
               const panelId = `${baseId}-panel-${item.id}`;
 
               return (
-                <div key={item.id} className="bg-white">
+                <div key={item.id} className="bg-(--bg-surface)">
                   <button
                     id={triggerId}
                     type="button"
@@ -265,8 +265,8 @@ export function FaqAccordionSection({
                     className="w-full px-6 py-5 text-left flex items-start justify-between gap-4 hover:bg-slate-50/80 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#2F5BFF]"
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 text-xs text-[#2F5BFF] font-semibold">
-                        <span className="font-mono tabular-nums text-[#5A6B84]">
+                      <div className="flex items-center gap-2 text-xs text-(--brand-text) font-semibold">
+                        <span className="font-mono tabular-nums text-(--ink-faint)">
                           {item.number}
                         </span>
                         <span aria-hidden="true" className="text-slate-300">
@@ -274,14 +274,14 @@ export function FaqAccordionSection({
                         </span>
                         <span>{item.categoryLabel}</span>
                       </div>
-                      <span className="mt-1.5 block text-base sm:text-lg font-extrabold text-[#0B0F14] leading-snug">
+                      <span className="mt-1.5 block text-base sm:text-lg font-extrabold text-(--ink-primary) leading-snug">
                         {item.question}
                       </span>
                     </div>
 
                     <ChevronDown
                       aria-hidden="true"
-                      className={`w-5 h-5 text-[#2F5BFF] shrink-0 mt-1 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-(--brand-text) shrink-0 mt-1 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : 'rotate-0'
                       }`}
                     />
@@ -297,7 +297,7 @@ export function FaqAccordionSection({
                         animate={{ opacity: 1 }}
                         exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
                         transition={{ duration: 0.16, ease: 'easeOut' }}
-                        className="px-6 pb-5 pt-0.5 text-sm text-[#46536A] leading-relaxed"
+                        className="px-6 pb-5 pt-0.5 text-sm text-(--ink-muted) leading-relaxed"
                       >
                         <p>{item.answer}</p>
                       </motion.div>

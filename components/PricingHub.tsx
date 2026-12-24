@@ -369,30 +369,30 @@ export function PricingHub() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#0B0F14] overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-(--bg-canvas) text-(--ink-primary) overflow-x-clip">
       <Header />
 
       <main id="main-content" tabIndex={-1} className="flex-1">
         {/* Hero Header + Controls */}
-        <section className="py-14 sm:py-18 bg-white border-b border-slate-200">
+        <section className="py-14 sm:py-18 bg-(--bg-surface) border-b border-(--border-hairline)">
           <div className="max-w-[1200px] mx-auto px-6 text-center">
-            <p className="text-xs font-semibold tracking-[0.06em] uppercase text-[#2F5BFF]">
+            <p className="text-xs font-semibold tracking-[0.06em] uppercase text-(--brand-text)">
               NiZ Plus · 7-Day Free Trial (No Card Upfront) · One Ziina Payment, No Auto-Renewal
             </p>
-            <h2 className="mt-2.5 text-3xl sm:text-5xl font-extrabold tracking-[-0.025em] leading-[1.08] text-[#0B0F14] text-balance max-w-3xl mx-auto">
+            <h2 className="mt-2.5 text-3xl sm:text-5xl font-extrabold tracking-[-0.025em] leading-[1.08] text-(--ink-primary) text-balance max-w-3xl mx-auto">
               All 14 courses. First 7 days free, no card upfront.
             </h2>
-            <p className="mt-4 text-base text-[#46536A] max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-4 text-base text-(--ink-muted) max-w-2xl mx-auto leading-relaxed">
               Start your {APEX_PLUS_TRIAL_DAYS}-day free trial — free account, no card
               upfront — to build across every interactive practice workspace, use the
               portfolio templates and checklists, and earn unlimited verified
               certificates. The trial simply expires with no charge. If you then choose
               to pay, NiZ Plus is one payment of{' '}
-              <strong className="text-[#0B0F14] tabular-nums">
+              <strong className="text-(--ink-primary) tabular-nums">
                 {formatPlanPrice(monthlyPlan, currency)} for 31 days
               </strong>{' '}
               or{' '}
-              <strong className="text-[#0B0F14] tabular-nums">
+              <strong className="text-(--ink-primary) tabular-nums">
                 {formatPlanPrice(annualPlan, currency)} for 366 days
               </strong>{' '}
               Nothing auto-renews.
@@ -400,10 +400,10 @@ export function PricingHub() {
 
             <div
               data-testid="pricing-calm-confidence-strip"
-              className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl bg-[#FFFFFF] border border-slate-200 px-4 py-2 text-xs text-[#2A3444]"
+              className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl bg-(--bg-canvas) border border-(--border-hairline) px-4 py-2 text-xs text-(--ink-secondary)"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#2F5BFF] shrink-0" />
-              <span className="font-bold text-[#0B0F14]">7-day free trial · no card upfront · expires with no charge</span>
+              <ShieldCheck className="w-3.5 h-3.5 text-(--brand-text) shrink-0" />
+              <span className="font-bold text-(--ink-primary)">7-day free trial · no card upfront · expires with no charge</span>
               <span aria-hidden="true" className="text-slate-300">
                 ·
               </span>
@@ -412,9 +412,9 @@ export function PricingHub() {
 
             <p
               data-testid="founding-terms"
-              className="mt-4 mx-auto max-w-2xl rounded-xl bg-[#FBFEEF] border border-[#D4F53C]/40 px-4 py-2.5 text-xs leading-relaxed text-[#2A3444]"
+              className="mt-4 mx-auto max-w-2xl rounded-xl bg-(--bg-lime-wash) border border-[#D4F53C]/40 px-4 py-2.5 text-xs leading-relaxed text-(--ink-secondary)"
             >
-              <strong className="text-[#0B0F14]">Founding Cohort pricing.</strong>{' '}
+              <strong className="text-(--ink-primary)">Founding Cohort pricing.</strong>{' '}
               {foundingTerms(currency)}
             </p>
 
@@ -423,7 +423,7 @@ export function PricingHub() {
               <div
                 role="group"
                 aria-label="NiZ Plus payment length"
-                className="grid w-full max-w-md grid-cols-1 min-[560px]:w-auto min-[560px]:grid-cols-2 items-center gap-1 p-1 rounded-xl bg-[#EEF2F9] border border-slate-200"
+                className="grid w-full max-w-md grid-cols-1 min-[560px]:w-auto min-[560px]:grid-cols-2 items-center gap-1 p-1 rounded-xl bg-(--bg-surface-muted) border border-(--border-hairline)"
               >
                 <button
                   type="button"
@@ -432,7 +432,7 @@ export function PricingHub() {
                   className={`relative min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
                     billingInterval === 'monthly'
                       ? 'text-white'
-                      : 'text-[#46536A] hover:text-[#0B0F14]'
+                      : 'text-(--ink-muted) hover:text-(--ink-primary)'
                   }`}
                 >
                   {billingInterval === 'monthly' && (
@@ -453,7 +453,7 @@ export function PricingHub() {
                   className={`relative min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
                     billingInterval === 'annual'
                       ? 'text-white'
-                      : 'text-[#46536A] hover:text-[#0B0F14]'
+                      : 'text-(--ink-muted) hover:text-(--ink-primary)'
                   }`}
                 >
                   {billingInterval === 'annual' && (
@@ -472,7 +472,7 @@ export function PricingHub() {
               <div
                 role="group"
                 aria-label="Checkout display currency"
-                className="inline-flex items-center p-1 rounded-xl bg-[#EEF2F9] border border-slate-200"
+                className="inline-flex items-center p-1 rounded-xl bg-(--bg-surface-muted) border border-(--border-hairline)"
               >
                 {(['AED', 'USD'] as const).map((curr) => (
                   <button
@@ -482,15 +482,15 @@ export function PricingHub() {
                     onClick={() => setCurrency(curr)}
                     className={`relative min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
                       currency === curr
-                        ? 'text-[#0B0F14]'
-                        : 'text-[#46536A] hover:text-[#0B0F14]'
+                        ? 'text-(--ink-primary)'
+                        : 'text-(--ink-muted) hover:text-(--ink-primary)'
                     }`}
                   >
                     {currency === curr && (
                       <motion.span
                         layoutId="pricing-currency-pill"
                         transition={SPRING_CRITICALLY_DAMPED}
-                        className="absolute inset-0 rounded-lg bg-white shadow-xs"
+                        className="absolute inset-0 rounded-lg bg-(--bg-surface) shadow-xs"
                       />
                     )}
                     <span className="relative z-10">{curr}</span>
@@ -501,14 +501,14 @@ export function PricingHub() {
 
             <p
               data-testid="pricing-because-interval"
-              className="mt-3 text-xs text-[#46536A] max-w-xl mx-auto"
+              className="mt-3 text-xs text-(--ink-muted) max-w-xl mx-auto"
             >
               {BECAUSE_RATIONALES.annualInterval}
             </p>
 
-            <div className="mt-4 mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-3 text-center text-xs text-[#5A6B84]">
+            <div className="mt-4 mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-3 text-center text-xs text-(--ink-faint)">
               <span className="inline-flex items-center gap-1.5">
-                <CreditCard className="w-4 h-4 text-[#2F5BFF]" />
+                <CreditCard className="w-4 h-4 text-(--brand-text)" />
                 <span>
                   Paid plans are a single payment on Ziina&rsquo;s hosted checkout
                   (card, Apple Pay, Google Pay) — NiZ Academy never sees or stores
@@ -526,7 +526,7 @@ export function PricingHub() {
             </div>
 
             {isPlusActive && (
-              <div className="mt-6 max-w-xl mx-auto rounded-xl bg-[#EEF2FF] border border-[#2F5BFF]/25 px-5 py-3 text-xs font-semibold text-[#2F5BFF]">
+              <div className="mt-6 max-w-xl mx-auto rounded-xl bg-(--bg-wash) border border-[#2F5BFF]/25 px-5 py-3 text-xs font-semibold text-(--brand-text)">
                 {activeTrial
                   ? `Your 7-day NiZ Plus Free Trial is active (${trialDaysLeft} day${trialDaysLeft === 1 ? '' : 's'} remaining) across all 14 courses.`
                   : 'Your account already has active NiZ Plus / Team access across all 14 courses.'}
@@ -560,7 +560,7 @@ export function PricingHub() {
         </section>
 
         {/* JOLT Guided 3-Question Recommender + Single Highlighted Plan Spotlight */}
-        <section className="py-16 bg-[#FFFFFF] border-b border-slate-200">
+        <section className="py-16 bg-(--bg-canvas) border-b border-(--border-hairline)">
           <div className="max-w-[1200px] mx-auto px-6 space-y-10">
             <JoltPlanRecommender
               mode="pricing"
@@ -598,33 +598,33 @@ export function PricingHub() {
                     '--pixel-card-edge-active': 'rgba(47,91,255, 0.92)',
                   } as React.CSSProperties
                 }
-                className="lg:col-span-7 w-full h-full flex flex-col items-stretch justify-between gap-6 p-7 sm:p-9 text-[#0B0F14]"
+                className="lg:col-span-7 w-full h-full flex flex-col items-stretch justify-between gap-6 p-7 sm:p-9 text-(--ink-primary)"
               >
                 <div className="w-full">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-semibold uppercase tracking-[0.05em] text-[#2F5BFF]">
+                    <p className="text-xs font-semibold uppercase tracking-[0.05em] text-(--brand-text)">
                       {activePlusPlan.id === joltRecommendation.recommendedSku
                         ? `Recommended For You · ${activePlusPlan.highlightLabel}`
                         : activePlusPlan.highlightLabel}
                     </p>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B0F14]">
-                      <Sparkles className="w-3.5 h-3.5 text-[#2F5BFF]" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-(--ink-primary)">
+                      <Sparkles className="w-3.5 h-3.5 text-(--brand-text)" />
                       <span>7 days free · nothing due today</span>
                     </span>
                   </div>
 
-                  <h2 className="mt-2 text-3xl font-extrabold text-[#0B0F14]">
+                  <h2 className="mt-2 text-3xl font-extrabold text-(--ink-primary)">
                     {activePlusPlan.name}
                   </h2>
-                <p className="mt-2 text-sm sm:text-base text-[#46536A] leading-relaxed">
+                <p className="mt-2 text-sm sm:text-base text-(--ink-muted) leading-relaxed">
                   {activePlusPlan.tagline}
                 </p>
 
-                <div className="mt-6 pb-6 border-b border-slate-200 flex flex-wrap items-baseline justify-between gap-4">
+                <div className="mt-6 pb-6 border-b border-(--border-hairline) flex flex-wrap items-baseline justify-between gap-4">
                   <div>
                     <div className="flex items-baseline gap-2.5">
                       <AttentionPulse changeKey={`${billingInterval}-${currency}`}>
-                        <span className="text-4xl sm:text-5xl font-extrabold text-[#0B0F14] tabular-nums">
+                        <span className="text-4xl sm:text-5xl font-extrabold text-(--ink-primary) tabular-nums">
                           <RollingNumber
                             value={currency === 'AED' ? activePlusPlan.priceAed : activePlusPlan.priceUsd}
                             prefix={currency === 'USD' ? '$' : ''}
@@ -633,27 +633,27 @@ export function PricingHub() {
                           />
                         </span>
                       </AttentionPulse>
-                      <span className="text-xs sm:text-sm font-semibold text-[#5A6B84]">
+                      <span className="text-xs sm:text-sm font-semibold text-(--ink-faint)">
                         {activePlusPlan.intervalLabel}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[11px] text-[#5A6B84] tabular-nums">
-                      <strong className="text-[#0B0F14]">
+                    <p className="mt-1.5 text-[11px] text-(--ink-faint) tabular-nums">
+                      <strong className="text-(--ink-primary)">
                         {billingInterval === 'annual'
                           ? `Equivalent to ${annualEffectiveMonthly(currency)}/month over 12 months · saves ${annualSavings(currency)} vs 12 Monthly payments`
                           : `Annual is ${formatPlanPrice(annualPlan, currency)} for 366 days — saves ${annualSavings(currency)} vs 12 Monthly payments`}
                       </strong>
                     </p>
                   </div>
-                  <p className="text-xs font-semibold text-[#2F5BFF] tabular-nums">
+                  <p className="text-xs font-semibold text-(--brand-text) tabular-nums">
                     All 14 courses included
                   </p>
                 </div>
 
-                <ul className="mt-6 space-y-3 text-sm text-[#2A3444]">
+                <ul className="mt-6 space-y-3 text-sm text-(--ink-secondary)">
                   {activePlusPlan.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#2F5BFF] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-(--brand-text) mt-0.5 shrink-0" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -668,7 +668,7 @@ export function PricingHub() {
                       disabled={activatingTrial || loadingSku !== null}
                       onClick={() => void handleStartFreeTrial()}
                       data-testid="start-trial-btn"
-                      className="squash-cta flex-1 min-h-[50px] py-3.5 px-6 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-sm font-bold cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(47,91,255,0.24)]"
+                      className="squash-cta flex-1 min-h-[50px] py-3.5 px-6 rounded-full bg-[#2F5BFF] hover:bg-(--brand-primary-hover) text-white text-sm font-bold cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(47,91,255,0.24)]"
                     >
                       <span>
                         {activatingTrial
@@ -698,7 +698,7 @@ export function PricingHub() {
                     disabled={loadingSku !== null || activatingTrial}
                     onClick={() => void handleCheckout(activePlusPlan.id)}
                     data-testid="checkout-btn-pro"
-                    className="tactile-press self-start min-h-[44px] py-2 px-4 rounded-full border border-slate-300 bg-white hover:border-[#2F5BFF] hover:text-[#2F5BFF] text-[#46536A] text-xs font-semibold cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
+                    className="tactile-press self-start min-h-[44px] py-2 px-4 rounded-full border border-(--border-strong) bg-(--bg-surface) hover:border-[#2F5BFF] hover:text-(--brand-text) text-(--ink-muted) text-xs font-semibold cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
                   >
                     <span>
                       {loadingSku === activePlusPlan.id
@@ -718,21 +718,21 @@ export function PricingHub() {
                   )}
                 </AnimatePresence>
 
-                <p className="text-xs font-medium text-[#2A3444]">
+                <p className="text-xs font-medium text-(--ink-secondary)">
                   {BECAUSE_RATIONALES.freeTrialCta}
                 </p>
-                <p className="text-xs text-[#46536A]">
+                <p className="text-xs text-(--ink-muted)">
                   Questions before you pay, or claiming the coaching
                   promise? Email{' '}
                   <a
                     href={`mailto:${SUPPORT_EMAIL}`}
-                    className="font-semibold text-[#2F5BFF] hover:underline break-all"
+                    className="font-semibold text-(--brand-text) hover:underline break-all"
                   >
                     {SUPPORT_EMAIL}
                   </a>
                   .
                 </p>
-                <p className="text-xs text-[#5A6B84] leading-relaxed">
+                <p className="text-xs text-(--ink-faint) leading-relaxed">
                   {TRIAL_TERMS} {PAID_TERMS}
                 </p>
               </div>
@@ -740,40 +740,40 @@ export function PricingHub() {
 
             {/* Right: what's included + coaching promise */}
             <div className="lg:col-span-5 flex flex-col gap-6">
-              <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-xs space-y-4">
+              <div className="rounded-2xl bg-(--bg-surface) border border-(--border-hairline) p-6 sm:p-7 shadow-xs space-y-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#2F5BFF]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.06em] text-(--brand-text)">
                     What NiZ Plus includes
                   </p>
                 </div>
-                <h3 className="text-lg font-extrabold text-[#0B0F14]">
+                <h3 className="text-lg font-extrabold text-(--ink-primary)">
                   Everything included with NiZ Plus
                 </h3>
 
-                <ul className="space-y-2.5 text-xs sm:text-sm text-[#2A3444]">
-                  <li className="flex items-start justify-between gap-3 pb-2.5 border-b border-slate-100">
+                <ul className="space-y-2.5 text-xs sm:text-sm text-(--ink-secondary)">
+                  <li className="flex items-start justify-between gap-3 pb-2.5 border-b border-(--border-hairline)">
                     <span className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#2F5BFF] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-(--brand-text) mt-0.5 shrink-0" />
                       <span>All 14 Project-Based Courses &amp; Pathway Diplomas</span>
                     </span>
                   </li>
                   {INCLUDED_TEMPLATES.map((bonus) => (
                     <li
                       key={bonus.id}
-                      className="flex items-start justify-between gap-3 pb-2.5 border-b border-slate-100 last:border-b-0 last:pb-0"
+                      className="flex items-start justify-between gap-3 pb-2.5 border-b border-(--border-hairline) last:border-b-0 last:pb-0"
                     >
                       <span className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#2F5BFF] mt-0.5 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-(--brand-text) mt-0.5 shrink-0" />
                         <span>{bonus.title}</span>
                       </span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-xs font-bold">
-                  <span className="text-[#46536A]">NiZ Plus price if you choose to pay after the trial</span>
+                <div className="pt-2 border-t border-(--border-hairline) flex items-center justify-between text-xs font-bold">
+                  <span className="text-(--ink-muted)">NiZ Plus price if you choose to pay after the trial</span>
                   <AttentionPulse changeKey={`${billingInterval}-${currency}-stack`}>
-                    <span className="text-[#2F5BFF] tabular-nums px-1">
+                    <span className="text-(--brand-text) tabular-nums px-1">
                       <RollingNumber
                         value={currency === 'AED' ? activePlusPlan.priceAed : activePlusPlan.priceUsd}
                         prefix={currency === 'USD' ? '$' : ''}
@@ -788,30 +788,30 @@ export function PricingHub() {
 
               <div
                 data-testid="pricing-guarantee-box"
-                className="flex-1 rounded-2xl bg-white border-2 border-[#D4F53C]/75 p-6 sm:p-7 shadow-xs flex flex-col justify-between gap-3"
+                className="flex-1 rounded-2xl bg-(--bg-surface) border-2 border-[#D4F53C]/75 p-6 sm:p-7 shadow-xs flex flex-col justify-between gap-3"
               >
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.05em] text-[#0B0F14]">
-                    <ShieldCheck className="w-4 h-4 text-[#2F5BFF] shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.05em] text-(--ink-primary)">
+                    <ShieldCheck className="w-4 h-4 text-(--brand-text) shrink-0" />
                     <span>{CAPSTONE_SHIP_GUARANTEE.badgeLabel}</span>
                   </div>
-                  <h3 className="mt-1.5 text-lg font-extrabold text-[#0B0F14]">
+                  <h3 className="mt-1.5 text-lg font-extrabold text-(--ink-primary)">
                     {CAPSTONE_SHIP_GUARANTEE.headline}
                   </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-[#46536A] leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-(--ink-muted) leading-relaxed">
                     {CAPSTONE_SHIP_GUARANTEE.shortPromise}
                   </p>
                 </div>
 
-                  <ul className="space-y-1.5 text-xs text-[#2A3444]">
+                  <ul className="space-y-1.5 text-xs text-(--ink-secondary)">
                     {CAPSTONE_SHIP_GUARANTEE.conditions.map((cond) => (
                       <li key={cond} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5BFF] mt-0.5 shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-(--brand-text) mt-0.5 shrink-0" />
                         <span>{cond}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="text-[11px] font-medium text-[#5A6B84] pt-1">
+                  <p className="text-[11px] font-medium text-(--ink-faint) pt-1">
                     {BECAUSE_RATIONALES.guaranteeNote}
                   </p>
                 </div>
@@ -822,16 +822,16 @@ export function PricingHub() {
             {/* Grouped comparison: who each plan is for (Section 6) */}
             <div
               data-testid="pricing-comparison"
-              className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-xs space-y-6"
+              className="rounded-2xl bg-(--bg-surface) border border-(--border-hairline) p-6 sm:p-7 shadow-xs space-y-6"
             >
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#2F5BFF]">
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-(--brand-text)">
                   Compare every plan
                 </p>
-                <h2 className="mt-1.5 text-xl sm:text-2xl font-extrabold text-[#0B0F14]">
+                <h2 className="mt-1.5 text-xl sm:text-2xl font-extrabold text-(--ink-primary)">
                   Individuals first, then teams
                 </h2>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#46536A] leading-relaxed">
+                <p className="mt-1.5 text-xs sm:text-sm text-(--ink-muted) leading-relaxed">
                   Every paid plan is one Ziina payment and nothing auto-renews.
                   Prices below follow the {currency} toggle above.
                 </p>
@@ -852,8 +852,8 @@ export function PricingHub() {
                 ] as const
               ).map((group) => (
                 <div key={group.testId} data-testid={group.testId} className="space-y-2">
-                  <h3 className="text-sm font-extrabold text-[#0B0F14]">{group.heading}</h3>
-                  <div className="hidden md:grid md:grid-cols-[1.1fr_1.7fr_0.9fr_1fr] gap-4 px-4 text-[11px] font-bold uppercase tracking-[0.05em] text-[#5A6B84]">
+                  <h3 className="text-sm font-extrabold text-(--ink-primary)">{group.heading}</h3>
+                  <div className="hidden md:grid md:grid-cols-[1.1fr_1.7fr_0.9fr_1fr] gap-4 px-4 text-[11px] font-bold uppercase tracking-[0.05em] text-(--ink-faint)">
                     <span>Plan</span>
                     <span>Who it is for</span>
                     <span>Price</span>
@@ -863,16 +863,16 @@ export function PricingHub() {
                     <div
                       key={plan.id}
                       data-testid={`plan-compare-${plan.id}`}
-                      className="grid gap-1.5 md:grid-cols-[1.1fr_1.7fr_0.9fr_1fr] md:gap-4 rounded-xl border border-slate-200 bg-[#FFFFFF] px-4 py-3.5 text-sm"
+                      className="grid gap-1.5 md:grid-cols-[1.1fr_1.7fr_0.9fr_1fr] md:gap-4 rounded-xl border border-(--border-hairline) bg-(--bg-canvas) px-4 py-3.5 text-sm"
                     >
-                      <span className="font-extrabold text-[#0B0F14]">{plan.name}</span>
-                      <span className="text-xs sm:text-sm text-[#46536A] leading-relaxed">
+                      <span className="font-extrabold text-(--ink-primary)">{plan.name}</span>
+                      <span className="text-xs sm:text-sm text-(--ink-muted) leading-relaxed">
                         {plan.whoFor}
                       </span>
-                      <span className="font-bold text-[#0B0F14] tabular-nums">
+                      <span className="font-bold text-(--ink-primary) tabular-nums">
                         {formatPlanPrice(plan, currency)}
                       </span>
-                      <span className="text-xs sm:text-sm text-[#2A3444]">
+                      <span className="text-xs sm:text-sm text-(--ink-secondary)">
                         {plan.durationLabel} · does not auto-renew
                       </span>
                     </div>
@@ -882,17 +882,17 @@ export function PricingHub() {
                       data-testid="plan-compare-free-lookup"
                       className="grid gap-1.5 md:grid-cols-[1.1fr_1.7fr_0.9fr_1fr] md:gap-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm"
                     >
-                      <span className="font-extrabold text-[#0B0F14]">
+                      <span className="font-extrabold text-(--ink-primary)">
                         Certificate ID lookup
                       </span>
-                      <span className="text-xs sm:text-sm text-[#46536A] leading-relaxed">
+                      <span className="text-xs sm:text-sm text-(--ink-muted) leading-relaxed">
                         Anyone checking a certificate — no account or pass needed.{' '}
-                        <Link href="/verify" className="font-bold text-[#2F5BFF] hover:underline">
+                        <Link href="/verify" className="font-bold text-(--brand-text) hover:underline">
                           Check an ID free →
                         </Link>
                       </span>
                       <span className="font-bold text-emerald-700">Free</span>
-                      <span className="text-xs sm:text-sm text-[#2A3444]">Always free</span>
+                      <span className="text-xs sm:text-sm text-(--ink-secondary)">Always free</span>
                     </div>
                   )}
                 </div>
@@ -901,9 +901,9 @@ export function PricingHub() {
               <div
                 id="pricing-terms"
                 data-testid="pricing-terms"
-                className="rounded-xl border border-slate-200 bg-[#FFFFFF] px-4 py-4 space-y-2 text-xs sm:text-sm text-[#2A3444] leading-relaxed"
+                className="rounded-xl border border-(--border-hairline) bg-(--bg-canvas) px-4 py-4 space-y-2 text-xs sm:text-sm text-(--ink-secondary) leading-relaxed"
               >
-                <p className="font-extrabold text-[#0B0F14]">Trial, checkout, tax and refunds — in plain terms</p>
+                <p className="font-extrabold text-(--ink-primary)">Trial, checkout, tax and refunds — in plain terms</p>
                 <p>{TRIAL_TERMS}</p>
                 <p>{PAID_TERMS}</p>
                 <p>{CHECKOUT_TAX_TERMS}</p>
@@ -915,24 +915,24 @@ export function PricingHub() {
             {/* How grading / certificate lookup actually work */}
             <div
               data-testid="pricing-rigor-standard"
-              className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-xs space-y-4"
+              className="rounded-2xl bg-(--bg-surface) border border-(--border-hairline) p-6 sm:p-7 shadow-xs space-y-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#2F5BFF]">
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-(--brand-text)">
                   How grading and certificate checks work
                 </p>
-                <span className="text-xs font-bold text-[#0B0F14]">
+                <span className="text-xs font-bold text-(--ink-primary)">
                   Automatic checklist scoring · Free ID lookup
                 </span>
               </div>
               <div className="grid md:grid-cols-3 gap-5">
                 {CREDENTIAL_RIGOR_PILLARS.map((pillar) => (
                   <div key={pillar.id} className="space-y-1">
-                    <p className="text-xs sm:text-sm font-extrabold text-[#0B0F14] flex items-start gap-2">
-                      <ShieldCheck className="w-4 h-4 text-[#2F5BFF] mt-0.5 shrink-0" />
+                    <p className="text-xs sm:text-sm font-extrabold text-(--ink-primary) flex items-start gap-2">
+                      <ShieldCheck className="w-4 h-4 text-(--brand-text) mt-0.5 shrink-0" />
                       <span>{pillar.title}</span>
                     </p>
-                    <p className="text-xs text-[#46536A] leading-relaxed pl-6">
+                    <p className="text-xs text-(--ink-muted) leading-relaxed pl-6">
                       {pillar.detail}
                     </p>
                   </div>
@@ -956,17 +956,17 @@ export function PricingHub() {
         </section>
 
         {/* Secondary SKUs (Single Course, Track Bundle, Team) collapsed by default */}
-        <section id="business" className="py-12 sm:py-16 bg-white">
+        <section id="business" className="py-12 sm:py-16 bg-(--bg-surface)">
           <div className="max-w-[1200px] mx-auto px-6">
-            <div className="rounded-2xl bg-[#FFFFFF] border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl bg-(--bg-canvas) border border-(--border-hairline) p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#2F5BFF]">
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-(--brand-text)">
                   Other ways to pay · Single course, pathway &amp; teams
                 </p>
-                <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#0B0F14] text-balance">
+                <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-(--ink-primary) text-balance">
                   Prefer one course for life, a pathway, or team seats?
                 </h2>
-                <p className="mt-1 text-xs sm:text-sm text-[#46536A]">
+                <p className="mt-1 text-xs sm:text-sm text-(--ink-muted)">
                   Secondary options, kept below the main trial so the choice stays clear. Certificate ID lookup is free for anyone at /verify.
                 </p>
               </div>
@@ -976,7 +976,7 @@ export function PricingHub() {
                 aria-expanded={showSecondaryPlans}
                 onClick={() => setShowSecondaryPlans((open) => !open)}
                 data-testid="toggle-secondary-plans-btn"
-                className="tactile-press inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-slate-300 bg-white hover:border-[#2F5BFF] hover:text-[#2F5BFF] text-[#0B0F14] text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                className="tactile-press inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-(--border-strong) bg-(--bg-surface) hover:border-[#2F5BFF] hover:text-(--brand-text) text-(--ink-primary) text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 <span>
                   {showSecondaryPlans
@@ -1006,26 +1006,26 @@ export function PricingHub() {
                     <div
                       id="single-course-plan"
                       data-testid="single-course-plan"
-                      className={`scroll-mt-24 rounded-2xl bg-[#FFFFFF] border p-6 flex flex-col justify-between gap-4 ${
+                      className={`scroll-mt-24 rounded-2xl bg-(--bg-canvas) border p-6 flex flex-col justify-between gap-4 ${
                         preselectedCourse
                           ? 'border-[#2F5BFF] ring-2 ring-[#2F5BFF]/25'
-                          : 'border-slate-200'
+                          : 'border-(--border-hairline)'
                       }`}
                     >
                       <div className="space-y-2.5">
-                        <p className="text-xs font-bold uppercase tracking-[0.04em] text-[#2F5BFF]">
+                        <p className="text-xs font-bold uppercase tracking-[0.04em] text-(--brand-text)">
                           One payment · lifetime ownership
                         </p>
                         <div className="flex items-baseline justify-between gap-3">
-                          <h3 className="text-xl font-extrabold text-[#0B0F14]">
+                          <h3 className="text-xl font-extrabold text-(--ink-primary)">
                             {singleCoursePlan.name}
                           </h3>
-                          <span className="text-2xl font-extrabold text-[#0B0F14] tabular-nums">
+                          <span className="text-2xl font-extrabold text-(--ink-primary) tabular-nums">
                             {formatPlanPrice(singleCoursePlan, currency)}
                           </span>
                         </div>
-                        <p className="text-xs text-[#46536A]">{singleCoursePlan.tagline}</p>
-                        <p className="text-xs text-[#46536A]">
+                        <p className="text-xs text-(--ink-muted)">{singleCoursePlan.tagline}</p>
+                        <p className="text-xs text-(--ink-muted)">
                           {singleCoursePlan.whoFor} One payment, lifetime access —
                           nothing to renew. 30-day final-project coaching promise
                           (conditions apply).
@@ -1033,7 +1033,7 @@ export function PricingHub() {
                         {preselectedCourse && (
                           <p
                             data-testid="preselected-course-note"
-                            className="rounded-lg bg-[#EEF2FF] border border-[#2F5BFF]/25 px-3 py-2 text-xs font-semibold text-[#2F5BFF]"
+                            className="rounded-lg bg-(--bg-wash) border border-[#2F5BFF]/25 px-3 py-2 text-xs font-semibold text-(--brand-text)"
                           >
                             Preselected from the course page: {preselectedCourse.title} —{' '}
                             {formatPlanPrice(singleCoursePlan, currency)} one payment,
@@ -1041,14 +1041,14 @@ export function PricingHub() {
                           </p>
                         )}
                         <div>
-                          <label htmlFor="single-course-select" className="block text-[11px] font-bold text-[#2A3444] mb-1">
+                          <label htmlFor="single-course-select" className="block text-[11px] font-bold text-(--ink-secondary) mb-1">
                             Select Course
                           </label>
                           <select
                             id="single-course-select"
                             value={selectedSingleCourseId}
                             onChange={(e) => setSelectedSingleCourseId(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-[#0B0F14]"
+                            className="w-full px-3 py-2 rounded-xl bg-(--bg-surface) border border-(--border-strong) text-xs font-semibold text-(--ink-primary)"
                           >
                             {COURSE_CATALOG.map((c) => (
                               <option key={c.id} value={c.id}>
@@ -1065,7 +1065,7 @@ export function PricingHub() {
                           void handleCheckout('single_course', { courseId: selectedSingleCourseId })
                         }
                         data-testid="checkout-btn-single-course"
-                        className="tactile-press w-full min-h-[44px] py-2.5 px-4 rounded-full border border-slate-300 bg-white hover:border-[#2F5BFF] hover:text-[#2F5BFF] text-[#46536A] text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
+                        className="tactile-press w-full min-h-[44px] py-2.5 px-4 rounded-full border border-(--border-strong) bg-(--bg-surface) hover:border-[#2F5BFF] hover:text-(--brand-text) text-(--ink-muted) text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                       >
                         {loadingSku === 'single_course'
                           ? 'Redirecting...'
@@ -1073,34 +1073,34 @@ export function PricingHub() {
                       </button>
                     </div>
 
-                    <div className="rounded-2xl bg-[#FFFFFF] border border-slate-200 p-6 flex flex-col justify-between gap-4">
+                    <div className="rounded-2xl bg-(--bg-canvas) border border-(--border-hairline) p-6 flex flex-col justify-between gap-4">
                       <div className="space-y-2.5">
-                        <p className="text-xs font-bold uppercase tracking-[0.04em] text-[#2F5BFF]">
+                        <p className="text-xs font-bold uppercase tracking-[0.04em] text-(--brand-text)">
                           {trackBundlePlan.highlightLabel}
                         </p>
                         <div className="flex items-baseline justify-between gap-3">
-                          <h3 className="text-xl font-extrabold text-[#0B0F14]">
+                          <h3 className="text-xl font-extrabold text-(--ink-primary)">
                             {trackBundlePlan.name}
                           </h3>
-                          <span className="text-2xl font-extrabold text-[#0B0F14] tabular-nums">
+                          <span className="text-2xl font-extrabold text-(--ink-primary) tabular-nums">
                             {formatPlanPrice(trackBundlePlan, currency)}
                           </span>
                         </div>
-                        <p className="text-xs text-[#46536A]">{trackBundlePlan.tagline}</p>
-                        <p className="text-xs text-[#46536A]">
+                        <p className="text-xs text-(--ink-muted)">{trackBundlePlan.tagline}</p>
+                        <p className="text-xs text-(--ink-muted)">
                           {trackBundlePlan.whoFor} One payment, lifetime access —
                           nothing to renew. 30-day final-project coaching promise
                           (conditions apply).
                         </p>
                         <div>
-                          <label htmlFor="track-bundle-select" className="block text-[11px] font-bold text-[#2A3444] mb-1">
+                          <label htmlFor="track-bundle-select" className="block text-[11px] font-bold text-(--ink-secondary) mb-1">
                             Select Career Pathway
                           </label>
                           <select
                             id="track-bundle-select"
                             value={selectedTrackBundle}
                             onChange={(e) => setSelectedTrackBundle(e.target.value as DisciplineTrack)}
-                            className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-[#0B0F14]"
+                            className="w-full px-3 py-2 rounded-xl bg-(--bg-surface) border border-(--border-strong) text-xs font-semibold text-(--ink-primary)"
                           >
                             {TRACK_BUNDLES.map((tb) => (
                               <option key={tb.track} value={tb.track}>
@@ -1117,7 +1117,7 @@ export function PricingHub() {
                           void handleCheckout('track_bundle', { trackId: selectedTrackBundle })
                         }
                         data-testid="checkout-btn-track-bundle"
-                        className="tactile-press w-full min-h-[44px] py-2.5 px-4 rounded-full border border-slate-300 bg-white hover:border-[#2F5BFF] hover:text-[#2F5BFF] text-[#46536A] text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
+                        className="tactile-press w-full min-h-[44px] py-2.5 px-4 rounded-full border border-(--border-strong) bg-(--bg-surface) hover:border-[#2F5BFF] hover:text-(--brand-text) text-(--ink-muted) text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                       >
                         {loadingSku === 'track_bundle'
                           ? 'Redirecting...'
@@ -1153,14 +1153,14 @@ export function PricingHub() {
                   className="w-full h-full flex flex-col items-stretch justify-between gap-4 p-6"
                 >
                   <div className="w-full">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.04em] text-[#2F5BFF]">
-                      <Users className="w-4 h-4 text-[#2F5BFF]" />
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.04em] text-(--brand-text)">
+                      <Users className="w-4 h-4 text-(--brand-text)" />
                       <span>{teamPlan.highlightLabel}</span>
                     </div>
-                    <h3 className="mt-2 text-xl font-extrabold text-[#0B0F14]">
+                    <h3 className="mt-2 text-xl font-extrabold text-(--ink-primary)">
                       {teamPlan.name}
                     </h3>
-                    <p className="mt-2 text-2xl font-extrabold text-[#0B0F14] tabular-nums">
+                    <p className="mt-2 text-2xl font-extrabold text-(--ink-primary) tabular-nums">
                       <AttentionPulse changeKey={`team-${currency}`}>
                         <RollingNumber
                           value={currency === 'AED' ? teamPlan.priceAed : teamPlan.priceUsd}
@@ -1169,15 +1169,15 @@ export function PricingHub() {
                           duration={0.38}
                         />
                       </AttentionPulse>
-                      <span className="text-xs font-normal text-[#5A6B84] ml-1.5">
+                      <span className="text-xs font-normal text-(--ink-faint) ml-1.5">
                         one payment · 366 days
                       </span>
                     </p>
-                    <p className="mt-1.5 text-xs text-[#46536A]">{teamPlan.whoFor}</p>
-                    <ul className="mt-4 space-y-2 text-xs text-[#2A3444]">
+                    <p className="mt-1.5 text-xs text-(--ink-muted)">{teamPlan.whoFor}</p>
+                    <ul className="mt-4 space-y-2 text-xs text-(--ink-secondary)">
                       {teamPlan.features.map((f) => (
                         <li key={f} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5BFF] mt-0.5 shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-(--brand-text) mt-0.5 shrink-0" />
                           <span>{f}</span>
                         </li>
                       ))}
@@ -1188,7 +1188,7 @@ export function PricingHub() {
                     disabled={loadingSku !== null}
                     onClick={() => void handleCheckout('team_5_seats')}
                     data-testid="checkout-btn-team"
-                    className="tactile-press mt-2 w-full min-h-[44px] py-2.5 px-4 rounded-full border border-slate-300 bg-white hover:border-[#2F5BFF] hover:text-[#2F5BFF] text-[#46536A] text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
+                    className="tactile-press mt-2 w-full min-h-[44px] py-2.5 px-4 rounded-full border border-(--border-strong) bg-(--bg-surface) hover:border-[#2F5BFF] hover:text-(--brand-text) text-(--ink-muted) text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                   >
                     {loadingSku === 'team_5_seats'
                       ? 'Redirecting...'
@@ -1202,13 +1202,13 @@ export function PricingHub() {
               <form
                 onSubmit={handleTeamInquirySubmit}
                 data-testid="b2b-inquiry-form"
-                className="lg:col-span-5 rounded-2xl bg-[#FFFFFF] border border-slate-200 text-[#0B0F14] p-6 sm:p-7 shadow-sm space-y-4"
+                className="lg:col-span-5 rounded-2xl bg-(--bg-canvas) border border-(--border-hairline) text-(--ink-primary) p-6 sm:p-7 shadow-sm space-y-4"
               >
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.04em] text-[#2F5BFF]">
-                  <Building2 className="w-4 h-4 text-[#2F5BFF]" />
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.04em] text-(--brand-text)">
+                  <Building2 className="w-4 h-4 text-(--brand-text)" />
                   <span>Custom Cohort or Hiring Partnership</span>
                 </div>
-                <h3 className="text-lg font-extrabold text-[#0B0F14]">
+                <h3 className="text-lg font-extrabold text-(--ink-primary)">
                   Need 10+ seats for your team?
                 </h3>
 
@@ -1223,7 +1223,7 @@ export function PricingHub() {
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="Acme Engineering LLC"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-[#0B0F14] focus:outline-none focus:border-[#2F5BFF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-(--bg-surface) border border-(--border-strong) text-sm text-(--ink-primary) focus:outline-none focus:border-[#2F5BFF]"
                   />
                 </div>
 
@@ -1238,7 +1238,7 @@ export function PricingHub() {
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
                     placeholder="hiring@company.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-[#0B0F14] focus:outline-none focus:border-[#2F5BFF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-(--bg-surface) border border-(--border-strong) text-sm text-(--ink-primary) focus:outline-none focus:border-[#2F5BFF]"
                   />
                 </div>
 
@@ -1257,7 +1257,7 @@ export function PricingHub() {
                             | 'enterprise_bundle'
                         )
                       }
-                      className="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-[#0B0F14]"
+                      className="w-full px-3 py-2.5 rounded-xl bg-(--bg-surface) border border-(--border-strong) text-xs font-semibold text-(--ink-primary)"
                     >
                       <option value="team_seats">Team Upskilling Seats</option>
                       <option value="enterprise_bundle">Team + Hiring Bundle</option>
@@ -1274,7 +1274,7 @@ export function PricingHub() {
                       max={5000}
                       value={teamSize}
                       onChange={(e) => setTeamSize(Number(e.target.value) || 5)}
-                      className="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-[#0B0F14] tabular-nums"
+                      className="w-full px-3 py-2.5 rounded-xl bg-(--bg-surface) border border-(--border-strong) text-sm text-(--ink-primary) tabular-nums"
                     />
                   </div>
                 </div>
@@ -1289,7 +1289,7 @@ export function PricingHub() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Target pathways, onboarding timeline, or recruiting roles..."
-                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs text-[#0B0F14] focus:outline-none focus:border-[#2F5BFF]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-(--bg-surface) border border-(--border-strong) text-xs text-(--ink-primary) focus:outline-none focus:border-[#2F5BFF]"
                   />
                 </div>
 
@@ -1307,7 +1307,7 @@ export function PricingHub() {
                 <button
                   type="submit"
                   disabled={inquirySubmitting}
-                  className="tactile-press w-full min-h-[44px] py-3 rounded-full border border-slate-300 bg-white hover:border-[#2F5BFF] hover:text-[#2F5BFF] text-[#46536A] text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
+                  className="tactile-press w-full min-h-[44px] py-3 rounded-full border border-(--border-strong) bg-(--bg-surface) hover:border-[#2F5BFF] hover:text-(--brand-text) text-(--ink-muted) text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                 >
                   {inquirySubmitting ? 'Submitting Inquiry...' : 'Request Custom Team Proposal'}
                 </button>

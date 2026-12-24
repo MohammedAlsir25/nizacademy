@@ -21,7 +21,7 @@ const linkClass =
 export function Footer({ onNavigate }: FooterProps) {
   const currentYear = useCurrentUtcYear();
   return (
-    <footer className="bg-[#0B0F14] border-t border-white/10 pt-12 pb-[calc(7rem+env(safe-area-inset-bottom))] md:py-12 no-print">
+    <footer className="bg-(--surface-footer) border-t border-white/10 pt-12 pb-[calc(7rem+env(safe-area-inset-bottom))] md:py-12 no-print">
       <div className="max-w-[1200px] mx-auto px-6 flex flex-col gap-8">
         <div className="flex flex-col md:flex-row items-start justify-between gap-8">
           <div>

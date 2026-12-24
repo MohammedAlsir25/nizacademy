@@ -85,7 +85,7 @@ export function ResumeAndSavedBanner({
     <section
       aria-label="Continue learning and saved courses"
       data-testid="resume-saved-banner"
-      className="bg-white border-b border-slate-200 py-8"
+      className="bg-(--bg-surface) border-b border-(--border-hairline) py-8"
     >
       <div className="max-w-[1200px] mx-auto px-6">
         <ScrollReveal yOffset={10}>
@@ -94,7 +94,7 @@ export function ResumeAndSavedBanner({
               <div
                 className={`${
                   bookmarkedCourses.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'
-                } rounded-2xl bg-[#FFFFFF] border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-[0_6px_20px_rgba(11,15,20,0.04)]`}
+                } rounded-2xl bg-(--bg-canvas) border border-(--border-hairline) p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-[0_6px_20px_rgba(11,15,20,0.04)]`}
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
@@ -107,7 +107,7 @@ export function ResumeAndSavedBanner({
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-[#2F5BFF]"
+                        className="text-(--brand-text)"
                         strokeDasharray={`${primaryResume.pct}, 100`}
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -116,22 +116,22 @@ export function ResumeAndSavedBanner({
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                     </svg>
-                    <span className="absolute text-xs font-extrabold tabular-nums text-[#0B0F14]">
+                    <span className="absolute text-xs font-extrabold tabular-nums text-(--ink-primary)">
                       <RollingNumber value={primaryResume.pct} suffix="%" duration={0.5} />
                     </span>
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#2F5BFF] flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#2F5BFF] shrink-0" />
+                    <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-(--brand-text) flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-(--brand-text) shrink-0" />
                       <span>
                         {primaryResume.isCertified ? 'Completed Final project' : 'Continue Learning'}
                       </span>
                     </p>
-                    <h2 className="mt-1 text-base sm:text-lg font-extrabold text-[#0B0F14] truncate">
+                    <h2 className="mt-1 text-base sm:text-lg font-extrabold text-(--ink-primary) truncate">
                       {primaryResume.course.title}
                     </h2>
-                    <p className="mt-0.5 text-xs text-[#46536A] truncate tabular-nums">
+                    <p className="mt-0.5 text-xs text-(--ink-muted) truncate tabular-nums">
                       {primaryResume.completedCount}/{primaryResume.course.moduleCount} Lessons Verified
                       {primaryResume.nextModule
                         ? ` · Next: ${primaryResume.nextModule.number}. ${primaryResume.nextModule.title}`
@@ -139,14 +139,14 @@ export function ResumeAndSavedBanner({
                     </p>
                     <p
                       data-testid="banner-endowment-assets"
-                      className="mt-1.5 text-[11px] font-semibold text-[#2F5BFF] truncate tabular-nums"
+                      className="mt-1.5 text-[11px] font-semibold text-(--brand-text) truncate tabular-nums"
                     >
                       Your draft assets:{' '}
                       <RollingNumber value={endowment.completedLessons} duration={0.4} /> verified{' '}
                       {endowment.completedLessons === 1 ? 'lesson' : 'lessons'} ·{' '}
                       <RollingNumber value={endowment.savedCodeLines} duration={0.45} /> saved code{' '}
                       {endowment.savedCodeLines === 1 ? 'line' : 'lines'} · Certificate reserved for{' '}
-                      <span className="text-[#0B0F14]">{endowment.recipientName}</span>
+                      <span className="text-(--ink-primary)">{endowment.recipientName}</span>
                     </p>
                   </div>
                 </div>
@@ -154,7 +154,7 @@ export function ResumeAndSavedBanner({
                 <div className="flex items-center gap-2.5 shrink-0">
                   <Link
                     href={`/courses/${primaryResume.course.slug}`}
-                    className="tactile-press min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-full border border-slate-200 bg-white hover:border-[#2F5BFF] text-xs font-bold text-[#2A3444] hover:text-[#2F5BFF] whitespace-nowrap transition-colors"
+                    className="tactile-press min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-full border border-(--border-hairline) bg-(--bg-surface) hover:border-[#2F5BFF] text-xs font-bold text-(--ink-secondary) hover:text-(--brand-text) whitespace-nowrap transition-colors"
                   >
                     Syllabus
                   </Link>
@@ -162,7 +162,7 @@ export function ResumeAndSavedBanner({
                     type="button"
                     disabled={loadingCourseId === primaryResume.course.id}
                     onClick={() => onResumeCourse(primaryResume.course)}
-                    className="squash-cta min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold whitespace-nowrap cursor-pointer shadow-[0_8px_22px_rgba(47,91,255,0.22)] disabled:opacity-60"
+                    className="squash-cta min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-(--brand-primary-hover) text-white text-xs font-bold whitespace-nowrap cursor-pointer shadow-[0_8px_22px_rgba(47,91,255,0.22)] disabled:opacity-60"
                   >
                     <span>
                       {loadingCourseId === primaryResume.course.id
@@ -181,12 +181,12 @@ export function ResumeAndSavedBanner({
               <div
                 className={`${
                   primaryResume ? 'lg:col-span-5' : 'lg:col-span-12'
-                } rounded-2xl bg-[#FFFFFF] border border-slate-200 p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_6px_20px_rgba(11,15,20,0.04)]`}
+                } rounded-2xl bg-(--bg-canvas) border border-(--border-hairline) p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_6px_20px_rgba(11,15,20,0.04)]`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <BookmarkCheck className="w-4 h-4 text-[#2F5BFF] shrink-0" />
-                    <h2 className="text-sm font-extrabold text-[#0B0F14]">
+                    <BookmarkCheck className="w-4 h-4 text-(--brand-text) shrink-0" />
+                    <h2 className="text-sm font-extrabold text-(--ink-primary)">
                       Saved Courses ({bookmarkedCourseIds.length})
                     </h2>
                   </div>
@@ -195,7 +195,7 @@ export function ResumeAndSavedBanner({
                     <button
                       type="button"
                       onClick={onJumpToSavedCatalog}
-                      className="text-xs font-bold text-[#2F5BFF] hover:text-[#0B1A5C] cursor-pointer whitespace-nowrap"
+                      className="text-xs font-bold text-(--brand-text) hover:text-(--ink-brand) cursor-pointer whitespace-nowrap"
                     >
                       Filter in Catalog →
                     </button>
@@ -215,16 +215,16 @@ export function ResumeAndSavedBanner({
                     return (
                       <div
                         key={course.id}
-                        className="rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-3"
+                        className="rounded-xl bg-(--bg-surface) border border-(--border-hairline) px-3.5 py-2.5 flex items-center justify-between gap-3"
                       >
                         <div className="min-w-0">
                           <Link
                             href={`/courses/${course.slug}`}
-                            className="text-xs font-extrabold text-[#0B0F14] hover:text-[#2F5BFF] truncate block"
+                            className="text-xs font-extrabold text-(--ink-primary) hover:text-(--brand-text) truncate block"
                           >
                             {course.title}
                           </Link>
-                          <p className="text-[11px] text-[#5A6B84] truncate tabular-nums">
+                          <p className="text-[11px] text-(--ink-faint) truncate tabular-nums">
                             {course.level} · {formatDuration(courseDurationMinutes(course))} · {course.moduleCount} Lessons
                           </p>
                         </div>
@@ -234,9 +234,9 @@ export function ResumeAndSavedBanner({
                             type="button"
                             onClick={() => onToggleBookmark(course.id)}
                             aria-label={`Remove ${course.title} from saved courses`}
-                            className="w-9 h-9 rounded-lg border border-slate-200 hover:border-slate-300 bg-[#FFFFFF] text-[#0B1A5C] flex items-center justify-center cursor-pointer"
+                            className="w-9 h-9 rounded-lg border border-(--border-hairline) hover:border-(--border-strong) bg-(--bg-canvas) text-(--ink-brand) flex items-center justify-center cursor-pointer"
                           >
-                            <Bookmark className="w-3.5 h-3.5 fill-[#2F5BFF] text-[#2F5BFF]" />
+                            <Bookmark className="w-3.5 h-3.5 fill-[#2F5BFF] text-(--brand-text)" />
                           </button>
 
                           <button
@@ -245,7 +245,7 @@ export function ResumeAndSavedBanner({
                             onClick={() =>
                               isEnrolled ? onResumeCourse(course) : onPreviewCourse(course)
                             }
-                            className="tactile-press min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-[11px] font-bold whitespace-nowrap cursor-pointer disabled:opacity-60"
+                            className="tactile-press min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#2F5BFF] hover:bg-(--brand-primary-hover) text-white text-[11px] font-bold whitespace-nowrap cursor-pointer disabled:opacity-60"
                           >
                             <Play className="w-3 h-3 fill-current" />
                             <span>

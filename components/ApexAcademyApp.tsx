@@ -640,7 +640,7 @@ export function ApexAcademyApp() {
     };
 
     return (
-      <div className="min-h-screen flex flex-col bg-[#FFFFFF] overflow-x-clip">
+      <div className="min-h-screen flex flex-col bg-(--bg-canvas) overflow-x-clip">
         <Header
           activeView={activeView}
           onNavigate={handleNavigate}
@@ -717,7 +717,7 @@ export function ApexAcademyApp() {
   const flagshipCourse = getCourseSummaryById('python-programming-mastery') ?? COURSE_CATALOG[0];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#EEF2F9] text-[#0B0F14] overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-(--bg-surface-muted) text-(--ink-primary) overflow-x-clip">
       <motion.div
         animate={
           hasOpenSheet && !prefersReducedMotion
@@ -725,7 +725,7 @@ export function ApexAcademyApp() {
             : { scale: 1, borderRadius: '0px' }
         }
         transition={SPRING_CRITICALLY_DAMPED}
-        className="min-h-screen flex flex-col bg-[#FFFFFF] origin-top overflow-x-clip"
+        className="min-h-screen flex flex-col bg-(--bg-canvas) origin-top overflow-x-clip"
       >
         <Header
           activeView={activeView}
@@ -788,14 +788,14 @@ export function ApexAcademyApp() {
       {activeView === 'home' && !hasOpenSheet && pastHero && (
         <div
           aria-label="Quick actions"
-          className="mobile-action-bar md:hidden fixed inset-x-0 bottom-0 z-30 bg-white border-t border-slate-200 flex items-center justify-between gap-3 shadow-[0_-8px_24px_rgba(11,15,20,0.08)] no-print"
+          className="mobile-action-bar md:hidden fixed inset-x-0 bottom-0 z-30 bg-(--bg-surface) border-t border-(--border-hairline) flex items-center justify-between gap-3 shadow-[0_-8px_24px_rgba(11,15,20,0.08)] no-print"
         >
           <button
             type="button"
             onClick={() => handleNavigate('home', 'catalog')}
-            className="tactile-press min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200 bg-[#FFFFFF] text-[#0B0F14] text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
+            className="tactile-press min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full border border-(--border-hairline) bg-(--bg-canvas) text-(--ink-primary) text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <BookOpen className="w-3.5 h-3.5 text-[#2F5BFF]" />
+            <BookOpen className="w-3.5 h-3.5 text-(--brand-text)" />
             <span>Courses</span>
           </button>
 
@@ -803,9 +803,9 @@ export function ApexAcademyApp() {
             type="button"
             onClick={() => void handlePreviewLessonOne(flagshipCourse)}
             data-testid="mobile-try-lesson-free"
-            className="tactile-press flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold whitespace-nowrap shadow-sm"
+            className="tactile-press flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#2F5BFF] hover:bg-(--brand-primary-hover) text-white text-xs font-bold whitespace-nowrap shadow-sm"
           >
-            <Play className="w-3.5 h-3.5 fill-[#D4F53C] text-[#2F5BFF]" />
+            <Play className="w-3.5 h-3.5 fill-[#D4F53C] text-(--brand-text)" />
             <span>Try Lesson 1 free — no sign-up</span>
           </button>
         </div>

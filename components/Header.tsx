@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { ApexLogo } from './ApexLogo';
+import { ThemeToggle } from './ThemeToggle';
 import { SPRING_SNAPPY } from './FluidPrimitives';
 import { getSupabaseClient, isSupabaseConfigured } from '@/lib/supabase';
 
@@ -117,24 +118,24 @@ export function Header({
   };
 
   const desktopLinkClass = (active: boolean) =>
-    `tactile-press relative inline-flex items-center justify-center min-h-[44px] whitespace-nowrap shrink-0 px-3.5 py-2 rounded-full hover:bg-[#EEF1FF] hover:text-[#2F5BFF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F5BFF] ${
-      active ? 'text-[#2F5BFF] font-semibold' : ''
+    `tactile-press relative inline-flex items-center justify-center min-h-[44px] whitespace-nowrap shrink-0 px-3.5 py-2 rounded-full hover:bg-(--bg-wash) hover:text-(--brand-text) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F5BFF] ${
+      active ? 'text-(--brand-text) font-semibold' : ''
     }`;
   const mobileLinkClass = (active: boolean) =>
-    `tactile-press text-left min-h-[44px] flex items-center py-2.5 px-2.5 rounded-lg hover:bg-slate-100 hover:text-[#2F5BFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF] ${
-      active ? 'text-[#2F5BFF] font-bold bg-blue-50/60' : ''
+    `tactile-press text-left min-h-[44px] flex items-center py-2.5 px-2.5 rounded-lg hover:bg-(--bg-surface-muted) hover:text-(--brand-text) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF] ${
+      active ? 'text-(--brand-text) font-bold bg-blue-50/60' : ''
     }`;
 
   const accountLabel = enrolledCount > 0 ? `My Learning (${enrolledCount})` : 'Account';
   const accountClass =
     'tactile-press hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full bg-[#D4F53C] hover:bg-[#c4e62e] text-[#0B0F14] text-sm font-black whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]';
   const signInClass =
-    'tactile-press hidden lg:inline-flex items-center justify-center min-h-[44px] px-2 py-2 text-sm font-bold text-[#0B0F14] hover:text-[#2F5BFF] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF] rounded-full';
+    'tactile-press hidden lg:inline-flex items-center justify-center min-h-[44px] px-2 py-2 text-sm font-bold text-(--ink-primary) hover:text-(--brand-text) whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF] rounded-full';
   const mobileAccountClass =
     'tactile-press flex min-h-[44px] items-center justify-center w-full py-2.5 rounded-full bg-[#D4F53C] hover:bg-[#c4e62e] text-[#0B0F14] text-sm font-black text-center cursor-pointer';
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white no-print">
+    <header className="sticky top-0 z-40 w-full bg-(--bg-surface) no-print">
       <div className="max-w-[1160px] mx-auto px-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] py-[18px] flex items-center justify-between gap-5">
         <Link
           href="/"
@@ -146,7 +147,7 @@ export function Header({
         </Link>
 
         <nav
-          className="hidden md:flex items-center gap-2 text-[15px] font-bold text-[#0B0F14]"
+          className="hidden md:flex items-center gap-2 text-[15px] font-bold text-(--ink-primary)"
           aria-label="Primary Navigation"
         >
           {NAV_ITEMS.map((item) => {
@@ -182,6 +183,7 @@ export function Header({
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
+          <ThemeToggle />
           {authed ? (
             onOpenAccount ? (
               <button type="button" onClick={onOpenAccount} className={accountClass}>
@@ -206,7 +208,7 @@ export function Header({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="tactile-press md:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
+            className="tactile-press md:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg text-slate-700 hover:bg-(--bg-surface-muted) cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -224,7 +226,7 @@ export function Header({
             exit={{ opacity: 0, y: -10 }}
             transition={SPRING_SNAPPY}
             id="mobile-navigation"
-            className="md:hidden border-t border-slate-200 bg-white px-6 py-4 space-y-3 shadow-lg"
+            className="md:hidden border-t border-(--border-hairline) bg-(--bg-surface) px-6 py-4 space-y-3 shadow-lg"
           >
             <nav
               className="flex flex-col gap-1.5 text-sm font-medium text-slate-700"
@@ -277,7 +279,7 @@ export function Header({
                 <Link href="/courses/python-programming-mastery/lesson/1" onClick={close} className={mobileAccountClass}>
                   Lesson 1 free ↗
                 </Link>
-                <Link href="/signin" onClick={close} className="tactile-press flex min-h-[44px] items-center justify-center w-full py-2.5 rounded-full border-2 border-[#EEF1FF] text-[#0B0F14] text-sm font-bold text-center">
+                <Link href="/signin" onClick={close} className="tactile-press flex min-h-[44px] items-center justify-center w-full py-2.5 rounded-full border-2 border-(--border-hairline) text-(--ink-primary) text-sm font-bold text-center">
                   Sign In
                 </Link>
               </>
