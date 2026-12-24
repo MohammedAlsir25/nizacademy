@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, Playfair_Display, IBM_Plex_Mono } from 'next/font/google';
+import { cookies } from 'next/headers';
+import {
+  Plus_Jakarta_Sans,
+  Playfair_Display,
+  IBM_Plex_Mono,
+  IBM_Plex_Sans_Arabic,
+} from 'next/font/google';
+import { LanguageProvider, SkipLink } from '@/lib/i18n';
+import { NIZ_LANG_KEY, type NizLang } from '@/lib/i18n-dict';
 import { FluidMotionProvider } from '@/components/FluidPrimitives';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import {
@@ -28,6 +36,13 @@ const playfair = Playfair_Display({
   weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
   variable: '--font-playfair',
+  display: 'swap',
+});
+
+const ibmArabic = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-arabic',
   display: 'swap',
 });
 
@@ -112,7 +127,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Manual language choice persists in the niz-lang cookie so the
+  // server renders the correct lang/dir/copy on first paint (no
+  // EN->AR flash). First visit (no cookie) renders English and the
+  // boot script below resolves the system language before paint.
+  const cookieLang = (await cookies()).get(NIZ_LANG_KEY)?.value;
+  const initialLang: NizLang = cookieLang === 'ar' ? 'ar' : 'en';
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -143,20 +164,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html
-      lang="en"
+      lang={initialLang}
+      dir={initialLang === 'ar' ? 'rtl' : 'ltr'}
       data-theme="light"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${playfair.variable} ${ibmMono.variable}`}
+      className={`${plusJakarta.variable} ${playfair.variable} ${ibmMono.variable} ${ibmArabic.variable}`}
     >
       <head>
-        {/* Theme boot: runs before first paint, so a saved dark choice
-            never flashes light. Light is the forced default — the OS
-            prefers-color-scheme setting is deliberately not read.
-            Only an explicit toggle (localStorage niz-theme) opts in. */}
+        {/* Theme + language boot: runs before first paint.
+            Theme: light is the forced default — the OS
+            prefers-color-scheme setting is deliberately not read;
+            only an explicit toggle (localStorage niz-theme) opts in.
+            Language: stored niz-lang (localStorage, then cookie)
+            wins; first visit follows navigator.language (ar* ->
+            Arabic RTL, else English). If the resolved language
+            differs from the server-rendered one, body stays hidden
+            (data-lang-pending) until the provider applies the
+            dictionary — no EN->AR flash; 2.5s safety reveal. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{if(window.localStorage.getItem('niz-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name=\"color-scheme\"]');if(m){m.setAttribute('content','dark');}}}catch(e){}})();",
+              "(function(){try{var d=document.documentElement;if(window.localStorage.getItem('niz-theme')==='dark'){d.setAttribute('data-theme','dark');var m=document.querySelector('meta[name=\"color-scheme\"]');if(m){m.setAttribute('content','dark');}}var stored=window.localStorage.getItem('niz-lang');var cm=document.cookie.match(/(?:^|; )niz-lang=(ar|en)/);var lang=(stored==='ar'||stored==='en')?stored:(cm?cm[1]:(/^ar([-_]|$)/i.test(window.navigator.language||'')?'ar':'en'));d.dir=lang==='ar'?'rtl':'ltr';if(lang!==d.lang){d.lang=lang;d.setAttribute('data-lang-pending','');window.setTimeout(function(){d.removeAttribute('data-lang-pending');},2500);}}catch(e){}})();",
           }}
         />
       </head>
@@ -167,11 +195,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
           }}
         />
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        <AnalyticsTracker />
-        <FluidMotionProvider>{children}</FluidMotionProvider>
+        <LanguageProvider initialLang={initialLang}>
+          <SkipLink />
+          <AnalyticsTracker />
+          <FluidMotionProvider>{children}</FluidMotionProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

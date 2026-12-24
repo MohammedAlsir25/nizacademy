@@ -41,6 +41,7 @@ import { ResumeAndSavedBanner } from './ResumeAndSavedBanner';
 import { CourseCatalog } from './CourseCatalog';
 import { TwentyAnswersPromoSection } from './TwentyAnswersPromoSection';
 import { Footer } from './Footer';
+import { useLang } from '@/lib/i18n';
 import BoxLoader from './ui/box-loader';
 import { SPRING_CRITICALLY_DAMPED, useSafeReducedMotion } from './FluidPrimitives';
 
@@ -72,6 +73,7 @@ export function CoursesDirectoryClient({
   initialTrack = 'All Pathways',
 }: CoursesDirectoryClientProps) {
   const prefersReducedMotion = useSafeReducedMotion();
+  const { t } = useLang();
   const router = useRouter();
   const [state, setState] = useState<AcademyState>(DEFAULT_STATE);
   const [authReady, setAuthReady] = useState(false);
@@ -584,14 +586,14 @@ export function CoursesDirectoryClient({
                 href="/"
                 className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-(--ink-muted) hover:text-(--ink-primary)"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Back to Home</span>
+                <ArrowLeft className="w-3.5 h-3.5 rtl:-scale-x-100" />
+                <span>{t('backHome')}</span>
               </Link>
               <Link
                 href="/pricing"
                 className="inline-flex min-h-[44px] items-center font-bold text-(--brand-text) hover:text-(--ink-brand)"
               >
-                Start 7-day free trial on NiZ Plus →
+                {t('startTrialPlus')}
               </Link>
             </div>
           </div>

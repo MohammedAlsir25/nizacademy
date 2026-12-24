@@ -7,6 +7,7 @@ import { ArrowRight, CheckCircle2, ClipboardCheck, FileText, Play } from 'lucide
 import { getCourseSummaryById } from '@/lib/catalog-index';
 import type { CourseSummary } from '@/lib/curriculum-types';
 import { ScrollReveal } from './FluidPrimitives';
+import { useLang } from '@/lib/i18n';
 
 /**
  * APEX-19 / APEX-23: a clearly labelled SAMPLE final project built from the real
@@ -56,6 +57,7 @@ interface SampleCapstoneSectionProps {
 }
 
 export function SampleCapstoneSection({ onPreviewCourse }: SampleCapstoneSectionProps) {
+  const { t } = useLang();
   const course = getCourseSummaryById('python-programming-mastery');
   if (!course) return null;
 
@@ -71,28 +73,26 @@ export function SampleCapstoneSection({ onPreviewCourse }: SampleCapstoneSection
     >
       <div className="apex-container">
         <div data-testid="zero-reviews-honesty-strip" className="mb-8 rounded-2xl border-2 border-[#0B1A5C] bg-(--bg-wash) px-5 py-4 text-sm font-semibold leading-relaxed text-(--ink-brand)">
-          <strong>Zero reviews, honestly:</strong> NiZ Academy is new — no student reviews or
-          issued-certificate claims until they are real and verifiable. Judge us by the published
-          rubric, this SAMPLE capstone, and free Lesson 1. Founding Cohort: first 100 paying
-          students or until 31 Mar 2027.
+          <strong>{t('honestyStrong')}</strong> {t('honestyBody')}
         </div>
         <ScrollReveal>
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.06em] uppercase text-(--brand-text)">
-              Sample final project · Sample scoring sheet
+              {t('sampleEyebrow')}
             </p>
             <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-(--ink-primary) text-balance">
-              79 is not 80. See exactly what you finish in Lesson 12
+              {t('sampleH2')}
             </h2>
             <p className="mt-3 text-base text-(--ink-muted) leading-relaxed">
-              This is a <strong className="text-(--ink-primary)">sample</strong> built from the real{' '}
-              {course.title} course brief and scoring checklist, so you can judge the standard before you
-              pay. It is not a real student submission, and no certificate was issued for it.
+              {t('sampleIntroA')}{' '}
+              <strong className="text-(--ink-primary)">{t('sampleIntroSample')}</strong>{' '}
+              {t('sampleIntroB', { course: course.title })}
             </p>
           </div>
         </ScrollReveal>
 
-        <div className="mt-10 grid lg:grid-cols-12 gap-6 items-start">
+        {/* SAMPLE artefact content stays English (phase 1): keep it LTR */}
+        <div dir="ltr" className="mt-10 grid lg:grid-cols-12 gap-6 items-start text-left">
           {/* Sample brief + project */}
           <div className="lg:col-span-6 rounded-2xl bg-(--bg-canvas) border border-(--border-hairline) p-6 sm:p-7 shadow-xs">
             <div className="flex flex-wrap items-center gap-2">
@@ -206,28 +206,26 @@ export function SampleCapstoneSection({ onPreviewCourse }: SampleCapstoneSection
                 className="tactile-press squash-cta inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-(--brand-primary-hover) text-white text-sm font-bold cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-[#D4F53C] text-(--brand-text)" />
-                <span>Try {course.title} Lesson 1 free</span>
+                <span>{t('sampleTryLesson', { course: course.title })}</span>
               </button>
               <Link
                 href={`/courses/${course.slug}`}
                 className="tactile-press inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-(--bg-surface) hover:bg-(--bg-canvas) border border-(--border-strong) text-(--ink-primary) text-sm font-semibold"
               >
-                <span>See the full {course.title} course</span>
-                <ArrowRight className="w-4 h-4 text-(--brand-text)" />
+                <span>{t('sampleSeeCourse', { course: course.title })}</span>
+                <ArrowRight className="w-4 h-4 text-(--brand-text) rtl:-scale-x-100" />
               </Link>
               <Link
                 href="/pricing"
                 data-testid="sample-capstone-pricing-link"
                 className="tactile-press inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-[#D4F53C] hover:bg-[#c6ec2e] text-[#0B0F14] text-sm font-extrabold"
               >
-                <span>See founding pricing</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{t('sampleSeePricing')}</span>
+                <ArrowRight className="w-4 h-4 rtl:-scale-x-100" />
               </Link>
             </div>
             <p className="mt-3 text-xs text-(--ink-faint) leading-relaxed">
-              Lesson 1 opens in your browser with no sign-up. Finish it, save your progress with a
-              free account, then decide on founding pricing — check the teaching quality yourself
-              before paying anything.
+              {t('sampleFootnote')}
             </p>
           </div>
         </div>

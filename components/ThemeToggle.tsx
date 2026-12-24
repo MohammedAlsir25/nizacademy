@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { useLang } from '@/lib/i18n';
 
 export type NizTheme = 'light' | 'dark';
 export const NIZ_THEME_KEY = 'niz-theme';
@@ -25,6 +26,7 @@ export function ThemeToggle() {
   // Start as light to match the server-rendered default; sync from
   // the <html data-theme> the boot script set, right after mount.
   const [theme, setTheme] = useState<NizTheme>('light');
+  const { t } = useLang();
 
   useEffect(() => {
     const sync = () => {
@@ -61,8 +63,8 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-pressed={dark}
-      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-      title={dark ? 'Light mode' : 'Dark mode'}
+      aria-label={dark ? t('themeToLight') : t('themeToDark')}
+      title={dark ? t('themeLight') : t('themeDark')}
       data-testid="theme-toggle"
       className="tactile-press inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-(--border-hairline) bg-(--bg-surface) text-(--ink-primary) hover:bg-(--bg-wash) hover:text-(--brand-text) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
     >

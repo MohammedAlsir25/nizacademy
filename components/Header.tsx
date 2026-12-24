@@ -7,6 +7,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { ApexLogo } from './ApexLogo';
 import { ThemeToggle } from './ThemeToggle';
+import { LanguageToggle } from './LanguageToggle';
+import { useLang, type I18nKey } from '@/lib/i18n';
 import { SPRING_SNAPPY } from './FluidPrimitives';
 import { getSupabaseClient, isSupabaseConfigured } from '@/lib/supabase';
 
@@ -27,12 +29,17 @@ interface HeaderProps {
 
 // Approved NiZ front-page nav (Mohammed, 22 Dec 2026). Jobs/CV point at
 // the current ecosystem sites until the NiZ domains are claimed.
-const NAV_ITEMS = [
-  { label: 'Courses', href: '/courses', match: (p: string) => p.startsWith('/courses') },
-  { label: 'Pricing', href: '/pricing', match: (p: string) => p.startsWith('/pricing') },
+const NAV_ITEMS: Array<{
+  labelKey?: I18nKey;
+  label?: string;
+  href: string;
+  match: (p: string) => boolean;
+}> = [
+  { labelKey: 'navCourses', href: '/courses', match: (p) => p.startsWith('/courses') },
+  { labelKey: 'navPricing', href: '/pricing', match: (p) => p.startsWith('/pricing') },
   { label: 'NiZJOBS', href: 'https://nizjobs.vercel.app', match: () => false },
   { label: 'NiZCV', href: 'https://nizcv.vercel.app', match: () => false },
-] as const;
+];
 
 /**
  * The one site header, used on every page: white bar, navy NiZACADEMY
@@ -48,6 +55,7 @@ export function Header({
   isAuthenticated,
 }: HeaderProps) {
   const pathname = usePathname() ?? '/';
+  const { t } = useLang();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [detectedAuth, setDetectedAuth] = useState<boolean | null>(null);
   const authed = isAuthenticated ?? detectedAuth ?? false;
@@ -122,11 +130,12 @@ export function Header({
       active ? 'text-(--brand-text) font-semibold' : ''
     }`;
   const mobileLinkClass = (active: boolean) =>
-    `tactile-press text-left min-h-[44px] flex items-center py-2.5 px-2.5 rounded-lg hover:bg-(--bg-surface-muted) hover:text-(--brand-text) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF] ${
+    `tactile-press text-start min-h-[44px] flex items-center py-2.5 px-2.5 rounded-lg hover:bg-(--bg-surface-muted) hover:text-(--brand-text) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF] ${
       active ? 'text-(--brand-text) font-bold bg-blue-50/60' : ''
     }`;
 
-  const accountLabel = enrolledCount > 0 ? `My Learning (${enrolledCount})` : 'Account';
+  const accountLabel =
+    enrolledCount > 0 ? t('navMyLearningCount', { count: enrolledCount }) : t('navAccount');
   const accountClass =
     'tactile-press hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full bg-[#D4F53C] hover:bg-[#c4e62e] text-[#0B0F14] text-sm font-black whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]';
   const signInClass =
@@ -143,24 +152,24 @@ export function Header({
           className="tactile-press min-h-[44px] flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F5BFF] rounded-sm"
         >
           <ApexLogo variant="light" size="lg" />
-          <span className="sr-only">home</span>
+          <span className="sr-only">{t('home')}</span>
         </Link>
 
         <nav
           className="hidden md:flex items-center gap-2 text-[15px] font-bold text-(--ink-primary)"
-          aria-label="Primary Navigation"
+          aria-label={t('primaryNav')}
         >
           {NAV_ITEMS.map((item) => {
             const active = item.match(pathname);
             return (
               <Link
-                key={item.label}
+                key={item.href}
                 href={item.href}
                 onClick={close}
                 aria-current={active ? 'page' : undefined}
                 className={desktopLinkClass(active)}
               >
-                <span>{item.label}</span>
+                <span>{item.labelKey ? t(item.labelKey) : item.label}</span>
                 {active && (
                   <span className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[#2F5BFF]" />
                 )}
@@ -174,7 +183,7 @@ export function Header({
               aria-current={activeView === 'portfolio' ? 'page' : undefined}
               className={desktopLinkClass(activeView === 'portfolio')}
             >
-              <span>Portfolio</span>
+              <span>{t('navPortfolio')}</span>
               {activeView === 'portfolio' && (
                 <span className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[#2F5BFF]" />
               )}
@@ -182,7 +191,8 @@ export function Header({
           )}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <LanguageToggle />
           <ThemeToggle />
           {authed ? (
             onOpenAccount ? (
@@ -191,16 +201,16 @@ export function Header({
               </button>
             ) : (
               <Link href="/?view=portfolio" className={accountClass}>
-                My Learning
+                {t('navMyLearning')}
               </Link>
             )
           ) : (
             <>
               <Link href="/signin" className={signInClass}>
-                Sign In
+                {t('navSignIn')}
               </Link>
               <Link href="/courses/python-programming-mastery/lesson/1" className={accountClass}>
-                Lesson 1 free ↗
+                {t('navLessonFree')}{' '}<span aria-hidden="true" className="inline-block rtl:-scale-x-100">↗</span>
               </Link>
             </>
           )}
@@ -208,8 +218,8 @@ export function Header({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="tactile-press md:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg text-slate-700 hover:bg-(--bg-surface-muted) cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="tactile-press md:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg text-(--ink-secondary) hover:bg-(--bg-surface-muted) cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F5BFF]"
+            aria-label={mobileMenuOpen ? t('closeMenu') : t('openMenu')}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
           >
@@ -229,20 +239,20 @@ export function Header({
             className="md:hidden border-t border-(--border-hairline) bg-(--bg-surface) px-6 py-4 space-y-3 shadow-lg"
           >
             <nav
-              className="flex flex-col gap-1.5 text-sm font-medium text-slate-700"
-              aria-label="Mobile Navigation"
+              className="flex flex-col gap-1.5 text-sm font-medium text-(--ink-secondary)"
+              aria-label={t('mobileNav')}
             >
               {NAV_ITEMS.map((item) => {
                 const active = item.match(pathname);
                 return (
                   <Link
-                    key={item.label}
+                    key={item.href}
                     href={item.href}
                     onClick={close}
                     aria-current={active ? 'page' : undefined}
                     className={mobileLinkClass(active)}
                   >
-                    {item.label}
+                    {item.labelKey ? t(item.labelKey) : item.label}
                   </Link>
                 );
               })}
@@ -253,7 +263,7 @@ export function Header({
                   aria-current={activeView === 'portfolio' ? 'page' : undefined}
                   className={mobileLinkClass(activeView === 'portfolio')}
                 >
-                  Portfolio
+                  {t('navPortfolio')}
                 </Link>
               )}
             </nav>
@@ -271,16 +281,16 @@ export function Header({
                 </button>
               ) : (
                 <Link href="/?view=portfolio" onClick={close} className={mobileAccountClass}>
-                  My Learning
+                  {t('navMyLearning')}
                 </Link>
               )
             ) : (
               <>
                 <Link href="/courses/python-programming-mastery/lesson/1" onClick={close} className={mobileAccountClass}>
-                  Lesson 1 free ↗
+                  {t('navLessonFree')}{' '}<span aria-hidden="true" className="inline-block rtl:-scale-x-100">↗</span>
                 </Link>
                 <Link href="/signin" onClick={close} className="tactile-press flex min-h-[44px] items-center justify-center w-full py-2.5 rounded-full border-2 border-(--border-hairline) text-(--ink-primary) text-sm font-bold text-center">
-                  Sign In
+                  {t('navSignIn')}
                 </Link>
               </>
             )}

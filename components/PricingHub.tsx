@@ -28,7 +28,6 @@ import {
   annualEffectiveMonthly,
   annualSavings,
   formatPlanPrice,
-  foundingTerms,
   getActiveTrialGrant,
   getTrialDaysRemaining,
   hasClaimedSevenDayTrial,
@@ -53,6 +52,7 @@ import {
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { SUPPORT_EMAIL } from '@/lib/seo';
+import { useLang } from '@/lib/i18n';
 import PixelCard from './ui/pixel-card';
 import {
   AttentionPulse,
@@ -78,6 +78,7 @@ const TRIAL_ACTIVATION_STEPS = [
 ];
 
 export function PricingHub() {
+  const { t } = useLang();
   const router = useRouter();
   const searchParams = useSearchParams();
   const courseParam = searchParams.get('course') ?? '';
@@ -377,25 +378,25 @@ export function PricingHub() {
         <section className="py-14 sm:py-18 bg-(--bg-surface) border-b border-(--border-hairline)">
           <div className="max-w-[1200px] mx-auto px-6 text-center">
             <p className="text-xs font-semibold tracking-[0.06em] uppercase text-(--brand-text)">
-              NiZ Plus · 7-Day Free Trial (No Card Upfront) · One Ziina Payment, No Auto-Renewal
+              {t('pricingEyebrow')}
             </p>
             <h2 className="mt-2.5 text-3xl sm:text-5xl font-extrabold tracking-[-0.025em] leading-[1.08] text-(--ink-primary) text-balance max-w-3xl mx-auto">
-              All 14 courses. First 7 days free, no card upfront.
+              {t('pricingH2')}
             </h2>
             <p className="mt-4 text-base text-(--ink-muted) max-w-2xl mx-auto leading-relaxed">
-              Start your {APEX_PLUS_TRIAL_DAYS}-day free trial — free account, no card
-              upfront — to build across every interactive practice workspace, use the
-              portfolio templates and checklists, and earn unlimited verified
-              certificates. The trial simply expires with no charge. If you then choose
-              to pay, NiZ Plus is one payment of{' '}
+              {t('pricingIntroA', { days: APEX_PLUS_TRIAL_DAYS })}{' '}
               <strong className="text-(--ink-primary) tabular-nums">
-                {formatPlanPrice(monthlyPlan, currency)} for 31 days
+                {t('pricingIntroMonthly', {
+                  price: formatPlanPrice(monthlyPlan, currency),
+                })}
               </strong>{' '}
-              or{' '}
+              {t('pricingIntroOr')}{' '}
               <strong className="text-(--ink-primary) tabular-nums">
-                {formatPlanPrice(annualPlan, currency)} for 366 days
+                {t('pricingIntroAnnual', {
+                  price: formatPlanPrice(annualPlan, currency),
+                })}
               </strong>{' '}
-              Nothing auto-renews.
+              {t('pricingIntroEnd')}
             </p>
 
             <div
@@ -403,26 +404,26 @@ export function PricingHub() {
               className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl bg-(--bg-canvas) border border-(--border-hairline) px-4 py-2 text-xs text-(--ink-secondary)"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-(--brand-text) shrink-0" />
-              <span className="font-bold text-(--ink-primary)">7-day free trial · no card upfront · expires with no charge</span>
+              <span className="font-bold text-(--ink-primary)">{t('pricingStripTrial')}</span>
               <span aria-hidden="true" className="text-slate-300">
                 ·
               </span>
-              <span>Lesson 1 free, no sign-up · Lessons 2–3 free with an account · Lessons 4–12 paid</span>
+              <span>{t('pricingStripLessons')}</span>
             </div>
 
             <p
               data-testid="founding-terms"
               className="mt-4 mx-auto max-w-2xl rounded-xl bg-(--bg-lime-wash) border border-[#D4F53C]/40 px-4 py-2.5 text-xs leading-relaxed text-(--ink-secondary)"
             >
-              <strong className="text-(--ink-primary)">Founding Cohort pricing.</strong>{' '}
-              {foundingTerms(currency)}
+              <strong className="text-(--ink-primary)">{t('foundingLabel')}</strong>{' '}
+              {t(currency === 'AED' ? 'foundingTermsAed' : 'foundingTermsUsd')}
             </p>
 
             {/* Controls: Billing Interval & Currency */}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
               <div
                 role="group"
-                aria-label="NiZ Plus payment length"
+                aria-label={t('pricingIntervalLabel')}
                 className="grid w-full max-w-md grid-cols-1 min-[560px]:w-auto min-[560px]:grid-cols-2 items-center gap-1 p-1 rounded-xl bg-(--bg-surface-muted) border border-(--border-hairline)"
               >
                 <button
@@ -443,7 +444,7 @@ export function PricingHub() {
                     />
                   )}
                   <span className="relative z-10">
-                    Monthly · {formatPlanPrice(monthlyPlan, currency)} / 31 days
+                    {t('pricingMonthlyOpt', { price: formatPlanPrice(monthlyPlan, currency) })}
                   </span>
                 </button>
                 <button
@@ -464,14 +465,14 @@ export function PricingHub() {
                     />
                   )}
                   <span className="relative z-10">
-                    Annual · {formatPlanPrice(annualPlan, currency)} / 366 days
+                    {t('pricingAnnualOpt', { price: formatPlanPrice(annualPlan, currency) })}
                   </span>
                 </button>
               </div>
 
               <div
                 role="group"
-                aria-label="Checkout display currency"
+                aria-label={t('pricingCurrencyLabel')}
                 className="inline-flex items-center p-1 rounded-xl bg-(--bg-surface-muted) border border-(--border-hairline)"
               >
                 {(['AED', 'USD'] as const).map((curr) => (
@@ -503,16 +504,14 @@ export function PricingHub() {
               data-testid="pricing-because-interval"
               className="mt-3 text-xs text-(--ink-muted) max-w-xl mx-auto"
             >
-              {BECAUSE_RATIONALES.annualInterval}
+              {t('pricingBecauseAnnual')}
             </p>
 
             <div className="mt-4 mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-3 text-center text-xs text-(--ink-faint)">
               <span className="inline-flex items-center gap-1.5">
                 <CreditCard className="w-4 h-4 text-(--brand-text)" />
                 <span>
-                  Paid plans are a single payment on Ziina&rsquo;s hosted checkout
-                  (card, Apple Pay, Google Pay) — NiZ Academy never sees or stores
-                  your card details. {CHECKOUT_TAX_TERMS}
+                  {t('pricingZiinaNote')}
                 </span>
               </span>
               <span aria-hidden="true">·</span>
@@ -541,9 +540,9 @@ export function PricingHub() {
                 {trialMessage}{' '}
                 <Link
                   href={courseParam ? `/?enroll=${encodeURIComponent(courseParam)}` : '/'}
-                  className="underline font-bold ml-1"
+                  className="underline font-bold ms-1"
                 >
-                  Open Courses →
+                  {t('openCourses')}
                 </Link>
               </div>
             )}
@@ -604,12 +603,12 @@ export function PricingHub() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs font-semibold uppercase tracking-[0.05em] text-(--brand-text)">
                       {activePlusPlan.id === joltRecommendation.recommendedSku
-                        ? `Recommended For You · ${activePlusPlan.highlightLabel}`
+                        ? `${t('pricingRecommended')} · ${activePlusPlan.highlightLabel}`
                         : activePlusPlan.highlightLabel}
                     </p>
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold text-(--ink-primary)">
                       <Sparkles className="w-3.5 h-3.5 text-(--brand-text)" />
-                      <span>7 days free · nothing due today</span>
+                      <span>{t('pricingDaysFree')}</span>
                     </span>
                   </div>
 
@@ -624,7 +623,7 @@ export function PricingHub() {
                   <div>
                     <div className="flex items-baseline gap-2.5">
                       <AttentionPulse changeKey={`${billingInterval}-${currency}`}>
-                        <span className="text-4xl sm:text-5xl font-extrabold text-(--ink-primary) tabular-nums">
+                        <span dir="ltr" className="niz-ltr text-4xl sm:text-5xl font-extrabold text-(--ink-primary) tabular-nums">
                           <RollingNumber
                             value={currency === 'AED' ? activePlusPlan.priceAed : activePlusPlan.priceUsd}
                             prefix={currency === 'USD' ? '$' : ''}
@@ -646,7 +645,7 @@ export function PricingHub() {
                     </p>
                   </div>
                   <p className="text-xs font-semibold text-(--brand-text) tabular-nums">
-                    All 14 courses included
+                    {t('pricingAllIncluded')}
                   </p>
                 </div>
 
@@ -672,12 +671,12 @@ export function PricingHub() {
                     >
                       <span>
                         {activatingTrial
-                          ? 'Activating 7-Day Trial...'
+                          ? t('ctaActivating')
                           : userId
-                            ? 'Start 7-Day Free Trial'
-                            : 'Sign Up & Start 7-Day Free Trial'}
+                            ? t('ctaStartTrial')
+                            : t('ctaSignUpTrial')}
                       </span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 rtl:-scale-x-100" />
                     </button>
                   ) : (
                     <Link
@@ -686,10 +685,10 @@ export function PricingHub() {
                     >
                       <span>
                         {activeTrial
-                          ? `Trial Active (${trialDaysLeft}d left) · Open Courses`
-                          : 'NiZ Plus Active · Open Courses'}
+                          ? t('ctaTrialActive', { days: trialDaysLeft })
+                          : t('ctaPlusActive')}
                       </span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 rtl:-scale-x-100" />
                     </Link>
                   )}
 
@@ -702,8 +701,11 @@ export function PricingHub() {
                   >
                     <span>
                       {loadingSku === activePlusPlan.id
-                        ? 'Redirecting...'
-                        : `Or pay now via Ziina · ${formatPlanPrice(activePlusPlan, currency)} for ${activePlusPlan.durationLabel} (no auto-renewal)`}
+                        ? t('ctaRedirecting')
+                        : t('ctaPayNow', {
+                            price: formatPlanPrice(activePlusPlan, currency),
+                            duration: activePlusPlan.durationLabel,
+                          })}
                     </span>
                   </button>
                 </div>
@@ -719,7 +721,7 @@ export function PricingHub() {
                 </AnimatePresence>
 
                 <p className="text-xs font-medium text-(--ink-secondary)">
-                  {BECAUSE_RATIONALES.freeTrialCta}
+                  {t('pricingFreeTrialNote')}
                 </p>
                 <p className="text-xs text-(--ink-muted)">
                   Questions before you pay, or claiming the coaching
@@ -743,18 +745,18 @@ export function PricingHub() {
               <div className="rounded-2xl bg-(--bg-surface) border border-(--border-hairline) p-6 sm:p-7 shadow-xs space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-semibold uppercase tracking-[0.06em] text-(--brand-text)">
-                    What NiZ Plus includes
+                    {t('pricingIncludesEyebrow')}
                   </p>
                 </div>
                 <h3 className="text-lg font-extrabold text-(--ink-primary)">
-                  Everything included with NiZ Plus
+                  {t('pricingIncludesH3')}
                 </h3>
 
                 <ul className="space-y-2.5 text-xs sm:text-sm text-(--ink-secondary)">
                   <li className="flex items-start justify-between gap-3 pb-2.5 border-b border-(--border-hairline)">
                     <span className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-(--brand-text) mt-0.5 shrink-0" />
-                      <span>All 14 Project-Based Courses &amp; Pathway Diplomas</span>
+                      <span>{t('pricingIncludesAll')}</span>
                     </span>
                   </li>
                   {INCLUDED_TEMPLATES.map((bonus) => (
@@ -771,16 +773,16 @@ export function PricingHub() {
                 </ul>
 
                 <div className="pt-2 border-t border-(--border-hairline) flex items-center justify-between text-xs font-bold">
-                  <span className="text-(--ink-muted)">NiZ Plus price if you choose to pay after the trial</span>
+                  <span className="text-(--ink-muted)">{t('pricingPriceAfterTrial')}</span>
                   <AttentionPulse changeKey={`${billingInterval}-${currency}-stack`}>
-                    <span className="text-(--brand-text) tabular-nums px-1">
+                    <span dir="ltr" className="niz-ltr text-(--brand-text) tabular-nums px-1">
                       <RollingNumber
                         value={currency === 'AED' ? activePlusPlan.priceAed : activePlusPlan.priceUsd}
                         prefix={currency === 'USD' ? '$' : ''}
                         suffix={currency === 'AED' ? ' AED' : ''}
                         duration={0.38}
                       />{' '}
-                      {billingInterval === 'annual' ? ' / 366 days' : ' / 31 days'}
+                      {t(billingInterval === 'annual' ? 'per366Days' : 'per31Days')}
                     </span>
                   </AttentionPulse>
                 </div>
@@ -826,38 +828,37 @@ export function PricingHub() {
             >
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.06em] text-(--brand-text)">
-                  Compare every plan
+                  {t('compareEyebrow')}
                 </p>
                 <h2 className="mt-1.5 text-xl sm:text-2xl font-extrabold text-(--ink-primary)">
-                  Individuals first, then teams
+                  {t('compareH2')}
                 </h2>
                 <p className="mt-1.5 text-xs sm:text-sm text-(--ink-muted) leading-relaxed">
-                  Every paid plan is one Ziina payment and nothing auto-renews.
-                  Prices below follow the {currency} toggle above.
+                  {t('compareLede', { currency })}
                 </p>
               </div>
 
               {(
                 [
                   {
-                    heading: 'For individuals',
+                    headingKey: 'compareIndividuals',
                     testId: 'pricing-group-individuals',
                     plans: [monthlyPlan, annualPlan, singleCoursePlan, trackBundlePlan, PRICING_PLANS.certificate_offer],
                   },
                   {
-                    heading: 'For teams',
+                    headingKey: 'compareTeams',
                     testId: 'pricing-group-teams',
                     plans: [teamPlan],
                   },
                 ] as const
               ).map((group) => (
                 <div key={group.testId} data-testid={group.testId} className="space-y-2">
-                  <h3 className="text-sm font-extrabold text-(--ink-primary)">{group.heading}</h3>
+                  <h3 className="text-sm font-extrabold text-(--ink-primary)">{t(group.headingKey)}</h3>
                   <div className="hidden md:grid md:grid-cols-[1.1fr_1.7fr_0.9fr_1fr] gap-4 px-4 text-[11px] font-bold uppercase tracking-[0.05em] text-(--ink-faint)">
-                    <span>Plan</span>
-                    <span>Who it is for</span>
-                    <span>Price</span>
-                    <span>How long it lasts</span>
+                    <span>{t('compareColPlan')}</span>
+                    <span>{t('compareColWho')}</span>
+                    <span>{t('compareColPrice')}</span>
+                    <span>{t('compareColDuration')}</span>
                   </div>
                   {group.plans.map((plan) => (
                     <div
@@ -869,11 +870,11 @@ export function PricingHub() {
                       <span className="text-xs sm:text-sm text-(--ink-muted) leading-relaxed">
                         {plan.whoFor}
                       </span>
-                      <span className="font-bold text-(--ink-primary) tabular-nums">
+                      <span dir="ltr" className="niz-ltr font-bold text-(--ink-primary) tabular-nums">
                         {formatPlanPrice(plan, currency)}
                       </span>
                       <span className="text-xs sm:text-sm text-(--ink-secondary)">
-                        {plan.durationLabel} · does not auto-renew
+                        {plan.durationLabel} · {t('compareNoAutoRenew')}
                       </span>
                     </div>
                   ))}
@@ -883,16 +884,16 @@ export function PricingHub() {
                       className="grid gap-1.5 md:grid-cols-[1.1fr_1.7fr_0.9fr_1fr] md:gap-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm"
                     >
                       <span className="font-extrabold text-(--ink-primary)">
-                        Certificate ID lookup
+                        {t('compareCertLookup')}
                       </span>
                       <span className="text-xs sm:text-sm text-(--ink-muted) leading-relaxed">
-                        Anyone checking a certificate — no account or pass needed.{' '}
+                        {t('compareCertWho')}{' '}
                         <Link href="/verify" className="font-bold text-(--brand-text) hover:underline">
-                          Check an ID free →
+                          {t('compareCertCta')}
                         </Link>
                       </span>
-                      <span className="font-bold text-emerald-700">Free</span>
-                      <span className="text-xs sm:text-sm text-(--ink-secondary)">Always free</span>
+                      <span className="font-bold text-emerald-700">{t('compareFree')}</span>
+                      <span className="text-xs sm:text-sm text-(--ink-secondary)">{t('compareAlwaysFree')}</span>
                     </div>
                   )}
                 </div>
@@ -903,11 +904,11 @@ export function PricingHub() {
                 data-testid="pricing-terms"
                 className="rounded-xl border border-(--border-hairline) bg-(--bg-canvas) px-4 py-4 space-y-2 text-xs sm:text-sm text-(--ink-secondary) leading-relaxed"
               >
-                <p className="font-extrabold text-(--ink-primary)">Trial, checkout, tax and refunds — in plain terms</p>
+                <p className="font-extrabold text-(--ink-primary)">{t('termsH')}</p>
                 <p>{TRIAL_TERMS}</p>
                 <p>{PAID_TERMS}</p>
                 <p>{CHECKOUT_TAX_TERMS}</p>
-                <p>{foundingTerms(currency)}</p>
+                <p>{t(currency === 'AED' ? 'foundingTermsAed' : 'foundingTermsUsd')}</p>
                 <p>{REFUND_TERMS}</p>
               </div>
             </div>
@@ -919,10 +920,10 @@ export function PricingHub() {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.06em] text-(--brand-text)">
-                  How grading and certificate checks work
+                  {t('rigorEyebrow')}
                 </p>
                 <span className="text-xs font-bold text-(--ink-primary)">
-                  Automatic checklist scoring · Free ID lookup
+                  {t('rigorNote')}
                 </span>
               </div>
               <div className="grid md:grid-cols-3 gap-5">
@@ -932,7 +933,7 @@ export function PricingHub() {
                       <ShieldCheck className="w-4 h-4 text-(--brand-text) mt-0.5 shrink-0" />
                       <span>{pillar.title}</span>
                     </p>
-                    <p className="text-xs text-(--ink-muted) leading-relaxed pl-6">
+                    <p className="text-xs text-(--ink-muted) leading-relaxed ps-6">
                       {pillar.detail}
                     </p>
                   </div>
@@ -961,13 +962,13 @@ export function PricingHub() {
             <div className="rounded-2xl bg-(--bg-canvas) border border-(--border-hairline) p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="max-w-2xl">
                 <p className="text-xs font-semibold uppercase tracking-[0.06em] text-(--brand-text)">
-                  Other ways to pay · Single course, pathway &amp; teams
+                  {t('secondaryEyebrow')}
                 </p>
                 <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-(--ink-primary) text-balance">
-                  Prefer one course for life, a pathway, or team seats?
+                  {t('secondaryH2')}
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-(--ink-muted)">
-                  Secondary options, kept below the main trial so the choice stays clear. Certificate ID lookup is free for anyone at /verify.
+                  {t('secondaryLede')}
                 </p>
               </div>
 
@@ -979,9 +980,7 @@ export function PricingHub() {
                 className="tactile-press inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-(--border-strong) bg-(--bg-surface) hover:border-[#2F5BFF] hover:text-(--brand-text) text-(--ink-primary) text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 <span>
-                  {showSecondaryPlans
-                    ? 'Hide other plan options'
-                    : 'Show other plan options'}
+                  {showSecondaryPlans ? t('secondaryHide') : t('secondaryShow')}
                 </span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
@@ -1014,13 +1013,13 @@ export function PricingHub() {
                     >
                       <div className="space-y-2.5">
                         <p className="text-xs font-bold uppercase tracking-[0.04em] text-(--brand-text)">
-                          One payment · lifetime ownership
+                          {t('onePaymentLifetime')}
                         </p>
                         <div className="flex items-baseline justify-between gap-3">
                           <h3 className="text-xl font-extrabold text-(--ink-primary)">
                             {singleCoursePlan.name}
                           </h3>
-                          <span className="text-2xl font-extrabold text-(--ink-primary) tabular-nums">
+                          <span dir="ltr" className="niz-ltr text-2xl font-extrabold text-(--ink-primary) tabular-nums">
                             {formatPlanPrice(singleCoursePlan, currency)}
                           </span>
                         </div>
@@ -1042,7 +1041,7 @@ export function PricingHub() {
                         )}
                         <div>
                           <label htmlFor="single-course-select" className="block text-[11px] font-bold text-(--ink-secondary) mb-1">
-                            Select Course
+                            {t('selectCourse')}
                           </label>
                           <select
                             id="single-course-select"
@@ -1068,8 +1067,10 @@ export function PricingHub() {
                         className="tactile-press w-full min-h-[44px] py-2.5 px-4 rounded-full border border-(--border-strong) bg-(--bg-surface) hover:border-[#2F5BFF] hover:text-(--brand-text) text-(--ink-muted) text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                       >
                         {loadingSku === 'single_course'
-                          ? 'Redirecting...'
-                          : `Pay once via Ziina · ${formatPlanPrice(singleCoursePlan, currency)} · lifetime`}
+                          ? t('ctaRedirecting')
+                          : t('ctaPayOnceLifetime', {
+                              price: formatPlanPrice(singleCoursePlan, currency),
+                            })}
                       </button>
                     </div>
 
@@ -1082,7 +1083,7 @@ export function PricingHub() {
                           <h3 className="text-xl font-extrabold text-(--ink-primary)">
                             {trackBundlePlan.name}
                           </h3>
-                          <span className="text-2xl font-extrabold text-(--ink-primary) tabular-nums">
+                          <span dir="ltr" className="niz-ltr text-2xl font-extrabold text-(--ink-primary) tabular-nums">
                             {formatPlanPrice(trackBundlePlan, currency)}
                           </span>
                         </div>
@@ -1094,7 +1095,7 @@ export function PricingHub() {
                         </p>
                         <div>
                           <label htmlFor="track-bundle-select" className="block text-[11px] font-bold text-(--ink-secondary) mb-1">
-                            Select Career Pathway
+                            {t('selectPathway')}
                           </label>
                           <select
                             id="track-bundle-select"
@@ -1120,8 +1121,10 @@ export function PricingHub() {
                         className="tactile-press w-full min-h-[44px] py-2.5 px-4 rounded-full border border-(--border-strong) bg-(--bg-surface) hover:border-[#2F5BFF] hover:text-(--brand-text) text-(--ink-muted) text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                       >
                         {loadingSku === 'track_bundle'
-                          ? 'Redirecting...'
-                          : `Pay once via Ziina · ${formatPlanPrice(trackBundlePlan, currency)} · lifetime`}
+                          ? t('ctaRedirecting')
+                          : t('ctaPayOnceLifetime', {
+                              price: formatPlanPrice(trackBundlePlan, currency),
+                            })}
                       </button>
                     </div>
                   </div>
@@ -1191,8 +1194,8 @@ export function PricingHub() {
                     className="tactile-press mt-2 w-full min-h-[44px] py-2.5 px-4 rounded-full border border-(--border-strong) bg-(--bg-surface) hover:border-[#2F5BFF] hover:text-(--brand-text) text-(--ink-muted) text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors"
                   >
                     {loadingSku === 'team_5_seats'
-                      ? 'Redirecting...'
-                      : `Pay once via Ziina · 5 seats · ${formatPlanPrice(teamPlan, currency)} · 366 days`}
+                      ? t('ctaRedirecting')
+                      : t('ctaPayTeam', { price: formatPlanPrice(teamPlan, currency) })}
                   </button>
                 </PixelCard>
 

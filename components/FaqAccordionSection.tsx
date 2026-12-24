@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useSafeReducedMotion } from './FluidPrimitives';
 import { LEVEL_DESCRIPTIONS } from '@/lib/course-metrics';
 import { PRICING_PLANS, formatPlanPrice } from '@/lib/pricing';
+import { useLang, type I18nKey } from '@/lib/i18n';
 
 export type FaqCategory = 'all' | 'curriculum' | 'grading' | 'certification' | 'guarantee';
 
@@ -27,12 +28,12 @@ interface FaqAccordionSectionProps {
   executionMarked?: boolean;
 }
 
-const CATEGORY_TABS: Array<{ id: FaqCategory; label: string }> = [
-  { id: 'all', label: 'All Questions' },
-  { id: 'curriculum', label: 'Curriculum' },
-  { id: 'grading', label: 'Grading' },
-  { id: 'certification', label: 'Certification' },
-  { id: 'guarantee', label: 'Coaching Promise & Templates' },
+const CATEGORY_TABS: Array<{ id: FaqCategory; labelKey: I18nKey }> = [
+  { id: 'all', labelKey: 'faqTabAll' },
+  { id: 'curriculum', labelKey: 'faqTabCurriculum' },
+  { id: 'grading', labelKey: 'faqTabGrading' },
+  { id: 'certification', labelKey: 'faqTabCertification' },
+  { id: 'guarantee', labelKey: 'faqTabGuarantee' },
 ];
 
 export function FaqAccordionSection({
@@ -43,6 +44,7 @@ export function FaqAccordionSection({
   executionMarked = false,
 }: FaqAccordionSectionProps) {
   const baseId = useId();
+  const { t } = useLang();
   const prefersReducedMotion = useSafeReducedMotion();
   const [activeCategory, setActiveCategory] = useState<FaqCategory>('all');
   const [openIds, setOpenIds] = useState<string[]>(['faq-scaffolding']);
@@ -200,20 +202,19 @@ export function FaqAccordionSection({
         {/* Left Context & Category Filter Column */}
         <div className="lg:col-span-4 min-w-0">
           <p className="text-xs font-semibold tracking-[0.06em] uppercase text-(--brand-text)">
-            Curriculum, Grading &amp; Credentials
+            {t('faqEyebrow')}
           </p>
           <h2
             id={`${baseId}-heading`}
             className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] leading-[1.12] text-(--ink-primary) text-balance"
           >
-            Frequently asked questions
+            {t('faqH2')}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-(--ink-muted) leading-relaxed">
-            Clear answers on what you will build, how grading works, how employers verify your
-            certificate, and how the trial and coaching promise work. Still stuck? Email{' '}
+            {t('faqIntro')}{' '}
             <a
               href="mailto:team.nizofficial@gmail.com"
-              className="font-semibold text-(--brand-text) hover:underline break-all"
+              dir="ltr" className="niz-ltr font-semibold text-(--brand-text) hover:underline break-all"
             >
               team.nizofficial@gmail.com
             </a>
@@ -223,7 +224,7 @@ export function FaqAccordionSection({
           <div
             className="mt-6 inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-(--bg-surface-muted) border border-(--border-hairline)"
             role="group"
-            aria-label="Filter FAQ topics"
+            aria-label={t('faqFilterLabel')}
           >
             {CATEGORY_TABS.map((tab) => {
               const selected = activeCategory === tab.id;
@@ -239,7 +240,7 @@ export function FaqAccordionSection({
                       : 'text-(--ink-muted) hover:text-(--ink-primary)'
                   }`}
                 >
-                  {tab.label}
+                  {t(tab.labelKey)}
                 </button>
               );
             })}
@@ -247,7 +248,8 @@ export function FaqAccordionSection({
         </div>
 
         {/* Right Crisp White Accordion Surface */}
-        <div className="lg:col-span-8 min-w-0">
+        {/* FAQ Q&A stay English this phase: keep the accordion LTR */}
+        <div dir="ltr" className="lg:col-span-8 min-w-0 text-left">
           <div className="rounded-2xl bg-(--bg-surface) text-(--ink-primary) border border-(--border-hairline) divide-y divide-(--border-hairline) overflow-hidden shadow-[0_12px_32px_rgba(11,15,20,0.05)]">
             {filteredItems.map((item) => {
               const isOpen = openIds.includes(item.id);

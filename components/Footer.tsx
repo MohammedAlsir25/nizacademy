@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { ApexLogo } from './ApexLogo';
 import { useCurrentUtcYear } from './FluidPrimitives';
 import type { ActiveView } from './Header';
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL, LINKEDIN_URL, SITE_TAGLINE, SUPPORT_EMAIL } from '@/lib/seo';
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, LINKEDIN_URL, SUPPORT_EMAIL } from '@/lib/seo';
+import { useLang } from '@/lib/i18n';
 
 interface FooterProps {
   /**
@@ -20,6 +21,7 @@ const linkClass =
 
 export function Footer({ onNavigate }: FooterProps) {
   const currentYear = useCurrentUtcYear();
+  const { t } = useLang();
   return (
     <footer className="bg-(--surface-footer) border-t border-white/10 pt-12 pb-[calc(7rem+env(safe-area-inset-bottom))] md:py-12 no-print">
       <div className="max-w-[1200px] mx-auto px-6 flex flex-col gap-8">
@@ -27,18 +29,16 @@ export function Footer({ onNavigate }: FooterProps) {
           <div>
             <ApexLogo variant="dark" size="sm" />
             <p className="mt-3 text-sm font-semibold text-white max-w-sm leading-relaxed">
-              {SITE_TAGLINE}
+              {t('footerTagline')}
             </p>
             <p className="mt-3 text-xs text-white/80 max-w-sm leading-relaxed">
-              14 project-based courses across 3 career pathways. Lesson 1 is free
-              with no sign-up, Lessons 2–3 are free with an account, and Lessons
-              4–12 are paid. Complete a pathway to earn its diploma.
+              {t('footerNote')}
             </p>
             <p className="mt-3 text-xs text-white/80">
-              Questions or need help? Email{' '}
+              {t('footerQuestions')}{' '}
               <a
                 href={`mailto:${SUPPORT_EMAIL}`}
-                className="font-semibold text-white underline decoration-white/40 underline-offset-2 hover:decoration-white break-all"
+                dir="ltr" className="niz-ltr font-semibold text-white underline decoration-white/40 underline-offset-2 hover:decoration-white break-all"
               >
                 {SUPPORT_EMAIL}
               </a>
@@ -46,29 +46,29 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <nav
-            aria-label="Footer"
+            aria-label={t('footerLabel')}
             className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs font-medium text-white/85"
           >
             <Link href="/courses" className={linkClass}>
-              All Courses
+              {t('footerAllCourses')}
             </Link>
             <Link href="/courses#catalog" className={linkClass}>
-              Career Pathways
+              {t('footerPathways')}
             </Link>
             <Link href="/pricing" className={linkClass}>
-              Pricing &amp; Plans
+              {t('footerPricing')}
             </Link>
             <Link href="/20-answers" className={linkClass}>
-              20 Answers Exercise
+              {t('footer20Answers')}
             </Link>
             <Link href="/free-ai-certificates" className={linkClass}>
-              Free AI Certificates
+              {t('footerFreeCerts')}
             </Link>
             <Link href="/verify" className={linkClass}>
-              Certificate Registry
+              {t('footerRegistry')}
             </Link>
             <Link href="/#sample-capstone" className={linkClass}>
-              Sample final project
+              {t('footerSample')}
             </Link>
             {onNavigate ? (
               <button
@@ -76,11 +76,11 @@ export function Footer({ onNavigate }: FooterProps) {
                 onClick={() => onNavigate('home', 'faq')}
                 className={`${linkClass} cursor-pointer`}
               >
-                FAQ
+                {t('footerFaq')}
               </button>
             ) : (
               <Link href="/#faq" className={linkClass}>
-                FAQ
+                {t('footerFaq')}
               </Link>
             )}
             <a
@@ -89,7 +89,7 @@ export function Footer({ onNavigate }: FooterProps) {
               rel="noreferrer"
               className={linkClass}
             >
-              Instagram {INSTAGRAM_HANDLE}
+              Instagram <span dir="ltr" className="niz-ltr">{INSTAGRAM_HANDLE}</span>
             </a>
             <a
               href={LINKEDIN_URL}
@@ -100,21 +100,17 @@ export function Footer({ onNavigate }: FooterProps) {
               LinkedIn NiZ Academy
             </a>
             <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>
-              Support Email
+              {t('footerSupportEmail')}
             </a>
           </nav>
         </div>
 
         <p className="text-xs leading-relaxed text-white/70 max-w-3xl">
-          Privacy, plainly: we count visits and key steps (free lesson,
-          account, trial, pricing, checkout) in our own database using a
-          random ID stored in your browser — no cookies, no advertising
-          trackers, and no name or email attached to those counts. Your
-          20 Answers stay in your browser and are never sent to us.
+          {t('footerPrivacy')}
         </p>
 
         <p className="text-xs text-white/70">
-          &copy; {currentYear} NiZ Academy. All rights reserved.
+          {t('footerRights', { year: currentYear })}
         </p>
       </div>
     </footer>

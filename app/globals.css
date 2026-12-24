@@ -209,7 +209,7 @@ html[data-theme="dark"] {
   /* Skip link (APEX-20): visually hidden until keyboard-focused */
   .skip-link {
     position: absolute;
-    left: 1rem;
+    inset-inline-start: 1rem;
     top: -100px;
     z-index: 100;
     padding: 0.75rem 1.25rem;
@@ -236,6 +236,36 @@ html[data-theme="dark"] {
     top: 1rem;
     outline-color: #D4F53C;
   }
+}
+
+/* ---- Arabic / RTL (key-UI phase 1) ----
+   Boot gate: when the resolved language differs from the
+   server-rendered one (first visit, Arabic system), body stays
+   hidden until the language provider applies the dictionary. */
+html[data-lang-pending] body {
+  visibility: hidden;
+}
+
+/* Arabic type: IBM Plex Sans Arabic first, system Arabic fallbacks.
+   Latin/digits inside Arabic copy fall through to the sans stack. */
+html[lang="ar"] body {
+  font-family: var(--font-arabic), "Noto Kufi Arabic", "Noto Sans Arabic",
+    var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+/* Arabic is a connected script: letter-spacing breaks joins and
+   uppercase is meaningless. Neutralise tracking utilities in RTL
+   (code/mono keeps its own spacing). */
+html[dir="rtl"] :where(:not(code):not(pre):not(kbd)) {
+  letter-spacing: normal !important;
+}
+
+/* Prices/scores stay LTR inside RTL copy (AED 109, 88/100). */
+.niz-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
 }
 
 /* Shared homepage design system: one section rhythm, container and
