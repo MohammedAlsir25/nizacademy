@@ -80,7 +80,10 @@
   --accent-gold: #D4F53C;
   --surface-editor: #0b1220;
   --surface-footer: #0B0F14;
-  color-scheme: light;
+  /* `only light` tells forced-dark browsers (Samsung Internet,
+     Chrome Auto Dark) not to repaint the forced-light default.
+     Manual dark below re-declares dark, so the toggle still wins. */
+  color-scheme: only light;
 }
 
 html[data-theme="dark"] {
@@ -104,7 +107,9 @@ html[data-theme="dark"] {
   --header-bg: #070B18;
   --logo-ink: #FFFFFF;
   --surface-footer: #070B18;
-  color-scheme: dark;
+  /* `only dark` (not plain dark): plain dark let browser auto-dark
+     mangle lime/brand colours on NiZ Jobs; only dark fixed it. */
+  color-scheme: only dark;
   /* Remap the legacy Tailwind scales so non-tokenised pages (auth,
      player, modals) follow the theme too. Slate 800-950 stay dark:
      they are modal/gradient overlays, not text. */
@@ -1082,6 +1087,21 @@ html[data-theme="dark"] *:not(.no-scrollbar)::-webkit-scrollbar-thumb {
   /* Certificates/print always render on paper white, even in dark. */
   html[data-theme="dark"] {
     --bg-canvas: #FFFFFF; --bg-surface: #FFFFFF; --ink-primary: #0B0F14;
-    --logo-ink: #0B1A5C; color-scheme: light;
+    --logo-ink: #0B1A5C; color-scheme: only light;
   }
+}
+
+/* ---- Forced-dark / forced-colors protection for brand surfaces ----
+   Logo, royal hero/bands and lime CTA/badges keep their authored
+   colours when a browser forces its own palette. (Samsung/Chrome
+   auto-dark repainting is held off by color-scheme above + the
+   color-scheme meta in app/layout.tsx; forced-color-adjust covers
+   forced-colors/high-contrast modes.) */
+.niz-logo,
+.niz-logo *,
+.bg-\[\#D4F53C\],
+.bg-\[\#2F5BFF\],
+.bg-\[\#0B1A5C\],
+.bg-\[\#0B0F14\] {
+  forced-color-adjust: none;
 }

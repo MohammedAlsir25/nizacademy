@@ -7,6 +7,14 @@ export type NizTheme = 'light' | 'dark';
 export const NIZ_THEME_KEY = 'niz-theme';
 const THEME_EVENT = 'niz-theme-change';
 
+function syncColorSchemeMeta(theme: NizTheme) {
+  // Keep the color-scheme meta matching the chosen theme: "only
+  // light" holds off Samsung/Chrome forced-dark repainting of the
+  // light default; "dark" stops it fighting our own dark theme.
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? 'dark' : 'only light');
+}
+
 /**
  * Manual dark-mode toggle. Light is the forced default (the OS
  * prefers-color-scheme setting is never read); the choice persists
@@ -19,8 +27,12 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<NizTheme>('light');
 
   useEffect(() => {
-    const sync = () =>
-      setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+    const sync = () => {
+      const current =
+        document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      setTheme(current);
+      syncColorSchemeMeta(current);
+    };
     sync();
     window.addEventListener(THEME_EVENT, sync);
     window.addEventListener('storage', sync);
@@ -33,6 +45,7 @@ export function ThemeToggle() {
   const toggle = () => {
     const next: NizTheme = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
+    syncColorSchemeMeta(next);
     try {
       window.localStorage.setItem(NIZ_THEME_KEY, next);
     } catch {

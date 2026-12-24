@@ -22,7 +22,7 @@ export function ApexLogo({
 
   return (
     <span
-      className={`inline-flex items-baseline select-none font-black tracking-[-0.03em] leading-none ${fontSize} ${className}`}
+      className={`niz-logo inline-flex items-baseline select-none font-black tracking-[-0.03em] leading-none ${fontSize} ${className}`}
       style={{ color: textColor }}
       aria-label="NiZ Academy"
       role="img"

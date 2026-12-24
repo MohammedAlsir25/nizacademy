@@ -49,6 +49,12 @@ export const viewport: Viewport = {
   // Required for env(safe-area-inset-*) to be non-zero on notched phones;
   // sticky bars/footer pad themselves with those insets. Zoom stays enabled.
   viewportFit: 'cover',
+  // Forced-dark protection: light is the forced default, so tell
+  // Samsung Internet / Chrome Auto Dark not to repaint it. When the
+  // user toggles dark, the boot script + ThemeToggle rewrite this
+  // meta to "dark" and CSS [data-theme="dark"] declares only dark, so
+  // our own dark rendering is not blocked by "only light".
+  colorScheme: 'only light',
 };
 
 export const metadata: Metadata = {
@@ -150,7 +156,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{if(window.localStorage.getItem('niz-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();",
+              "(function(){try{if(window.localStorage.getItem('niz-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name=\"color-scheme\"]');if(m){m.setAttribute('content','dark');}}}catch(e){}})();",
           }}
         />
       </head>
