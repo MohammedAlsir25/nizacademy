@@ -1135,3 +1135,15 @@ html[data-theme="dark"] *:not(.no-scrollbar)::-webkit-scrollbar-thumb {
 .bg-\[\#0B0F14\] {
   forced-color-adjust: none;
 }
+
+/* Apple scale preview (local, approval before live): zoom 100% initial-scale=1,
+   root 16, body 17/1.47, container 980/22px, H1 64/48/40, sections 100/80/60. */
+html{font-size:16px}
+body{font-size:17px;line-height:1.47}
+html[lang="ar"] body{line-height:1.65}
+.niz-apple-h1{font-size:64px;line-height:1.05}
+html[lang="ar"] .niz-apple-h1{line-height:1.25;letter-spacing:normal}
+.niz-apple-intro{font-size:21px;line-height:1.38}
+.niz-apple-section{padding-top:100px;padding-bottom:100px}
+@media(max-width:1068px){.niz-apple-h1{font-size:48px}.niz-apple-section{padding-top:80px;padding-bottom:80px}}
+@media(max-width:734px){.niz-apple-h1{font-size:40px}.niz-apple-intro{font-size:19px}.niz-apple-section{padding-top:60px;padding-bottom:60px}}

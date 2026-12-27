@@ -7,6 +7,7 @@ import { useCurrentUtcYear } from './FluidPrimitives';
 import type { ActiveView } from './Header';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, LINKEDIN_URL, SUPPORT_EMAIL } from '@/lib/seo';
 import { useLang } from '@/lib/i18n';
+import { openCookieSettings } from '@/lib/ga4';
 
 interface FooterProps {
   /**
@@ -102,6 +103,9 @@ export function Footer({ onNavigate }: FooterProps) {
             <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>
               {t('footerSupportEmail')}
             </a>
+            <button type="button" data-testid="cookie-settings-btn" onClick={openCookieSettings} className={`${linkClass} cursor-pointer`}>
+              {t('cookieSettings')}
+            </button>
           </nav>
         </div>
 

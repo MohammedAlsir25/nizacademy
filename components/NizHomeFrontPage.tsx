@@ -15,7 +15,7 @@ import { useLang, type I18nKey } from '@/lib/i18n';
  * No private-preview banner in the product.
  */
 
-const wrap = 'mx-auto w-full max-w-[1160px] px-5';
+const wrap = 'mx-auto w-full max-w-[980px] px-[22px]';
 const limePill =
   'inline-block -rotate-2 rounded-full bg-[#D4F53C] px-3.5 py-1.5 text-[12.5px] font-black uppercase tracking-[0.07em] text-[#0B0F14]';
 const hugeBase =
@@ -70,12 +70,12 @@ export function NizHomeFrontPage({
   return (
     <>
       {/* Hero — approved preview front page */}
-      <section className="bg-(--bg-surface) pb-16 pt-11">
+      <section className="niz-apple-section bg-(--bg-surface)">
         <div className={`${wrap} grid items-center gap-9 min-[821px]:grid-cols-[1.15fr_0.85fr]`}>
           <div>
             <span className={limePill}>{t('heroPill')}</span>
             <h1
-              className={`my-[18px] text-[clamp(52px,9.5vw,104px)] font-black tracking-[-0.035em] text-(--ink-primary) ${
+              className={`niz-apple-h1 my-[18px] font-black tracking-[-0.035em] text-(--ink-primary) ${
                 isArabic ? 'leading-[1.2]' : 'leading-[0.98]'
               }`}
             >
@@ -87,7 +87,7 @@ export function NizHomeFrontPage({
               <br />
               <span className="text-(--brand-text)">{t('heroHired')}</span>
             </h1>
-            <p className="max-w-[560px] text-[19px] font-semibold text-(--ink-brand)">
+            <p className="niz-apple-intro max-w-[560px] font-semibold text-(--ink-brand)">
               {t('heroSub')}
             </p>
             <div className="mt-[22px] flex flex-wrap items-center gap-3">

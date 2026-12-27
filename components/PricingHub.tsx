@@ -53,6 +53,7 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { SUPPORT_EMAIL } from '@/lib/seo';
 import { useLang } from '@/lib/i18n';
+import { trackGa } from '@/lib/ga4';
 import PixelCard from './ui/pixel-card';
 import {
   AttentionPulse,
@@ -94,7 +95,11 @@ export function PricingHub() {
   const billingInterval: 'monthly' | 'annual' =
     overrideInterval ??
     (joltRecommendation.recommendedSku === 'pro_monthly' ? 'monthly' : 'annual');
-  const setBillingInterval = (next: 'monthly' | 'annual') => setOverrideInterval(next);
+  const setBillingInterval = (next: 'monthly' | 'annual') => {
+    setOverrideInterval(next);
+    const plan = next === 'annual' ? PRICING_PLANS.pro_annual : PRICING_PLANS.pro_monthly;
+    trackGa('select_item', { page_type: 'pricing', plan_id: next, currency, value: currency === 'AED' ? plan.priceAed : plan.priceUsd, items: [{ item_id: next, price: currency === 'AED' ? plan.priceAed : plan.priceUsd }] });
+  };
   const [currency, setCurrency] = useCurrency();
 
   const [userId, setUserId] = useState<string | null>(null);
@@ -323,6 +328,10 @@ export function PricingHub() {
         previewUserId: effectiveUserId.startsWith('preview_') ? effectiveUserId : null,
       });
 
+      if (res.ok && res.checkoutUrl) {
+        const planMap: Record<string, string> = { pro_monthly: 'monthly', pro_annual: 'annual', single_course: 'single_course', track_bundle: 'pathway', team_5_seats: 'team_5', certificate_offer: 'certificate_pass' };
+        trackGa('begin_checkout', { page_type: 'pricing', plan_id: planMap[skuId] || 'monthly', currency, payment_mode: 'test', items: [{ item_id: planMap[skuId] || 'monthly' }] });
+      }
       if (!res.ok || !res.checkoutUrl) {
         setCheckoutError(res.error || 'Unable to start Ziina Checkout.');
         return;
@@ -1046,7 +1055,9 @@ export function PricingHub() {
                           <select
                             id="single-course-select"
                             value={selectedSingleCourseId}
-                            onChange={(e) => setSelectedSingleCourseId(e.target.value)}
+                            onChange={(e) => {
+                              setSelectedSingleCourseId(e.target.value);
+                            }}
                             className="w-full px-3 py-2 rounded-xl bg-(--bg-surface) border border-(--border-strong) text-xs font-semibold text-(--ink-primary)"
                           >
                             {COURSE_CATALOG.map((c) => (
@@ -1100,7 +1111,9 @@ export function PricingHub() {
                           <select
                             id="track-bundle-select"
                             value={selectedTrackBundle}
-                            onChange={(e) => setSelectedTrackBundle(e.target.value as DisciplineTrack)}
+                            onChange={(e) => {
+                              setSelectedTrackBundle(e.target.value as DisciplineTrack);
+                            }}
                             className="w-full px-3 py-2 rounded-xl bg-(--bg-surface) border border-(--border-strong) text-xs font-semibold text-(--ink-primary)"
                           >
                             {TRACK_BUNDLES.map((tb) => (

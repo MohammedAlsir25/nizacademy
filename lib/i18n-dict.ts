@@ -323,8 +323,13 @@ const en = {
   footerFaq: 'FAQ',
   footerSupportEmail: 'Support Email',
   footerPrivacy:
-    'Privacy, plainly: we count visits and key steps (free lesson, account, trial, pricing, checkout) in our own database using a random ID stored in your browser — no cookies, no advertising trackers, and no name or email attached to those counts. Your 20 Answers stay in your browser and are never sent to us.',
+    'Privacy, plainly: we count visits and key steps (free lesson, account, trial, pricing, checkout) in our own database using a random ID stored in your browser — no advertising trackers, and no name or email attached to those counts. With your consent only, Google Analytics cookies help us understand visits across NiZ Academy, NiZ Jobs and NiZ CV; reject in Cookie settings and the site still works. Your 20 Answers stay in your browser and are never sent to us.',
   footerRights: '© {year} NiZ Academy. All rights reserved.',
+  cookieTitle: 'Cookies for analytics',
+  cookieBody: 'We use Google Analytics to understand visits across NiZ Academy, NiZ Jobs and NiZ CV and improve our funnels. We do not send your CV, job description, email or payment details to Google Analytics. You can reject and still use the site.',
+  cookieAccept: 'Accept analytics',
+  cookieReject: 'Reject',
+  cookieSettings: 'Cookie settings',
 } as const;
 
 export type I18nKey = keyof typeof en;
@@ -612,8 +617,13 @@ const ar: Record<I18nKey, string> = {
   footerFaq: 'الأسئلة الشائعة',
   footerSupportEmail: 'بريد الدعم',
   footerPrivacy:
-    'الخصوصية ببساطة: نعدّ الزيارات والخطوات الأساسية (الدرس المجاني، الحساب، التجربة، الأسعار، الدفع) في قاعدة بياناتنا باستخدام معرّف عشوائي محفوظ في متصفحك — دون ملفات تعريف ارتباط، ودون متتبّعات إعلانية، ودون اسم أو بريد مرتبط بهذه الأعداد. إجاباتك العشرون تبقى في متصفحك ولا تُرسل إلينا أبدًا.',
+    'الخصوصية ببساطة: نعدّ الزيارات والخطوات الأساسية (الدرس المجاني، الحساب، التجربة، الأسعار، الدفع) في قاعدة بياناتنا باستخدام معرّف عشوائي محفوظ في متصفحك — دون متتبّعات إعلانية، ودون اسم أو بريد مرتبط بهذه الأعداد. وبموافقتك فقط، تساعد ملفات Google Analytics على فهم الزيارات عبر NiZ Academy وNiZ Jobs وNiZ CV؛ ارفض من إعدادات ملفات تعريف الارتباط وسيعمل الموقع كالمعتاد. إجاباتك العشرون تبقى في متصفحك ولا تُرسل إلينا أبدًا.',
   footerRights: '© {year} أكاديمية NiZ. جميع الحقوق محفوظة.',
+  cookieTitle: 'ملفات تعريف الارتباط للتحليلات',
+  cookieBody: 'نستخدم Google Analytics لفهم الزيارات عبر NiZ Academy وNiZ Jobs وNiZ CV وتحسين تجربة الاستخدام. لا نرسل سيرتك الذاتية أو وصف الوظيفة أو بريدك الإلكتروني أو بيانات الدفع إلى Google Analytics. يمكنك الرفض ومتابعة استخدام الموقع.',
+  cookieAccept: 'قبول التحليلات',
+  cookieReject: 'رفض',
+  cookieSettings: 'إعدادات ملفات تعريف الارتباط',
 };
 
 export const DICT: Record<NizLang, Record<I18nKey, string>> = { en, ar };

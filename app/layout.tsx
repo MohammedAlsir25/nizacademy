@@ -10,6 +10,7 @@ import { LanguageProvider, SkipLink } from '@/lib/i18n';
 import { NIZ_LANG_KEY, type NizLang } from '@/lib/i18n-dict';
 import { FluidMotionProvider } from '@/components/FluidPrimitives';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
+import { GaAnalytics } from '@/components/GaAnalytics';
 import {
   getSiteBaseUrl,
   INSTAGRAM_URL,
@@ -198,6 +199,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <LanguageProvider initialLang={initialLang}>
           <SkipLink />
           <AnalyticsTracker />
+          <GaAnalytics />
           <FluidMotionProvider>{children}</FluidMotionProvider>
         </LanguageProvider>
       </body>

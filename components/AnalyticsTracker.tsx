@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { trackEvent } from '@/lib/analytics';
+import { trackGa } from '@/lib/ga4';
 
 /**
  * App-level funnel tracking (mounted once in app/layout.tsx):
@@ -74,7 +75,6 @@ function completedModuleIds(courseId: string): Set<string> {
 
 export function AnalyticsTracker() {
   const pathname = usePathname();
-
   useEffect(() => {
     if (!pathname) return;
     const courseId = courseSlugFromPath(pathname);
@@ -89,9 +89,11 @@ export function AnalyticsTracker() {
     }
     if (pathname === '/pricing') {
       trackEvent('pricing_view', { route: pathname }, 'pricing_view');
+      trackGa('view_pricing', { page_type: 'pricing' });
     }
     if (!courseId || !isLessonOnePath(pathname)) return;
 
+    trackGa('tutorial_begin', { page_type: 'lesson', content_id: courseId, lesson_number: 1, is_free_lesson: true });
     trackEvent(
       'lesson1_start',
       { route: pathname, courseId },
@@ -108,6 +110,7 @@ export function AnalyticsTracker() {
       for (const moduleId of now) {
         if (!baseline.has(moduleId)) {
           fired = true;
+          trackGa('tutorial_complete', { page_type: 'lesson', content_id: courseId, lesson_number: 1 });
           trackEvent(
             'lesson1_complete',
             { route: pathname, courseId },
