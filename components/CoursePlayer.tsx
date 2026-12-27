@@ -3243,13 +3243,13 @@ function ModuleWorkspace({
             </button>
 
             {activeIndex < course.modules.length - 1 &&
-              (previewMode ? (
+              (previewMode && nextPaywallLocked ? (
                 <button
                   type="button"
                   onClick={onSignUpToSave}
                   className="tactile-press inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2F5BFF] hover:bg-[#0B1A5C] text-white text-xs font-bold cursor-pointer whitespace-nowrap shadow-sm"
                 >
-                  <span>Save &amp; Unlock Lesson 02</span>
+                  <span>Save &amp; Unlock Lesson 04</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               ) : nextPaywallLocked ? (
@@ -3348,13 +3348,13 @@ function ModuleWorkspace({
               <span>Submit Final project</span>
             </button>
           )
-        ) : previewMode ? (
+        ) : previewMode && nextPaywallLocked ? (
           <button
             type="button"
             onClick={onSignUpToSave}
             className="tactile-press flex-1 min-w-0 min-h-[44px] px-2 rounded-full bg-[#2F5BFF] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
-            <span>Unlock Lesson 02</span>
+            <span>Unlock Lesson 04</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         ) : nextPaywallLocked ? (
@@ -3502,7 +3502,7 @@ export function CoursePlayer({
       initialLessonIndex ?? enrollment.currentModuleIndex ?? 0,
       course.modules.length - 1
     );
-    if (!previewMode && !hasFullCourseAccess && raw >= FREE_SIGNED_IN_LESSON_COUNT) {
+    if (!hasFullCourseAccess && raw >= FREE_SIGNED_IN_LESSON_COUNT) {
       return FREE_SIGNED_IN_LESSON_COUNT - 1;
     }
     return raw;
@@ -3590,7 +3590,7 @@ export function CoursePlayer({
     // APEX-31: when the card carries the guest save-progress prompt it
     // must not auto-dismiss — it stays until Create account / Not now /
     // close. Celebration-only cards keep the 6s auto-dismiss.
-    const hasSavePrompt = previewMode && !savePromptDismissed;
+    const hasSavePrompt = previewMode && !savePromptDismissed && (achievement.nextIndex === undefined || achievement.nextIndex >= FREE_SIGNED_IN_LESSON_COUNT);
     if (hasSavePrompt) {
       trackEvent(
         'save_prompt_shown',
@@ -3727,10 +3727,9 @@ export function CoursePlayer({
               : `${course.modules.length - completedCount} lesson${course.modules.length - completedCount === 1 ? '' : 's'} to Graduate`;
 
   const isPaidLocked = (idx: number): boolean =>
-    !previewMode && idx >= FREE_SIGNED_IN_LESSON_COUNT && !hasFullCourseAccess;
+    idx >= FREE_SIGNED_IN_LESSON_COUNT && !hasFullCourseAccess;
 
   const isModuleUnlocked = (idx: number): boolean => {
-    if (previewMode) return idx === 0;
     if (isPaidLocked(idx)) return false;
     if (idx === 0) return true;
     const prevMod = course.modules[idx - 1];
@@ -3876,7 +3875,7 @@ export function CoursePlayer({
                         onClick={() => {
                           if (unlocked) {
                             selectLessonIndex(idx);
-                          } else if (previewMode && onSignUpToSave) {
+                          } else if (previewMode && paidLocked && onSignUpToSave) {
                             onSignUpToSave();
                           } else if (paidLocked) {
                             setPaywallState({
@@ -3940,7 +3939,7 @@ export function CoursePlayer({
                                 paidLocked ? 'text-[#0B1A5C]' : 'text-[#5A6B84]'
                               }`}
                             >
-                              {previewMode
+                              {previewMode && paidLocked
                                 ? 'Create free account to unlock'
                                 : paidLocked
                                   ? 'NiZ Plus · 7-Day Free Trial'
@@ -4058,15 +4057,15 @@ export function CoursePlayer({
 
               {(achievement.isCapstone ||
                 achievement.nextIndex !== undefined ||
-                (previewMode && !savePromptDismissed)) && (
+                (previewMode && !savePromptDismissed && (achievement.nextIndex === undefined || achievement.nextIndex >= FREE_SIGNED_IN_LESSON_COUNT))) && (
                 <div className="mt-3.5 pt-3 border-t border-slate-200 flex flex-col">
-                  {previewMode && !savePromptDismissed ? (
+                  {previewMode && !savePromptDismissed && (achievement.nextIndex === undefined || achievement.nextIndex >= FREE_SIGNED_IN_LESSON_COUNT) ? (
                     <div data-testid="save-progress-prompt" className="w-full">
                       <p className="text-xs text-[#46536A] leading-relaxed">
-                        Your Lesson 1 work is saved in{' '}
+                        Your Lessons 1–3 work is saved in{' '}
                         <strong className="text-[#0B0F14]">this browser only</strong> for
-                        now. Create a free account to move it into your account and unlock
-                        Lessons 2–3 free.
+                        now. Create a free account to move it into your account and save
+                        your progress across devices.
                       </p>
                       <div className="mt-2.5 flex flex-wrap items-center justify-end gap-2.5">
                         <button
@@ -4279,8 +4278,8 @@ export function CoursePlayer({
         <div className="bg-[#EEF2FF] border-b border-[#2F5BFF]/20 px-4 sm:px-6 py-2.5">
           <div className="max-w-[1520px] mx-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
             <p className="text-[#2A3444] font-medium flex-1 min-w-[220px]">
-              <strong className="text-[#2F5BFF]">Lesson 1 free preview:</strong>{' '}
-              Read the guide, try the practice workspace below, and answer the quiz — no sign-up needed. Your work is saved in this browser only until you create a free account, which moves it into your account and unlocks Lessons 2–3 free. Lessons 4–12 are paid.
+              <strong className="text-[#2F5BFF]">Lessons 1–3 free preview:</strong>{' '}
+              Read the guide, try the practice workspace below, and answer the quiz — no card needed. Your work is saved in this browser only until you create a free account, which moves it into your account. Lessons 4–12 are paid.
             </p>
             {onSignUpToSave && (
               <button
@@ -4297,7 +4296,7 @@ export function CoursePlayer({
         <div className="bg-[#EEF2FF] border-b border-[#2F5BFF]/20 px-4 sm:px-6 py-2.5">
           <div className="max-w-[1520px] mx-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
             <p className="text-[#2A3444] font-medium flex-1 min-w-[220px]">
-              <strong className="text-[#2F5BFF]">Free lessons:</strong> Lesson 1 needs no sign-up and Lessons 2–3 are free with your account.{' '}
+              <strong className="text-[#2F5BFF]">Free lessons:</strong> Lessons 1–3 are free, no card.{' '}
               Lessons 4–12 and verified certificates are paid — start a 7-day NiZ Plus free trial to unlock them.
             </p>
             <button

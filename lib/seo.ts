@@ -7,7 +7,7 @@ export const SITE_TAGLINE = 'Learn. Prove. Get hired.';
 export const SITE_TITLE_DEFAULT = `NiZ Academy — ${SITE_TAGLINE.replace(/\.$/, '')}`;
 export const SITE_TITLE_TEMPLATE = '%s | NiZ Academy';
 export const SITE_DESCRIPTION =
-  'Dubai-based online academy for tech, data and design — 12-milestone builds, published rubrics, pass at 80/100. Lesson 1 free, no sign-up.';
+  'Dubai-based online academy for tech, data and design — 12-milestone builds, published rubrics, pass at 80/100. Lessons 1–3 free, no card.';
 
 /** Monitored NiZ umbrella inbox — the one support address shown site-wide. */
 export const SUPPORT_EMAIL = 'team.nizofficial@gmail.com';

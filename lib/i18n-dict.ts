@@ -39,11 +39,11 @@ const en = {
   navPricing: 'Pricing',
   navPortfolio: 'Portfolio',
   navSignIn: 'Sign In',
-  navLessonFree: 'Lesson 1 free',
+  navLessonFree: 'Lessons 1–3 free',
   navMyLearning: 'My Learning',
   navMyLearningCount: 'My Learning ({count})',
   navAccount: 'Account',
-  mobileTryLesson: 'Try Lesson 1 free — no sign-up',
+  mobileTryLesson: 'Try Lessons 1–3 free — no card',
   quickActions: 'Quick actions',
 
   // Homepage hero
@@ -53,8 +53,8 @@ const en = {
   heroHired: 'Get hired.',
   heroSub:
     'Build real projects in tech, data and design. Every course ends in a graded capstone — pass at 80/100 against a rubric published before you start.',
-  heroCtaStart: 'Start free Lesson 1 →',
-  heroFounding: 'Founding: AED {price}/mo',
+  heroCtaStart: 'Start free — Lessons 1–3, no card →',
+  heroFounding: 'Free Lessons 1–3 · Founding {price} AED/mo after',
   heroSampleCta: 'See the SAMPLE graded capstone · 88/100 ↓',
   chipBuild: 'Build',
   chipRubric: 'Rubric',
@@ -74,7 +74,7 @@ const en = {
   stdH2a: 'No watching.',
   stdH2b: 'Building.',
   stdLede:
-    "Lesson 1 is free, no sign-up. Then 12 milestones, one capstone, one published rubric — and at least half marks in every core criterion, or it doesn't pass.",
+    "Lessons 1–3 are free, no card. Then 12 milestones, one capstone, one published rubric — and at least half marks in every core criterion, or it doesn't pass.",
   std79: '79 is not 80.',
   step1n: '01 LEARN',
   step1t: '12-milestone build',
@@ -116,7 +116,7 @@ const en = {
   tagCoreGate: 'CORE GATE',
   tagArtefact: 'ARTEFACT',
   tagVerify: 'VERIFY',
-  tagLessonFree: 'LESSON 1 FREE',
+  tagLessonFree: 'LESSONS 1–3 FREE',
   chatQ2: 'I finished the videos. Am I ready?',
   chatA2: "Show me the project. That's the test.",
   chatQ3: 'Capstone submitted — 88/100, core gate met ✓',
@@ -141,13 +141,13 @@ const en = {
   priceOne: 'One course',
   priceSingleT: 'Single course, lifetime',
   pricePathway: 'Pathway: AED {price} lifetime',
-  priceLesson1: 'Lesson 1 free first',
+  priceLesson1: 'Lessons 1–3 free first',
   priceSupport: 'Support reply within 1 business day',
 
   // SAMPLE capstone section chrome (artefact content stays English)
   honestyStrong: 'Zero reviews, honestly:',
   honestyBody:
-    'NiZ Academy is new — no student reviews or issued-certificate claims until they are real and verifiable. Judge us by the published rubric, this SAMPLE capstone, and free Lesson 1. Founding Cohort: first 100 paying students or until 31 Mar 2027.',
+    'NiZ Academy is new — no student reviews or issued-certificate claims until they are real and verifiable. Judge us by the published rubric, this SAMPLE capstone, and free Lessons 1–3. Founding Cohort: first 100 paying students or until 31 Mar 2027.',
   sampleEyebrow: 'Sample final project · Sample scoring sheet',
   sampleH2: '79 is not 80. See exactly what you finish in Lesson 12',
   sampleIntroA: 'This is a',
@@ -158,7 +158,7 @@ const en = {
   sampleSeeCourse: 'See the full {course} course',
   sampleSeePricing: 'See founding pricing',
   sampleFootnote:
-    'Lesson 1 opens in your browser with no sign-up. Finish it, save your progress with a free account, then decide on founding pricing — check the teaching quality yourself before paying anything.',
+    'Lessons 1–3 open in your browser with no card. Finish them, save your progress with a free account, then decide on founding pricing.',
 
   // FAQ heading (questions/answers stay English this phase)
   faqEyebrow: 'Curriculum, Grading & Credentials',
@@ -184,7 +184,7 @@ const en = {
   pricingIntroEnd: 'Nothing auto-renews.',
   pricingStripTrial: '7-day free trial · no card upfront · expires with no charge',
   pricingStripLessons:
-    'Lesson 1 free, no sign-up · Lessons 2–3 free with an account · Lessons 4–12 paid',
+    'Lessons 1–3 free, no card · Lessons 4–12 paid',
   foundingLabel: 'Founding Cohort pricing.',
   foundingTermsAed:
     'Founding Cohort price: applies to the first 100 paying students or until 31 March 2027, whichever comes first. Founding students keep their founding price on renewal for 12 months. After the founding period, NiZ Plus rises to the standard price of 179 AED for 31 days or 1,099 AED for 366 days.',
@@ -256,7 +256,7 @@ const en = {
   coursesIntro:
     'A pathway is a group of related courses; completing every course in a pathway earns its diploma.',
   coursesFormatNote:
-    'Every course has 12 lessons: Lessons 1–11 each add one piece of a real project, and in Lesson 12 you finish it and assess it by structured self-check against the published rubric. Lesson 1 is free with no sign-up, Lessons 2–3 are free with a free account, and Lessons 4–12 are paid.',
+    'Every course has 12 lessons: Lessons 1–11 each add one piece of a real project, and in Lesson 12 you finish it and assess it by structured self-check against the published rubric. Lessons 1–3 are free, no card, and Lessons 4–12 are paid.',
   coursesSearchPlaceholder: 'Search courses, skills, final projects...',
   coursesSearchLabel: 'Search courses',
   coursesClearSearch: 'Clear course search',
@@ -293,7 +293,7 @@ const en = {
   cardSkills: 'Skills:',
   cardLifetime: 'lifetime',
   cardOrPlus: 'or NiZ Plus',
-  cardPer31: '/ 31 days · Lesson 1 free',
+  cardPer31: '/ 31 days · Lessons 1–3 free',
   cardCertified: 'Certified',
   cardOpening: 'Opening...',
   cardStartLesson1: 'Start Lesson 1',
@@ -310,7 +310,7 @@ const en = {
   // Footer
   footerTagline: 'Learn. Prove. Get hired.',
   footerNote:
-    '14 project-based courses across 3 career pathways. Lesson 1 is free with no sign-up, Lessons 2–3 are free with an account, and Lessons 4–12 are paid. Complete a pathway to earn its diploma.',
+    '14 project-based courses across 3 career pathways. Lessons 1–3 are free, no card, and Lessons 4–12 are paid. Complete a pathway to earn its diploma.',
   footerQuestions: 'Questions or need help? Email',
   footerLabel: 'Footer',
   footerAllCourses: 'All Courses',
@@ -353,11 +353,11 @@ const ar: Record<I18nKey, string> = {
   navPricing: 'الأسعار',
   navPortfolio: 'ملف الأعمال',
   navSignIn: 'تسجيل الدخول',
-  navLessonFree: 'الدرس الأول مجانًا',
+  navLessonFree: 'الدروس 1–3 مجانًا',
   navMyLearning: 'تعلّمي',
   navMyLearningCount: 'تعلّمي ({count})',
   navAccount: 'الحساب',
-  mobileTryLesson: 'جرّب الدرس الأول مجانًا — دون تسجيل',
+  mobileTryLesson: 'جرّب الدروس 1–3 مجانًا — دون بطاقة',
   quickActions: 'إجراءات سريعة',
 
   heroPill: '14 دورة · دبي · الأسعار بالدرهم',
@@ -366,8 +366,8 @@ const ar: Record<I18nKey, string> = {
   heroHired: 'واحصل على وظيفة.',
   heroSub:
     'ابنِ مشاريع حقيقية في التقنية والبيانات والتصميم. كل دورة تنتهي بمشروع تخرّج مُقيَّم — النجاح من 80/100 وفق معايير تقييم منشورة قبل أن تبدأ.',
-  heroCtaStart: 'ابدأ الدرس الأول مجانًا ←',
-  heroFounding: `سعر التأسيس: ${L('AED {price}')}/شهر`,
+  heroCtaStart: 'ابدأ مجانًا — الدروس 1–3، دون بطاقة ←',
+  heroFounding: `الدروس 1–3 مجانًا · سعر التأسيس ${L('{price} AED')}/شهر بعدها`,
   heroSampleCta: 'شاهد نموذج مشروع التخرّج المُقيَّم · 88/100 ↓',
   chipBuild: 'ابنِ',
   chipRubric: 'معايير التقييم',
@@ -386,7 +386,7 @@ const ar: Record<I18nKey, string> = {
   stdH2a: 'لا مشاهدة.',
   stdH2b: 'بل بناء.',
   stdLede:
-    'الدرس الأول مجاني، دون تسجيل. ثم 12 مرحلة، ومشروع تخرّج واحد، ومعايير تقييم منشورة — ونصف الدرجات على الأقل في كل معيار أساسي، وإلا فلن تنجح.',
+    'الدروس 1–3 مجانية، دون بطاقة. ثم 12 مرحلة، ومشروع تخرّج واحد، ومعايير تقييم منشورة — ونصف الدرجات على الأقل في كل معيار أساسي، وإلا فلن تنجح.',
   std79: '79 ليست 80.',
   step1n: '01 تعلّم',
   step1t: 'بناء من 12 مرحلة',
@@ -425,7 +425,7 @@ const ar: Record<I18nKey, string> = {
   tagCoreGate: 'بوابة الأساسيات',
   tagArtefact: 'العمل المُنجز',
   tagVerify: 'التحقق',
-  tagLessonFree: 'الدرس الأول مجانًا',
+  tagLessonFree: 'الدروس 1–3 مجانًا',
   chatQ2: 'أنهيت الفيديوهات. هل أنا جاهز؟',
   chatA2: 'أرني المشروع. هذا هو الاختبار.',
   chatQ3: 'سُلّم مشروع التخرّج — 88/100، واجتاز بوابة الأساسيات ✓',
@@ -449,12 +449,12 @@ const ar: Record<I18nKey, string> = {
   priceOne: 'دورة واحدة',
   priceSingleT: 'دورة واحدة، مدى الحياة',
   pricePathway: `المسار الكامل: ${L('AED {price}')} مدى الحياة`,
-  priceLesson1: 'الدرس الأول مجانًا أولًا',
+  priceLesson1: 'الدروس 1–3 مجانًا أولًا',
   priceSupport: 'ردّ الدعم خلال يوم عمل واحد',
 
   honestyStrong: 'صفر تقييمات، بصراحة:',
   honestyBody:
-    'أكاديمية NiZ جديدة — لا تقييمات طلاب ولا ادعاءات شهادات صادرة حتى تكون حقيقية وقابلة للتحقق. احكم علينا من المعايير المنشورة، ونموذج مشروع التخرّج هذا، والدرس الأول المجاني. دفعة التأسيس: أول 100 طالب يدفعون أو حتى 31 مارس 2027.',
+    'أكاديمية NiZ جديدة — لا تقييمات طلاب ولا ادعاءات شهادات صادرة حتى تكون حقيقية وقابلة للتحقق. احكم علينا من المعايير المنشورة، ونموذج مشروع التخرّج هذا، والدروس 1–3 المجانية. دفعة التأسيس: أول 100 طالب يدفعون أو حتى 31 مارس 2027.',
   sampleEyebrow: 'نموذج مشروع نهائي · نموذج كشف الدرجات',
   sampleH2: '79 ليست 80. شاهد بالضبط ما تنجزه في الدرس 12',
   sampleIntroA: 'هذا',
@@ -465,7 +465,7 @@ const ar: Record<I18nKey, string> = {
   sampleSeeCourse: 'شاهد دورة {course} كاملة',
   sampleSeePricing: 'شاهد أسعار التأسيس',
   sampleFootnote:
-    'يفتح الدرس الأول في متصفحك دون تسجيل. أكمله، واحفظ تقدّمك بحساب مجاني، ثم قرّر بشأن أسعار التأسيس — تحقق من جودة التدريس بنفسك قبل دفع أي شيء.',
+    'تفتح الدروس 1–3 في متصفحك دون بطاقة. أكملها، واحفظ تقدّمك بحساب مجاني، ثم قرّر بشأن أسعار التأسيس.',
 
   faqEyebrow: 'المنهج والتقييم والشهادات',
   faqH2: 'الأسئلة الشائعة',
