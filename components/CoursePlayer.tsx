@@ -3487,13 +3487,13 @@ export function CoursePlayer({
   const shouldReduceMotion = useSafeReducedMotion();
   const hasFullCourseAccess = useMemo(() => {
     if (previewMode) return false;
-    if (entitlementGrants === undefined) return true;
+    if (entitlementGrants === undefined) return false; // fail closed (Finding 2)
     return hasCourseFullAccess(entitlementGrants, course.id, course.track);
   }, [previewMode, entitlementGrants, course.id, course.track]);
 
   const canMintCert = useMemo(() => {
     if (previewMode) return false;
-    if (entitlementGrants === undefined) return true;
+    if (entitlementGrants === undefined) return false; // fail closed (Finding 2)
     return canMintCourseCertificate(entitlementGrants, course.id, course.track);
   }, [previewMode, entitlementGrants, course.id, course.track]);
 

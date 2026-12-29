@@ -1,7 +1,42 @@
 import type {NextConfig} from 'next';
 
+// Security headers (2026-12-29 preview pack, Finding 1/6).
+// Enforced now: only directives that cannot break the app
+// (framing, plugins/objects, <base> hijack).
+const cspEnforced = [
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+].join('; ');
+// Full policy in report-only first: the app loads Supabase (https+wss),
+// Google One Tap (accounts.google.com), Pyodide from jsDelivr (WASM),
+// GA4 after consent (googletagmanager/google-analytics, live only),
+// and Next.js + React inline scripts/styles. Ziina is a top-level
+// redirect (window.location.assign), not an embed, so no Ziina
+// script/frame source is needed. Promote to enforced after a clean
+// report-only pass over /, /pricing, /signin, a course page (Pyodide),
+// and checkout start. Tighten img-src https: and drop 'unsafe-inline'
+// (nonce middleware) as a later step.
+const cspReportOnly = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://accounts.google.com https://www.googletagmanager.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://accounts.google.com https://www.googletagmanager.com https://*.google-analytics.com https://cdn.jsdelivr.net",
+  "frame-src 'self' https://accounts.google.com",
+  "worker-src 'self' blob:",
+  "media-src 'self' data: blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -52,6 +87,9 @@ const nextConfig: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           { key: 'X-DNS-Prefetch-Control', value: 'off' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Content-Security-Policy', value: cspEnforced },
+          { key: 'Content-Security-Policy-Report-Only', value: cspReportOnly },
         ],
       },
     ];

@@ -4,14 +4,11 @@ test.describe('Backend API Authorization, CORS, Webhook & Health Guards', () => 
   test('GET /api/health returns healthy readiness telemetry', async ({ request }) => {
     const res = await request.get('/api/health');
     expect(res.status()).toBe(200);
-    const body = (await res.json()) as {
-      status?: string;
-      database?: { targetMigration?: string };
-      guards?: Record<string, unknown>;
-    };
+    const body = (await res.json()) as Record<string, unknown>;
     expect(body.status).toBe('healthy');
-    expect(body.database?.targetMigration).toBe('0002');
-    expect(body.guards).toBeTruthy();
+    // Public health must not disclose config/migration/guard detail.
+    expect(body.database).toBeUndefined();
+    expect(body.guards).toBeUndefined();
   });
 
   test('unauthenticated requests to protected learner, admin, and job endpoints fail with 401', async ({

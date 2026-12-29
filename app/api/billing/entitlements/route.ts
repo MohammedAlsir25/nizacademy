@@ -2,7 +2,6 @@ import { type NextRequest } from 'next/server';
 import { guardApiRoute, jsonWithCors } from '@/lib/server/api-guard';
 import { listUserEntitlementsAndOrders } from '@/lib/server/entitlements';
 import { resolveBillingActor } from '@/lib/server/fallback-auth';
-import { getZiinaConfigStatus } from '@/lib/server/ziina';
 
 export async function GET(request: NextRequest) {
   const { blockedResponse } = await guardApiRoute(request, {
@@ -12,7 +11,6 @@ export async function GET(request: NextRequest) {
   });
   if (blockedResponse) return blockedResponse;
 
-  const ziina = getZiinaConfigStatus();
   const actor = await resolveBillingActor(
     request,
     request.nextUrl.searchParams.get('previewUserId')
@@ -23,7 +21,6 @@ export async function GET(request: NextRequest) {
       authenticated: false,
       entitlements: [],
       orders: [],
-      ziina,
     });
   }
 
@@ -34,6 +31,5 @@ export async function GET(request: NextRequest) {
     previewMode: actor.mode !== 'supabase',
     entitlements: result.entitlements,
     orders: result.orders,
-    ziina,
   });
 }
