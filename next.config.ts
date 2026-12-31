@@ -60,6 +60,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // White NiZ tab icon; old blue favicon.ico no longer referenced.
+      { source: '/favicon.ico', destination: '/icon.svg', permanent: false },
       // Certificate registry moved from the homepage SPA view to /verify.
       { source: '/registry', destination: '/verify', permanent: true },
       { source: '/certificates', destination: '/verify', permanent: true },

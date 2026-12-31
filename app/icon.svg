@@ -1,6 +1,6 @@
 <svg width="512" height="512" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <title>NiZ Academy (placeholder)</title>
-  <rect width="120" height="120" rx="26" fill="#2F5BFF"/>
-  <text x="60" y="76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" fill="#FFFFFF">NıZ</text>
+  <title>NiZ Academy</title>
+  <rect x="1.5" y="1.5" width="117" height="117" rx="26" fill="#FFFFFF" stroke="#D2DAEB" stroke-width="3"/>
+  <text x="60" y="76" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, Helvetica, sans-serif" font-size="42" font-weight="800" fill="#0B1A5C">NıZ</text>
   <circle cx="60" cy="38" r="6" fill="#D4F53C"/>
 </svg>
