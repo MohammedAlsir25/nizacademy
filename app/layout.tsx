@@ -11,6 +11,7 @@ import { NIZ_LANG_KEY, type NizLang } from '@/lib/i18n-dict';
 import { FluidMotionProvider } from '@/components/FluidPrimitives';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import { GaAnalytics } from '@/components/GaAnalytics';
+import { PwaInstall } from '@/components/PwaInstall';
 import {
   getSiteBaseUrl,
   INSTAGRAM_URL,
@@ -71,11 +72,13 @@ export const viewport: Viewport = {
   // meta to "dark" and CSS [data-theme="dark"] declares only dark, so
   // our own dark rendering is not blocked by "only light".
   colorScheme: 'only light',
+  themeColor: '#0B1A5C',
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(resolvedBaseUrl),
   applicationName: SITE_NAME,
+  appleWebApp: { capable: true, title: 'NiZ Academy', statusBarStyle: 'default' },
   title: {
     default: SITE_TITLE_DEFAULT,
     template: SITE_TITLE_TEMPLATE,
@@ -199,6 +202,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SkipLink />
           <AnalyticsTracker />
           <GaAnalytics />
+          <PwaInstall />
           <FluidMotionProvider>{children}</FluidMotionProvider>
         </LanguageProvider>
       </body>

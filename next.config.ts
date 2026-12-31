@@ -7,6 +7,7 @@ const cspEnforced = [
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
+  "manifest-src 'self'",
 ].join('; ');
 // Full policy in report-only first: the app loads Supabase (https+wss),
 // Google One Tap (accounts.google.com), Pyodide from jsDelivr (WASM),
@@ -26,6 +27,7 @@ const cspReportOnly = [
   "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://accounts.google.com https://www.googletagmanager.com https://*.google-analytics.com https://cdn.jsdelivr.net",
   "frame-src 'self' https://accounts.google.com",
   "worker-src 'self' blob:",
+  "manifest-src 'self'",
   "media-src 'self' data: blob:",
   "object-src 'none'",
   "base-uri 'self'",

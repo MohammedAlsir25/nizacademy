@@ -111,6 +111,7 @@ export function AnalyticsTracker() {
         if (!baseline.has(moduleId)) {
           fired = true;
           trackGa('tutorial_complete', { page_type: 'lesson', content_id: courseId, lesson_number: 1 });
+          window.dispatchEvent(new CustomEvent('niz:value-moment', { detail: { moment: 'lesson1_complete' } }));
           trackEvent(
             'lesson1_complete',
             { route: pathname, courseId },

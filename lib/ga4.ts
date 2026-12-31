@@ -4,7 +4,7 @@
 export const GA_ID="G-NYKLR1QKDP";
 const PROD="nizacademy.vercel.app";
 const DOMAINS=["nizacademy.vercel.app","nizjobs.vercel.app","nizcv.vercel.app"];
-const ALLOW=new Set(["site","ui_language","theme","page_type","content_id","lesson_number","is_free_lesson","plan_id","currency","value","payment_mode","destination_site","link_location","traffic_type","debug_mode","method","items"]);
+const ALLOW=new Set(["site","ui_language","theme","page_type","content_id","lesson_number","is_free_lesson","plan_id","currency","value","payment_mode","destination_site","link_location","traffic_type","debug_mode","method","items","prompt_type","moment"]);
 const SLUG=/^[a-z0-9][a-z0-9_\-]{0,63}$/;
 type P=Record<string,unknown>;
 declare global{interface Window{dataLayer?:unknown[];gtag?:(...a:unknown[])=>void}}
