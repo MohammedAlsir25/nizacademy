@@ -195,6 +195,11 @@ const en = {
   pricingAnnualOpt: 'Annual · {price} / 366 days',
   pricingCurrencyLabel: 'Checkout display currency',
   pricingRecommended: 'Recommended For You',
+  standardAfterFounding: 'Standard after founding',
+  savePercent: 'Save {pct}%',
+  youSave: 'You save {amount}',
+  discountFootnote:
+    'Crossed prices are the future standard prices after the founding period — labelled “Standard after founding”, not a previous price.',
   pricingDaysFree: '7 days free · nothing due today',
   pricingAllIncluded: 'All 14 courses included',
   ctaActivating: 'Activating 7-Day Trial...',
@@ -496,6 +501,11 @@ const ar: Record<I18nKey, string> = {
   pricingAnnualOpt: `سنوي · ${L('{price}')} / 366 يومًا`,
   pricingCurrencyLabel: 'عملة العرض عند الدفع',
   pricingRecommended: 'موصى به لك',
+  standardAfterFounding: 'السعر القياسي بعد التأسيس',
+  savePercent: 'وفّر {pct}%',
+  youSave: `توفّر ${L('{amount}')}`,
+  discountFootnote:
+    'الأسعار المشطوبة هي الأسعار القياسية المستقبلية بعد فترة التأسيس — مكتوب فوقها «السعر القياسي بعد التأسيس»، وليست سعرًا سابقًا.',
   pricingDaysFree: '7 أيام مجانًا · لا شيء مستحق اليوم',
   pricingAllIncluded: 'جميع الدورات الأربع عشرة مشمولة',
   ctaActivating: 'جارٍ تفعيل التجربة...',

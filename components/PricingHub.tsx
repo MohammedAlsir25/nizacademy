@@ -27,6 +27,7 @@ import {
   TRACK_BUNDLES,
   annualEffectiveMonthly,
   annualSavings,
+  formatMoney,
   formatPlanPrice,
   getActiveTrialGrant,
   getTrialDaysRemaining,
@@ -238,6 +239,30 @@ export function PricingHub() {
   const singleCoursePlan = PRICING_PLANS.single_course;
   const trackBundlePlan = PRICING_PLANS.track_bundle;
   const teamPlan = PRICING_PLANS.team_5_seats;
+
+  // Discount framing (approved 2027-01-02): crossed price is the FUTURE
+  // standard price after the founding period, always labelled
+  // "Standard after founding" — never a bare strikethrough implying a
+  // previous price. Standard: 179 AED/$49 monthly, 1,099 AED/$299 annual.
+  const standardFor = (planId: string) =>
+    planId === 'pro_annual'
+      ? { usd: 299, aed: 1099 }
+      : planId === 'pro_monthly'
+        ? { usd: 49, aed: 179 }
+        : null;
+  const activeStandard = standardFor(activePlusPlan.id)!;
+  const activeFoundingValue =
+    currency === 'AED' ? activePlusPlan.priceAed : activePlusPlan.priceUsd;
+  const activeStandardValue =
+    currency === 'AED' ? activeStandard.aed : activeStandard.usd;
+  const activeSavePct = Math.round(
+    ((activeStandardValue - activeFoundingValue) / activeStandardValue) * 100
+  );
+  const activeSaveAmount = formatMoney(
+    activeStandard.usd - activePlusPlan.priceUsd,
+    activeStandard.aed - activePlusPlan.priceAed,
+    currency
+  );
 
   const isPlusActive = hasProOrTeamAccess(entitlements);
   const activeTrial = getActiveTrialGrant(entitlements);
@@ -630,6 +655,17 @@ export function PricingHub() {
 
                 <div className="mt-6 pb-6 border-b border-(--border-hairline) flex flex-wrap items-baseline justify-between gap-4">
                   <div>
+                    <div data-testid="discount-framing" className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-(--ink-faint)">
+                        {t('standardAfterFounding')}
+                      </span>
+                      <span dir="ltr" className="niz-ltr text-lg font-extrabold text-(--ink-faint) line-through decoration-red-500 decoration-2 tabular-nums">
+                        {formatMoney(activeStandard.usd, activeStandard.aed, currency)}
+                      </span>
+                      <span className="inline-flex items-center rounded-full bg-[#D4F53C] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-[#0B0F14]">
+                        {t('savePercent', { pct: activeSavePct })}
+                      </span>
+                    </div>
                     <div className="flex items-baseline gap-2.5">
                       <AttentionPulse changeKey={`${billingInterval}-${currency}`}>
                         <span dir="ltr" className="niz-ltr text-4xl sm:text-5xl font-extrabold text-(--ink-primary) tabular-nums">
@@ -651,6 +687,19 @@ export function PricingHub() {
                           ? `Equivalent to ${annualEffectiveMonthly(currency)}/month over 12 months · saves ${annualSavings(currency)} vs 12 Monthly payments`
                           : `Annual is ${formatPlanPrice(annualPlan, currency)} for 366 days — saves ${annualSavings(currency)} vs 12 Monthly payments`}
                       </strong>
+                    </p>
+                    <p className="mt-2 flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center rounded-lg bg-(--bg-wash) px-2.5 py-1 text-xs font-extrabold text-(--brand-text) tabular-nums">
+                        {t('youSave', { amount: activeSaveAmount })}
+                      </span>
+                      {billingInterval === 'annual' && (
+                        <span dir="ltr" className="niz-ltr text-xs font-bold text-(--brand-text) tabular-nums">
+                          ≈{annualEffectiveMonthly(currency)}/month
+                        </span>
+                      )}
+                    </p>
+                    <p className="mt-2 max-w-md text-[11px] leading-relaxed text-(--ink-faint)">
+                      {t('discountFootnote')}
                     </p>
                   </div>
                   <p className="text-xs font-semibold text-(--brand-text) tabular-nums">
@@ -879,8 +928,40 @@ export function PricingHub() {
                       <span className="text-xs sm:text-sm text-(--ink-muted) leading-relaxed">
                         {plan.whoFor}
                       </span>
-                      <span dir="ltr" className="niz-ltr font-bold text-(--ink-primary) tabular-nums">
-                        {formatPlanPrice(plan, currency)}
+                      <span className="font-bold text-(--ink-primary) tabular-nums">
+                        {(() => {
+                          const std = standardFor(plan.id);
+                          if (!std) {
+                            return (
+                              <span dir="ltr" className="niz-ltr">
+                                {formatPlanPrice(plan, currency)}
+                              </span>
+                            );
+                          }
+                          const founding =
+                            currency === 'AED' ? plan.priceAed : plan.priceUsd;
+                          const standard =
+                            currency === 'AED' ? std.aed : std.usd;
+                          const pct = Math.round(
+                            ((standard - founding) / standard) * 100
+                          );
+                          return (
+                            <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                              <span className="text-[10px] font-bold uppercase tracking-[0.05em] text-(--ink-faint)">
+                                {t('standardAfterFounding')}
+                              </span>
+                              <span dir="ltr" className="niz-ltr text-(--ink-faint) line-through decoration-red-500 decoration-2">
+                                {formatMoney(std.usd, std.aed, currency)}
+                              </span>
+                              <span dir="ltr" className="niz-ltr">
+                                {formatPlanPrice(plan, currency)}
+                              </span>
+                              <span className="inline-flex items-center rounded-full bg-[#D4F53C] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#0B0F14]">
+                                {t('savePercent', { pct })}
+                              </span>
+                            </span>
+                          );
+                        })()}
                       </span>
                       <span className="text-xs sm:text-sm text-(--ink-secondary)">
                         {plan.durationLabel} · {t('compareNoAutoRenew')}
